@@ -36,6 +36,28 @@ public class CadenceTests
 	}
 
 	[TestMethod]
+	[DataRow("4/4 C Ab7 G C")]
+	[DataRow("4/4 C Db G7 C")]
+	[DataRow("4/4 C F#dim7 G C")]
+	public void Cadences_DetectsHalfAfterAChromaticPredecessor(string progression)
+	{
+		System.Collections.Generic.IReadOnlyList<CadenceInstance> cadences =
+			Progression.Parse(progression).Cadences(CMajor);
+		Assert.HasCount(2, cadences);
+		Assert.AreEqual(Cadence.Half, cadences[0].Type);
+		Assert.AreEqual(2, cadences[0].Index);
+		Assert.AreEqual(Cadence.Authentic, cadences[1].Type);
+		Assert.AreEqual(3, cadences[1].Index);
+	}
+
+	[TestMethod]
+	public void Cadences_DoesNotCountRepeatedDominantsOrChromaticMotionToTonic()
+	{
+		Assert.HasCount(1, Progression.Parse("4/4 C G G").Cadences(CMajor));
+		Assert.IsEmpty(Progression.Parse("4/4 C Db C").Cadences(CMajor));
+	}
+
+	[TestMethod]
 	public void CadenceInstance_Create_RejectsNegativeIndex() =>
 		_ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => CadenceInstance.Create(-1, Cadence.Authentic));
 }
