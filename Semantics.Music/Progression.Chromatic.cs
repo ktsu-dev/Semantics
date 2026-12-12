@@ -166,6 +166,8 @@ public sealed partial record Progression
 
 		// Neapolitan: a major triad on the lowered second degree.
 		if (chord.Quality == ChordQuality.Major
+			&& chord.Seventh == SeventhType.None
+			&& chord.Sixth == SixthType.None
 			&& chord.Root.Value == PitchClass.Create(key.Tonic.Value + 1).Value)
 		{
 			return (ChromaticKind.Neapolitan, "bII");

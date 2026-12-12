@@ -39,6 +39,21 @@ public class ChromaticAnalysisTests
 	}
 
 	[TestMethod]
+	[DataRow("4/4 C Db7 C", "C major")]
+	[DataRow("4/4 Dm7 Db7 Cmaj7", "C major")]
+	[DataRow("4/4 C Db9 C", "C major")]
+	[DataRow("4/4 C Dbmaj7 C", "C major")]
+	[DataRow("4/4 C Db6 C", "C major")]
+	[DataRow("4/4 Am Bb7 Am", "A minor")]
+	public void ChromaticChords_DoesNotClassifyExtendedFlatTwoChordsAsNeapolitan(string progression, string key)
+	{
+		System.Collections.Generic.IReadOnlyList<ChromaticAnalysis> analyses =
+			Progression.Parse(progression).ChromaticChords(Key.Parse(key));
+		Assert.HasCount(1, analyses);
+		Assert.AreNotEqual(ChromaticKind.Neapolitan, analyses[0].Kind);
+	}
+
+	[TestMethod]
 	public void ChromaticChords_DetectsBorrowedMinorSubdominant()
 	{
 		// Fm in C major is iv borrowed from the parallel minor.
