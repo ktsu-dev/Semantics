@@ -1,6 +1,6 @@
-## v6.0.2-pre.2 (prerelease)
+## v6.0.2 (patch)
 
-Changes since v6.0.2-pre.1:
+Changes since v6.0.1:
 
-- Bump the system group with 1 update (dependabot[bot])
+- Pin System.Text.Json to 10.0.16 and enable transitive pinning (#567) (matt-edmondson)
 
