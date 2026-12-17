@@ -842,7 +842,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 			},
 			Keywords = {Emit.Public, "int"},
 			Name = "CompareTo",
-			Parameters = {new ParameterTemplate { Type = "IPhysicalQuantity<T>", Name = "other" }},
+			Parameters = {new ParameterTemplate { Type = "IPhysicalQuantity<T>?", Name = "other" }},
 			BodyFactory = (body) => body.Write($"=> PhysicalQuantityCore.Compare<{fullType}, T>(this, other);"),
 		});
 
@@ -858,7 +858,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 			},
 			Keywords = {Emit.Public, "bool"},
 			Name = "Equals",
-			Parameters = {new ParameterTemplate { Type = "IPhysicalQuantity<T>", Name = "other" }},
+			Parameters = {new ParameterTemplate { Type = "IPhysicalQuantity<T>?", Name = "other" }},
 			BodyFactory = (body) => body.Write($"=> PhysicalQuantityCore.AreEqual<{fullType}, T>(this, other);"),
 		});
 

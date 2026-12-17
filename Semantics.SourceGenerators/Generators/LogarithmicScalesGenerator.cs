@@ -59,8 +59,6 @@ public class LogarithmicScalesGenerator : SemanticsGenerator<LogarithmicMetadata
 		string fullType = $"{name}<T>";
 
 		WriteHeaderTo(cb);
-		cb.WriteLine("#nullable enable");
-		cb.NewLine();
 		cb.WriteLine("namespace ktsu.Semantics.Quantities;");
 		cb.NewLine();
 		cb.WriteLine("using System;");
