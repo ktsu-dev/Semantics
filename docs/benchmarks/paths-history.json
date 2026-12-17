@@ -1278,6 +1278,77 @@
           }
         }
       }
+    },
+    {
+      "version": "6.0.3",
+      "commit": "bb61894",
+      "date": "2026-12-17",
+      "cpu": "INTEL XEON PLATINUM 8573C",
+      "runtime": ".NET 10.0.16 (10.0.16, 10.0.1626.57010)",
+      "baselineNs": 402.2683,
+      "runId": "50037973568",
+      "benchmarks": {
+        "PathCreationBenchmarks.AbsoluteDirectoryPath": {
+          "": {
+            "meanNs": 56.9491,
+            "allocatedBytes": 184
+          }
+        },
+        "PathCreationBenchmarks.AbsoluteFilePath": {
+          "": {
+            "meanNs": 87.6668,
+            "allocatedBytes": 336
+          }
+        },
+        "PathCreationBenchmarks.FileNameType": {
+          "": {
+            "meanNs": 29.7948,
+            "allocatedBytes": 56
+          }
+        },
+        "PathCreationBenchmarks.RelativeFilePath": {
+          "": {
+            "meanNs": 73.778,
+            "allocatedBytes": 208
+          }
+        },
+        "PathOperationBenchmarks.AsAbsolute": {
+          "": {
+            "meanNs": 167.5844,
+            "allocatedBytes": 496
+          }
+        },
+        "PathOperationBenchmarks.AsRelative": {
+          "": {
+            "meanNs": 204.5854,
+            "allocatedBytes": 320
+          }
+        },
+        "PathOperationBenchmarks.DirectoryPath": {
+          "": {
+            "meanNs": 78.2389,
+            "allocatedBytes": 152
+          }
+        },
+        "PathOperationBenchmarks.FileName": {
+          "": {
+            "meanNs": 47.9628,
+            "allocatedBytes": 104
+          }
+        },
+        "PathOperationBenchmarks.FileNameWithoutExtension": {
+          "": {
+            "meanNs": 1.0805,
+            "allocatedBytes": 0
+          }
+        },
+        "PathOperationBenchmarks.RemoveExtension": {
+          "": {
+            "meanNs": 177.2574,
+            "allocatedBytes": 592
+          }
+        }
+      }
     }
   ]
 }
