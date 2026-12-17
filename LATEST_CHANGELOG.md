@@ -1,6 +1,6 @@
-## v6.0.2-pre.2 (prerelease)
+## v6.0.3 (patch)
 
-Changes since v6.0.2-pre.1:
+Changes since v6.0.2:
 
-- Bump the system group with 1 update (dependabot[bot])
+- ci: call the shared Update SDKs workflow instead of the inline script (#568) (matt-edmondson)
 
