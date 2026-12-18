@@ -1,3 +1,12 @@
+## v6.0.4 (patch)
+
+Changes since v6.0.3:
+
+- Annotate generated CompareTo and Equals for nullable context [patch] (matt-edmondson)
+- Merge main into dependabot/nuget/ktsu-f8dfae4fbb (matt-edmondson)
+- Merge origin/main into fix/541-alias-handwritten-quantities (Claude)
+- Alias QFactor and NormalizedParameter in every storage-type package [patch] (Claude)
+
 ## v6.0.3 (patch)
 
 Changes since v6.0.2:
@@ -2092,12 +2101,12 @@ Changes since v1.0.0:
 
 - Enhance GitHub Actions workflow by adding .NET SDK setup step with caching for improved build performance. (matt-edmondson)
 
-## v1.0.0
-
-Changes since v1.0.0-pre.1:
+## v1.0.0 (major)
 
 - Remove DebugConsole project and associated test files (matt-edmondson)
 - Add DebugConsole project and initial tests for SemanticString functionality (matt-edmondson)
+- Update copyright notice, enhance package versions, and improve documentation structure. Added new validation strategies and factory patterns for semantic strings, along with comprehensive guides for advanced usage and architecture. Refactored README to include links to new documentation and examples. (matt-edmondson)
+- initial version (matt-edmondson)
 
 ## v1.0.0-pre.1 (prerelease)
 

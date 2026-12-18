@@ -1,6 +1,9 @@
-## v6.0.3 (patch)
+## v6.0.4 (patch)
 
-Changes since v6.0.2:
+Changes since v6.0.3:
 
-- ci: call the shared Update SDKs workflow instead of the inline script (#568) (matt-edmondson)
+- Annotate generated CompareTo and Equals for nullable context [patch] (matt-edmondson)
+- Merge main into dependabot/nuget/ktsu-f8dfae4fbb (matt-edmondson)
+- Merge origin/main into fix/541-alias-handwritten-quantities (Claude)
+- Alias QFactor and NormalizedParameter in every storage-type package [patch] (Claude)
 
