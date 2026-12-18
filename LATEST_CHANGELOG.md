@@ -1,9 +1,7 @@
-## v6.0.4 (patch)
+## v6.0.5-pre.1 (prerelease)
 
-Changes since v6.0.3:
+Changes since v6.0.4:
 
-- Annotate generated CompareTo and Equals for nullable context [patch] (matt-edmondson)
-- Merge main into dependabot/nuget/ktsu-f8dfae4fbb (matt-edmondson)
-- Merge origin/main into fix/541-alias-handwritten-quantities (Claude)
-- Alias QFactor and NormalizedParameter in every storage-type package [patch] (Claude)
+- Bump the system group with 1 update (dependabot[bot])
+- Bump the ktsu group with 13 updates (dependabot[bot])
 
