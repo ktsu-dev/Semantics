@@ -11,191 +11,199 @@
 </style>
 <rect width="992" height="888" fill="#fcfcfb" />
 <text x="56" y="28" class="title">Semantics.Quantities performance by release</text>
-<text x="56" y="45" class="caption">18 releases · newest 6.0.3 · 2026-12-17</text>
+<text x="56" y="45" class="caption">19 releases · newest 6.0.4 · 2026-12-18</text>
 <rect x="56" y="62" width="9" height="9" rx="2" fill="#2a78d6" />
 <text x="71" y="70" class="section">Allocated bytes per operation</text>
 <text x="71" y="84" class="caption">Deterministic: the same code allocates the same bytes on any machine.</text>
 <text x="56" y="108" class="panel-title">Construct (double)</text>
 <line x1="62" y1="198.0" x2="258" y2="198.0" class="axis" />
-<polyline points="62.0,135.6 73.5,198.0 85.1,198.0 96.6,198.0 108.1,198.0 119.6,198.0 131.2,198.0 142.7,198.0 154.2,198.0 165.8,198.0 177.3,198.0 188.8,198.0 200.4,198.0 211.9,198.0 223.4,198.0 234.9,198.0 246.5,198.0 258.0,198.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="62.0,135.6 72.9,198.0 83.8,198.0 94.7,198.0 105.6,198.0 116.4,198.0 127.3,198.0 138.2,198.0 149.1,198.0 160.0,198.0 170.9,198.0 181.8,198.0 192.7,198.0 203.6,198.0 214.4,198.0 225.3,198.0 236.2,198.0 247.1,198.0 258.0,198.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="62.0" cy="135.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="73.5" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="85.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="96.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="108.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="119.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="131.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="142.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="154.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="165.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="177.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="188.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="200.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="211.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="223.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="234.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="246.5" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="72.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="83.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="94.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="105.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="116.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="127.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="138.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="149.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="160.0" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="170.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="181.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="192.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="203.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="214.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="225.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="236.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="247.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="258.0" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="258.0" y="189.0" class="value" text-anchor="end">0 B</text>
 <text x="62.0" y="126.6" class="muted-value" text-anchor="middle">48 B</text>
 <text x="284" y="108" class="panel-title">Construct (float)</text>
 <line x1="290" y1="198.0" x2="486" y2="198.0" class="axis" />
-<polyline points="290.0,135.6 301.5,198.0 313.1,198.0 324.6,198.0 336.1,198.0 347.6,198.0 359.2,198.0 370.7,198.0 382.2,198.0 393.8,198.0 405.3,198.0 416.8,198.0 428.4,198.0 439.9,198.0 451.4,198.0 462.9,198.0 474.5,198.0 486.0,198.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="290.0,135.6 300.9,198.0 311.8,198.0 322.7,198.0 333.6,198.0 344.4,198.0 355.3,198.0 366.2,198.0 377.1,198.0 388.0,198.0 398.9,198.0 409.8,198.0 420.7,198.0 431.6,198.0 442.4,198.0 453.3,198.0 464.2,198.0 475.1,198.0 486.0,198.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="290.0" cy="135.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="301.5" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="313.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="324.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="336.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="347.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="359.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="370.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="382.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="393.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="405.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="416.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="428.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="439.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="451.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="462.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="474.5" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="300.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="311.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="322.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="333.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="344.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="355.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="366.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="377.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="388.0" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="398.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="409.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="420.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="431.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="442.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="453.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="464.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="475.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="486.0" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="486.0" y="189.0" class="value" text-anchor="end">0 B</text>
 <text x="290.0" y="126.6" class="muted-value" text-anchor="middle">48 B</text>
 <text x="512" y="108" class="panel-title">Construct (decimal)</text>
 <line x1="518" y1="198.0" x2="714" y2="198.0" class="axis" />
-<polyline points="518.0,135.6 529.5,198.0 541.1,198.0 552.6,198.0 564.1,198.0 575.6,198.0 587.2,198.0 598.7,198.0 610.2,198.0 621.8,198.0 633.3,198.0 644.8,198.0 656.4,198.0 667.9,198.0 679.4,198.0 690.9,198.0 702.5,198.0 714.0,198.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="518.0,135.6 528.9,198.0 539.8,198.0 550.7,198.0 561.6,198.0 572.4,198.0 583.3,198.0 594.2,198.0 605.1,198.0 616.0,198.0 626.9,198.0 637.8,198.0 648.7,198.0 659.6,198.0 670.4,198.0 681.3,198.0 692.2,198.0 703.1,198.0 714.0,198.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="518.0" cy="135.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="529.5" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="541.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="552.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="564.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="575.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="587.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="598.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="610.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="621.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="633.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="644.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="656.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="667.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="679.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="690.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="702.5" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="528.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="539.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="550.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="561.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="572.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="583.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="594.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="605.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="616.0" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="626.9" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="637.8" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="648.7" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="659.6" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="670.4" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="681.3" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="692.2" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="703.1" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="714.0" cy="198.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="714.0" y="189.0" class="value" text-anchor="end">0 B</text>
 <text x="518.0" y="126.6" class="muted-value" text-anchor="middle">64 B</text>
 <text x="740" y="108" class="panel-title">Construct (precise)</text>
 <line x1="746" y1="198.0" x2="942" y2="198.0" class="axis" />
-<polyline points="746.0,135.6 757.5,177.2 769.1,177.2 780.6,177.2 792.1,177.2 803.6,177.2 815.2,177.2 826.7,177.2 838.2,177.2 849.8,177.2 861.3,177.2 872.8,177.2 884.4,177.2 895.9,177.2 907.4,177.2 918.9,177.2 930.5,177.2 942.0,177.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="746.0,135.6 756.9,177.2 767.8,177.2 778.7,177.2 789.6,177.2 800.4,177.2 811.3,177.2 822.2,177.2 833.1,177.2 844.0,177.2 854.9,177.2 865.8,177.2 876.7,177.2 887.6,177.2 898.4,177.2 909.3,177.2 920.2,177.2 931.1,177.2 942.0,177.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="746.0" cy="135.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="757.5" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="769.1" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="780.6" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="792.1" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="803.6" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="815.2" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="826.7" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="838.2" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="849.8" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="861.3" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="872.8" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="884.4" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="895.9" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="907.4" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="918.9" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="930.5" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="756.9" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="767.8" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="778.7" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="789.6" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="800.4" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="811.3" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="822.2" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="833.1" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="844.0" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="854.9" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="865.8" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="876.7" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="887.6" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="898.4" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="909.3" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="920.2" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="931.1" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="942.0" cy="177.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="942.0" y="168.2" class="value" text-anchor="end">40 B</text>
 <text x="746.0" y="126.6" class="muted-value" text-anchor="middle">120 B</text>
 <text x="56" y="240" class="panel-title">Read back (decimal)</text>
 <line x1="62" y1="330.0" x2="258" y2="330.0" class="axis" />
-<polyline points="62.0,330.0 73.5,330.0 85.1,330.0 96.6,330.0 108.1,330.0 119.6,330.0 131.2,330.0 142.7,330.0 154.2,330.0 165.8,330.0 177.3,330.0 188.8,330.0 200.4,330.0 211.9,330.0 223.4,330.0 234.9,330.0 246.5,330.0 258.0,330.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="62.0,330.0 72.9,330.0 83.8,330.0 94.7,330.0 105.6,330.0 116.4,330.0 127.3,330.0 138.2,330.0 149.1,330.0 160.0,330.0 170.9,330.0 181.8,330.0 192.7,330.0 203.6,330.0 214.4,330.0 225.3,330.0 236.2,330.0 247.1,330.0 258.0,330.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="62.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="73.5" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="85.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="96.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="108.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="119.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="131.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="142.7" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="154.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="165.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="177.3" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="188.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="200.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="211.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="223.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="234.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="246.5" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="72.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="83.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="94.7" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="105.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="116.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="127.3" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="138.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="149.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="160.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="170.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="181.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="192.7" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="203.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="214.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="225.3" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="236.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="247.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="258.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="258.0" y="321.0" class="value" text-anchor="end">0 B</text>
 <text x="62.0" y="321.0" class="muted-value" text-anchor="middle">0 B</text>
 <text x="284" y="240" class="panel-title">Read back (precise)</text>
 <line x1="290" y1="330.0" x2="486" y2="330.0" class="axis" />
-<polyline points="290.0,276.8 301.5,276.8 313.1,276.8 324.6,276.8 336.1,276.8 347.6,276.8 359.2,276.8 370.7,276.8 382.2,276.8 393.8,276.8 405.3,267.6 416.8,267.6 428.4,267.6 439.9,267.6 451.4,267.6 462.9,267.6 474.5,267.6 486.0,267.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="290.0,276.8 300.9,276.8 311.8,276.8 322.7,276.8 333.6,276.8 344.4,276.8 355.3,276.8 366.2,276.8 377.1,276.8 388.0,276.8 398.9,267.6 409.8,267.6 420.7,267.6 431.6,267.6 442.4,267.6 453.3,267.6 464.2,267.6 475.1,267.6 486.0,267.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="290.0" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="301.5" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="313.1" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="324.6" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="336.1" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="347.6" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="359.2" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="370.7" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="382.2" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="393.8" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="405.3" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="416.8" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="428.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="439.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="451.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="462.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="474.5" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="300.9" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="311.8" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="322.7" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="333.6" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="344.4" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="355.3" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="366.2" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="377.1" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="388.0" cy="276.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="398.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="409.8" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="420.7" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="431.6" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="442.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="453.3" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="464.2" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="475.1" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="486.0" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="486.0" y="258.6" class="value" text-anchor="end">272 B</text>
 <text x="290.0" y="267.8" class="muted-value" text-anchor="middle">232 B</text>
 <text x="512" y="240" class="panel-title">Vector length (decimal)</text>
 <line x1="518" y1="330.0" x2="714" y2="330.0" class="axis" />
-<polyline points="518.0,330.0 529.5,330.0 541.1,330.0 552.6,330.0 564.1,330.0 575.6,330.0 587.2,330.0 598.7,330.0 610.2,330.0 621.8,330.0 633.3,330.0 644.8,330.0 656.4,330.0 667.9,330.0 679.4,330.0 690.9,330.0 702.5,330.0 714.0,330.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="518.0,330.0 528.9,330.0 539.8,330.0 550.7,330.0 561.6,330.0 572.4,330.0 583.3,330.0 594.2,330.0 605.1,330.0 616.0,330.0 626.9,330.0 637.8,330.0 648.7,330.0 659.6,330.0 670.4,330.0 681.3,330.0 692.2,330.0 703.1,330.0 714.0,330.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="518.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="529.5" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="541.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="552.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="564.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="575.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="587.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="598.7" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="610.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="621.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="633.3" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="644.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="656.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="667.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="679.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="690.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="702.5" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="528.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="539.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="550.7" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="561.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="572.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="583.3" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="594.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="605.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="616.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="626.9" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="637.8" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="648.7" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="659.6" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="670.4" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="681.3" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="692.2" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="703.1" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="714.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="714.0" y="321.0" class="value" text-anchor="end">0 B</text>
 <text x="518.0" y="321.0" class="muted-value" text-anchor="middle">0 B</text>
 <text x="740" y="240" class="panel-title">CompareTo (double)</text>
 <line x1="746" y1="330.0" x2="942" y2="330.0" class="axis" />
-<polyline points="746.0,330.0 757.5,267.6 769.1,267.6 780.6,267.6 792.1,267.6 803.6,267.6 815.2,267.6 826.7,267.6 838.2,267.6 849.8,267.6 861.3,267.6 872.8,267.6 884.4,267.6 895.9,267.6 907.4,267.6 918.9,267.6 930.5,267.6 942.0,267.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="746.0,330.0 756.9,267.6 767.8,267.6 778.7,267.6 789.6,267.6 800.4,267.6 811.3,267.6 822.2,267.6 833.1,267.6 844.0,267.6 854.9,267.6 865.8,267.6 876.7,267.6 887.6,267.6 898.4,267.6 909.3,267.6 920.2,267.6 931.1,267.6 942.0,267.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="746.0" cy="330.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="757.5" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="769.1" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="780.6" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="792.1" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="803.6" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="815.2" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="826.7" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="838.2" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="849.8" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="861.3" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="872.8" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="884.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="895.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="907.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="918.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="930.5" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="756.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="767.8" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="778.7" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="789.6" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="800.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="811.3" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="822.2" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="833.1" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="844.0" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="854.9" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="865.8" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="876.7" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="887.6" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="898.4" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="909.3" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="920.2" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="931.1" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="942.0" cy="267.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" />
 <text x="942.0" y="258.6" class="value" text-anchor="end">24 B</text>
 <text x="746.0" y="321.0" class="muted-value" text-anchor="middle">0 B</text>
@@ -204,283 +212,295 @@
 <text x="71" y="382" class="caption">Divided by a reference loop measured in the same job, which cancels most of the difference between CI runners. Lower is faster.</text>
 <text x="56" y="406" class="panel-title">Construct (double)</text>
 <line x1="62" y1="496.0" x2="258" y2="496.0" class="axis" />
-<polyline points="62.0,433.6 73.5,489.2 85.1,491.7 96.6,491.8 108.1,491.8 119.6,491.7 131.2,491.8 142.7,491.8 154.2,488.4 165.8,489.3 177.3,492.2 188.8,493.5 200.4,492.7 211.9,493.3 223.4,492.8 234.9,492.8 246.5,491.9 258.0,493.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="62.0,433.6 72.9,489.2 83.8,491.7 94.7,491.8 105.6,491.8 116.4,491.7 127.3,491.8 138.2,491.8 149.1,488.4 160.0,489.3 170.9,492.2 181.8,493.5 192.7,492.7 203.6,493.3 214.4,492.8 225.3,492.8 236.2,491.9 247.1,493.4 258.0,491.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="62.0" cy="433.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="73.5" cy="489.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="85.1" cy="491.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="96.6" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="108.1" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="119.6" cy="491.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="131.2" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="142.7" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="154.2" cy="488.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="165.8" cy="489.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="177.3" cy="492.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="188.8" cy="493.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="200.4" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="211.9" cy="493.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="223.4" cy="492.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="234.9" cy="492.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="246.5" cy="491.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="258.0" cy="493.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="258.0" y="484.4" class="value" text-anchor="end">0.0028×</text>
+<circle cx="72.9" cy="489.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="83.8" cy="491.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="94.7" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="105.6" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="116.4" cy="491.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="127.3" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="138.2" cy="491.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="149.1" cy="488.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="160.0" cy="489.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="170.9" cy="492.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="181.8" cy="493.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="192.7" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="203.6" cy="493.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="214.4" cy="492.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="225.3" cy="492.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="236.2" cy="491.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="247.1" cy="493.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="258.0" cy="491.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="258.0" y="482.9" class="value" text-anchor="end">0.0045×</text>
 <text x="62.0" y="424.6" class="muted-value" text-anchor="middle">0.0676×</text>
 <text x="284" y="406" class="panel-title">Construct (float)</text>
 <line x1="290" y1="496.0" x2="486" y2="496.0" class="axis" />
-<polyline points="290.0,433.6 301.5,493.9 313.1,494.0 324.6,494.0 336.1,494.1 347.6,494.0 359.2,494.0 370.7,494.1 382.2,491.6 393.8,491.7 405.3,492.2 416.8,493.5 428.4,492.7 439.9,493.3 451.4,492.7 462.9,492.7 474.5,491.4 486.0,493.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="290.0,433.6 300.9,493.9 311.8,494.0 322.7,494.0 333.6,494.1 344.4,494.0 355.3,494.0 366.2,494.1 377.1,491.6 388.0,491.7 398.9,492.2 409.8,493.5 420.7,492.7 431.6,493.3 442.4,492.7 453.3,492.7 464.2,491.4 475.1,493.3 486.0,492.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="290.0" cy="433.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="301.5" cy="493.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="313.1" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="324.6" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="336.1" cy="494.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="347.6" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="359.2" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="370.7" cy="494.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="382.2" cy="491.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="393.8" cy="491.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="405.3" cy="492.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="416.8" cy="493.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="428.4" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="439.9" cy="493.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="451.4" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="462.9" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="474.5" cy="491.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="486.0" cy="493.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="486.0" y="484.3" class="value" text-anchor="end">0.0028×</text>
+<circle cx="300.9" cy="493.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="311.8" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="322.7" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="333.6" cy="494.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="344.4" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="355.3" cy="494.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="366.2" cy="494.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="377.1" cy="491.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="388.0" cy="491.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="398.9" cy="492.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="409.8" cy="493.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="420.7" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="431.6" cy="493.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="442.4" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="453.3" cy="492.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="464.2" cy="491.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="475.1" cy="493.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="486.0" cy="492.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="486.0" y="483.4" class="value" text-anchor="end">0.0038×</text>
 <text x="290.0" y="424.6" class="muted-value" text-anchor="middle">0.0647×</text>
 <text x="512" y="406" class="panel-title">Construct (decimal)</text>
 <line x1="518" y1="496.0" x2="714" y2="496.0" class="axis" />
-<polyline points="518.0,433.6 529.5,483.9 541.1,483.9 552.6,483.5 564.1,483.7 575.6,483.7 587.2,483.8 598.7,485.4 610.2,474.6 621.8,475.4 633.3,448.7 644.8,461.9 656.4,449.2 667.9,459.0 679.4,449.7 690.9,447.7 702.5,454.8 714.0,456.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="518.0,433.6 528.9,483.9 539.8,483.9 550.7,483.5 561.6,483.7 572.4,483.7 583.3,483.8 594.2,485.4 605.1,474.6 616.0,475.4 626.9,448.7 637.8,461.9 648.7,449.2 659.6,459.0 670.4,449.7 681.3,447.7 692.2,454.8 703.1,456.7 714.0,457.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="518.0" cy="433.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="529.5" cy="483.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="541.1" cy="483.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="552.6" cy="483.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="564.1" cy="483.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="575.6" cy="483.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="587.2" cy="483.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="598.7" cy="485.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="610.2" cy="474.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="621.8" cy="475.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="633.3" cy="448.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="644.8" cy="461.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="656.4" cy="449.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="667.9" cy="459.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="679.4" cy="449.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="690.9" cy="447.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="702.5" cy="454.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="714.0" cy="456.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="714.0" y="447.7" class="value" text-anchor="end">0.0650×</text>
+<circle cx="528.9" cy="483.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="539.8" cy="483.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="550.7" cy="483.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="561.6" cy="483.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="572.4" cy="483.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="583.3" cy="483.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="594.2" cy="485.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="605.1" cy="474.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="616.0" cy="475.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="626.9" cy="448.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="637.8" cy="461.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="648.7" cy="449.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="659.6" cy="459.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="670.4" cy="449.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="681.3" cy="447.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="692.2" cy="454.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="703.1" cy="456.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="714.0" cy="457.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="714.0" y="448.7" class="value" text-anchor="end">0.0633×</text>
 <text x="518.0" y="424.6" class="muted-value" text-anchor="middle">0.103×</text>
 <text x="740" y="406" class="panel-title">Construct (precise)</text>
 <line x1="746" y1="496.0" x2="942" y2="496.0" class="axis" />
-<polyline points="746.0,433.6 757.5,441.7 769.1,442.6 780.6,442.1 792.1,442.5 803.6,442.0 815.2,441.0 826.7,483.1 838.2,481.5 849.8,481.4 861.3,485.6 872.8,488.0 884.4,483.4 895.9,487.0 907.4,486.0 918.9,486.1 930.5,485.0 942.0,485.2" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="746.0,433.6 756.9,441.7 767.8,442.6 778.7,442.1 789.6,442.5 800.4,442.0 811.3,441.0 822.2,483.1 833.1,481.5 844.0,481.4 854.9,485.6 865.8,488.0 876.7,483.4 887.6,487.0 898.4,486.0 909.3,486.1 920.2,485.0 931.1,485.2 942.0,485.1" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="746.0" cy="433.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="757.5" cy="441.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="769.1" cy="442.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="780.6" cy="442.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="792.1" cy="442.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="803.6" cy="442.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="815.2" cy="441.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="826.7" cy="483.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="838.2" cy="481.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="849.8" cy="481.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="861.3" cy="485.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="872.8" cy="488.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="884.4" cy="483.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="895.9" cy="487.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="907.4" cy="486.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="918.9" cy="486.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="930.5" cy="485.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="942.0" cy="485.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="942.0" y="476.2" class="value" text-anchor="end">0.196×</text>
+<circle cx="756.9" cy="441.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="767.8" cy="442.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="778.7" cy="442.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="789.6" cy="442.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="800.4" cy="442.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="811.3" cy="441.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="822.2" cy="483.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="833.1" cy="481.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="844.0" cy="481.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="854.9" cy="485.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="865.8" cy="488.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="876.7" cy="483.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="887.6" cy="487.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="898.4" cy="486.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="909.3" cy="486.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="920.2" cy="485.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="931.1" cy="485.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="942.0" cy="485.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="942.0" y="476.1" class="value" text-anchor="end">0.198×</text>
 <text x="746.0" y="424.6" class="muted-value" text-anchor="middle">1.13×</text>
 <text x="56" y="538" class="panel-title">Read back (decimal)</text>
 <line x1="62" y1="628.0" x2="258" y2="628.0" class="axis" />
-<polyline points="62.0,574.3 73.5,572.8 85.1,574.2 96.6,573.1 108.1,572.5 119.6,574.6 131.2,574.6 142.7,567.2 154.2,566.6 165.8,565.6 177.3,576.7 188.8,588.6 200.4,576.3 211.9,585.2 223.4,576.8 234.9,575.5 246.5,579.6 258.0,581.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="62.0,574.3 72.9,572.8 83.8,574.2 94.7,573.1 105.6,572.5 116.4,574.6 127.3,574.6 138.2,567.2 149.1,566.6 160.0,565.6 170.9,576.7 181.8,588.6 192.7,576.3 203.6,585.2 214.4,576.8 225.3,575.5 236.2,579.6 247.1,581.9 258.0,581.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="62.0" cy="574.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="73.5" cy="572.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="85.1" cy="574.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="96.6" cy="573.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="108.1" cy="572.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="119.6" cy="574.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="131.2" cy="574.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="142.7" cy="567.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="154.2" cy="566.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="165.8" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="177.3" cy="576.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="188.8" cy="588.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="200.4" cy="576.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="211.9" cy="585.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="223.4" cy="576.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="234.9" cy="575.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="246.5" cy="579.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="258.0" cy="581.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="258.0" y="572.9" class="value" text-anchor="end">0.134×</text>
+<circle cx="72.9" cy="572.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="83.8" cy="574.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="94.7" cy="573.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="105.6" cy="572.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="116.4" cy="574.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="127.3" cy="574.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="138.2" cy="567.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="149.1" cy="566.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="160.0" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="170.9" cy="576.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="181.8" cy="588.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="192.7" cy="576.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="203.6" cy="585.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="214.4" cy="576.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="225.3" cy="575.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="236.2" cy="579.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="247.1" cy="581.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="258.0" cy="581.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="258.0" y="572.3" class="value" text-anchor="end">0.136×</text>
 <text x="62.0" y="565.3" class="muted-value" text-anchor="middle">0.156×</text>
 <text x="284" y="538" class="panel-title">Read back (precise)</text>
 <line x1="290" y1="628.0" x2="486" y2="628.0" class="axis" />
-<polyline points="290.0,566.0 301.5,566.1 313.1,566.2 324.6,566.4 336.1,566.8 347.6,567.0 359.2,565.6 370.7,587.2 382.2,588.1 393.8,588.4 405.3,599.9 416.8,605.0 428.4,601.2 439.9,602.9 451.4,601.2 462.9,600.9 474.5,601.9 486.0,601.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="290.0,566.0 300.9,566.1 311.8,566.2 322.7,566.4 333.6,566.8 344.4,567.0 355.3,565.6 366.2,587.2 377.1,588.1 388.0,588.4 398.9,599.9 409.8,605.0 420.7,601.2 431.6,602.9 442.4,601.2 453.3,600.9 464.2,601.9 475.1,601.9 486.0,602.1" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="290.0" cy="566.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="301.5" cy="566.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="313.1" cy="566.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="324.6" cy="566.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="336.1" cy="566.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="347.6" cy="567.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="359.2" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="370.7" cy="587.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="382.2" cy="588.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="393.8" cy="588.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="405.3" cy="599.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="416.8" cy="605.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="428.4" cy="601.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="439.9" cy="602.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="451.4" cy="601.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="462.9" cy="600.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="474.5" cy="601.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="486.0" cy="601.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="486.0" y="592.9" class="value" text-anchor="end">0.928×</text>
+<circle cx="300.9" cy="566.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="311.8" cy="566.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="322.7" cy="566.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="333.6" cy="566.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="344.4" cy="567.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="355.3" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="366.2" cy="587.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="377.1" cy="588.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="388.0" cy="588.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="398.9" cy="599.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="409.8" cy="605.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="420.7" cy="601.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="431.6" cy="602.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="442.4" cy="601.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="453.3" cy="600.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="464.2" cy="601.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="475.1" cy="601.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="486.0" cy="602.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="486.0" y="593.1" class="value" text-anchor="end">0.922×</text>
 <text x="290.0" y="557.0" class="muted-value" text-anchor="middle">2.20×</text>
 <text x="512" y="538" class="panel-title">Vector length (decimal)</text>
 <line x1="518" y1="628.0" x2="714" y2="628.0" class="axis" />
-<polyline points="518.0,612.9 529.5,613.1 541.1,612.0 552.6,612.8 564.1,612.9 575.6,612.9 587.2,613.1 598.7,580.6 610.2,579.4 621.8,579.1 633.3,565.6 644.8,580.7 656.4,568.9 667.9,576.4 679.4,568.3 690.9,570.2 702.5,577.5 714.0,577.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="518.0,612.9 528.9,613.1 539.8,612.0 550.7,612.8 561.6,612.9 572.4,612.9 583.3,613.1 594.2,580.6 605.1,579.4 616.0,579.1 626.9,565.6 637.8,580.7 648.7,568.9 659.6,576.4 670.4,568.3 681.3,570.2 692.2,577.5 703.1,577.6 714.0,577.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="518.0" cy="612.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="529.5" cy="613.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="541.1" cy="612.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="552.6" cy="612.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="564.1" cy="612.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="575.6" cy="612.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="587.2" cy="613.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="598.7" cy="580.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="610.2" cy="579.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="621.8" cy="579.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="633.3" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="644.8" cy="580.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="656.4" cy="568.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="667.9" cy="576.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="679.4" cy="568.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="690.9" cy="570.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="702.5" cy="577.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="714.0" cy="577.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="714.0" y="568.6" class="value" text-anchor="end">1.20×</text>
+<circle cx="528.9" cy="613.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="539.8" cy="612.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="550.7" cy="612.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="561.6" cy="612.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="572.4" cy="612.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="583.3" cy="613.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="594.2" cy="580.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="605.1" cy="579.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="616.0" cy="579.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="626.9" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="637.8" cy="580.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="648.7" cy="568.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="659.6" cy="576.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="670.4" cy="568.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="681.3" cy="570.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="692.2" cy="577.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="703.1" cy="577.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="714.0" cy="577.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="714.0" y="568.3" class="value" text-anchor="end">1.20×</text>
 <text x="518.0" y="603.9" class="muted-value" text-anchor="middle">0.359×</text>
 <text x="740" y="538" class="panel-title">CompareTo (double)</text>
 <line x1="746" y1="628.0" x2="942" y2="628.0" class="axis" />
-<polyline points="746.0,609.4 757.5,567.2 769.1,571.2 780.6,571.3 792.1,568.3 803.6,565.7 815.2,568.5 826.7,565.6 838.2,571.6 849.8,569.7 861.3,602.5 872.8,608.9 884.4,600.0 895.9,608.7 907.4,604.1 918.9,599.4 930.5,589.8 942.0,601.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="746.0,609.4 756.9,567.2 767.8,571.2 778.7,571.3 789.6,568.3 800.4,565.7 811.3,568.5 822.2,565.6 833.1,571.6 844.0,569.7 854.9,602.5 865.8,608.9 876.7,600.0 887.6,608.7 898.4,604.1 909.3,599.4 920.2,589.8 931.1,601.6 942.0,599.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="746.0" cy="609.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="757.5" cy="567.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="769.1" cy="571.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="780.6" cy="571.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="792.1" cy="568.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="803.6" cy="565.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="815.2" cy="568.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="826.7" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="838.2" cy="571.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="849.8" cy="569.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="861.3" cy="602.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="872.8" cy="608.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="884.4" cy="600.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="895.9" cy="608.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="907.4" cy="604.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="918.9" cy="599.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="930.5" cy="589.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="942.0" cy="601.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
-<text x="942.0" y="592.6" class="value" text-anchor="end">0.0139×</text>
+<circle cx="756.9" cy="567.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="767.8" cy="571.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="778.7" cy="571.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="789.6" cy="568.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="800.4" cy="565.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="811.3" cy="568.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="822.2" cy="565.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="833.1" cy="571.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="844.0" cy="569.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="854.9" cy="602.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="865.8" cy="608.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="876.7" cy="600.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="887.6" cy="608.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="898.4" cy="604.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="909.3" cy="599.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="920.2" cy="589.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="931.1" cy="601.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="942.0" cy="599.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" />
+<text x="942.0" y="590.7" class="value" text-anchor="end">0.0149×</text>
 <text x="746.0" y="600.4" class="muted-value" text-anchor="middle">0.0098×</text>
 <rect x="56" y="658" width="9" height="9" rx="2" fill="#2e8b57" />
 <text x="71" y="666" class="section">Cost of the quantity wrapper over the bare storage type</text>
 <text x="71" y="680" class="caption">Divided by the identical loop on the bare storage type, measured beside it. A quantity holds one value and adds no work of its own, so this belongs at 1.</text>
 <text x="56" y="704" class="panel-title">Add (double)</text>
 <line x1="62" y1="794.0" x2="258" y2="794.0" class="axis" />
-<polyline points="62.0,731.6 73.5,791.7 85.1,791.8 96.6,791.8 108.1,791.8 119.6,791.7 131.2,791.8 142.7,791.7 154.2,791.8 165.8,791.8 177.3,791.8 188.8,791.8 200.4,791.8 211.9,791.7 223.4,791.8 234.9,791.8 246.5,791.5 258.0,791.2" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="62.0,731.6 72.9,791.7 83.8,791.8 94.7,791.8 105.6,791.8 116.4,791.7 127.3,791.8 138.2,791.7 149.1,791.8 160.0,791.8 170.9,791.8 181.8,791.8 192.7,791.8 203.6,791.7 214.4,791.8 225.3,791.8 236.2,791.5 247.1,791.2 258.0,791.4" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="62.0" cy="731.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="73.5" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="85.1" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="96.6" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="108.1" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="119.6" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="131.2" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="142.7" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="154.2" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="165.8" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="177.3" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="188.8" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="200.4" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="211.9" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="223.4" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="234.9" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="246.5" cy="791.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="258.0" cy="791.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<text x="258.0" y="782.2" class="value" text-anchor="end">1.23×</text>
+<circle cx="72.9" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="83.8" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="94.7" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="105.6" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="116.4" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="127.3" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="138.2" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="149.1" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="160.0" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="170.9" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="181.8" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="192.7" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="203.6" cy="791.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="214.4" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="225.3" cy="791.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="236.2" cy="791.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="247.1" cy="791.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="258.0" cy="791.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<text x="258.0" y="782.4" class="value" text-anchor="end">1.15×</text>
 <text x="62.0" y="722.6" class="muted-value" text-anchor="middle">27.8×</text>
 <text x="284" y="704" class="panel-title">Multiply (double)</text>
 <line x1="290" y1="794.0" x2="486" y2="794.0" class="axis" />
-<polyline points="290.0,731.6 301.5,793.0 313.1,793.0 324.6,793.0 336.1,793.0 347.6,793.0 359.2,793.0 370.7,793.0 382.2,793.0 393.8,793.0 405.3,792.9 416.8,792.9 428.4,792.9 439.9,792.9 451.4,792.9 462.9,792.9 474.5,792.9 486.0,792.9" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="290.0,731.6 300.9,793.0 311.8,793.0 322.7,793.0 333.6,793.0 344.4,793.0 355.3,793.0 366.2,793.0 377.1,793.0 388.0,793.0 398.9,792.9 409.8,792.9 420.7,792.9 431.6,792.9 442.4,792.9 453.3,792.9 464.2,792.9 475.1,792.9 486.0,792.9" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="290.0" cy="731.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="301.5" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="313.1" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="324.6" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="336.1" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="347.6" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="359.2" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="370.7" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="382.2" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="393.8" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="405.3" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="416.8" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="428.4" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="439.9" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="451.4" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="462.9" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="474.5" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="300.9" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="311.8" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="322.7" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="333.6" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="344.4" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="355.3" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="366.2" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="377.1" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="388.0" cy="793.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="398.9" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="409.8" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="420.7" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="431.6" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="442.4" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="453.3" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="464.2" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="475.1" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
 <circle cx="486.0" cy="792.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<text x="486.0" y="783.9" class="value" text-anchor="end">1.01×</text>
+<text x="486.0" y="783.9" class="value" text-anchor="end">0.980×</text>
 <text x="290.0" y="722.6" class="muted-value" text-anchor="middle">56.4×</text>
 <text x="512" y="704" class="panel-title">Multiply (decimal)</text>
 <line x1="518" y1="794.0" x2="714" y2="794.0" class="axis" />
-<polyline points="518.0,731.6 529.5,770.3 541.1,770.3 552.6,770.5 564.1,770.3 575.6,769.1 587.2,770.0 598.7,770.5 610.2,770.0 621.8,770.4 633.3,769.3 644.8,771.4 656.4,771.7 667.9,773.5 679.4,771.8 690.9,771.9 702.5,772.4 714.0,773.1" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="518.0,731.6 528.9,770.3 539.8,770.3 550.7,770.5 561.6,770.3 572.4,769.1 583.3,770.0 594.2,770.5 605.1,770.0 616.0,770.4 626.9,769.3 637.8,771.4 648.7,771.7 659.6,773.5 670.4,771.8 681.3,771.9 692.2,772.4 703.1,773.1 714.0,772.3" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="518.0" cy="731.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="529.5" cy="770.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="541.1" cy="770.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="552.6" cy="770.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="564.1" cy="770.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="575.6" cy="769.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="587.2" cy="770.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="598.7" cy="770.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="610.2" cy="770.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="621.8" cy="770.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="633.3" cy="769.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="644.8" cy="771.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="656.4" cy="771.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="667.9" cy="773.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="679.4" cy="771.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="690.9" cy="771.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="702.5" cy="772.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="714.0" cy="773.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<text x="714.0" y="764.1" class="value" text-anchor="end">0.762×</text>
+<circle cx="528.9" cy="770.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="539.8" cy="770.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="550.7" cy="770.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="561.6" cy="770.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="572.4" cy="769.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="583.3" cy="770.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="594.2" cy="770.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="605.1" cy="770.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="616.0" cy="770.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="626.9" cy="769.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="637.8" cy="771.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="648.7" cy="771.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="659.6" cy="773.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="670.4" cy="771.8" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="681.3" cy="771.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="692.2" cy="772.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="703.1" cy="773.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="714.0" cy="772.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<text x="714.0" y="763.3" class="value" text-anchor="end">0.791×</text>
 <text x="518.0" y="722.6" class="muted-value" text-anchor="middle">2.27×</text>
 <text x="740" y="704" class="panel-title">Multiply (precise)</text>
 <line x1="746" y1="794.0" x2="942" y2="794.0" class="axis" />
-<polyline points="746.0,731.6 757.5,745.4 769.1,745.5 780.6,746.1 792.1,744.6 803.6,746.2 815.2,744.7 826.7,746.2 838.2,748.0 849.8,745.6 861.3,745.4 872.8,743.0 884.4,739.3 895.9,741.5 907.4,745.2 918.9,743.1 930.5,741.2 942.0,741.7" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="746.0,731.6 756.9,745.4 767.8,745.5 778.7,746.1 789.6,744.6 800.4,746.2 811.3,744.7 822.2,746.2 833.1,748.0 844.0,745.6 854.9,745.4 865.8,743.0 876.7,739.3 887.6,741.5 898.4,745.2 909.3,743.1 920.2,741.2 931.1,741.7 942.0,741.9" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="746.0" cy="731.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="757.5" cy="745.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="769.1" cy="745.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="780.6" cy="746.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="792.1" cy="744.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="803.6" cy="746.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="815.2" cy="744.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="826.7" cy="746.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="838.2" cy="748.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="849.8" cy="745.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="861.3" cy="745.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="872.8" cy="743.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="884.4" cy="739.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="895.9" cy="741.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="907.4" cy="745.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="918.9" cy="743.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="930.5" cy="741.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<circle cx="942.0" cy="741.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
-<text x="942.0" y="732.7" class="value" text-anchor="end">1.11×</text>
+<circle cx="756.9" cy="745.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="767.8" cy="745.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="778.7" cy="746.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="789.6" cy="744.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="800.4" cy="746.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="811.3" cy="744.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="822.2" cy="746.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="833.1" cy="748.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="844.0" cy="745.6" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="854.9" cy="745.4" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="865.8" cy="743.0" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="876.7" cy="739.3" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="887.6" cy="741.5" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="898.4" cy="745.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="909.3" cy="743.1" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="920.2" cy="741.2" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="931.1" cy="741.7" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<circle cx="942.0" cy="741.9" r="4" fill="#2e8b57" stroke="#fcfcfb" stroke-width="2" />
+<text x="942.0" y="732.9" class="value" text-anchor="end">1.11×</text>
 <text x="746.0" y="722.6" class="muted-value" text-anchor="middle">1.33×</text>
-<text x="56" y="830" class="tick">releases, oldest to newest: 3.3.1 → 4.1.0 → 4.3.2 → 5.1.0 → 5.2.4 → 6.0.0 → 6.0.1-pre.2 → 6.0.2-pre.1 → 6.0.2 → 6.0.3</text>
-<text x="56" y="846" class="caption">Measured on AMD EPYC 7763, AMD EPYC 9V45, AMD EPYC 9V74, INTEL XEON PLATINUM 8573C, Intel Xeon 6973P-C, Intel Xeon Processor 2.80GHz. Full tables: Semantics.Benchmarks.</text>
+<text x="56" y="830" class="tick">releases, oldest to newest: 3.3.1 → 4.1.0 → 4.3.2 → 5.1.0 → 5.2.4 → 6.0.0 → 6.0.1-pre.2 → 6.0.2-pre.1 → 6.0.2 → 6.0.4</text>
+<text x="56" y="846" class="caption">Measured on AMD EPYC 7763, AMD EPYC 9V45, AMD EPYC 9V74, INTEL XEON PLATINUM 8573C, Intel Xeon 6973P-C, Intel Xeon 6975P-C, Intel Xeon Processor 2.80GHz. Full tables: Semantics.Benchmarks.</text>
 </svg>
