@@ -59,7 +59,7 @@ public sealed record AbsoluteFilePath : SemanticFilePath<AbsoluteFilePath>, IAbs
 	/// <summary>
 	/// Changes the file extension of this path.
 	/// </summary>
-	/// <param name="newExtension">The new file extension (including the dot).</param>
+	/// <param name="newExtension">The new file extension (including the dot). An empty extension removes the extension.</param>
 	/// <returns>A new <see cref="AbsoluteFilePath"/> with the changed extension.</returns>
 	public AbsoluteFilePath ChangeExtension(FileExtension newExtension)
 	{
