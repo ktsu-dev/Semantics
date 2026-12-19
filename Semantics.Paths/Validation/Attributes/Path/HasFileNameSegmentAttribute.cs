@@ -86,16 +86,6 @@ internal static class FileNameSegment
 	/// </summary>
 	/// <param name="path">The path to check.</param>
 	/// <returns><see langword="true"/> if the path is its own root; otherwise, <see langword="false"/>.</returns>
-	internal static bool IsRoot(string path)
-	{
-		try
-		{
-			return Path.IsPathRooted(path) && string.Equals(Path.GetPathRoot(path), path, StringComparison.Ordinal);
-		}
-		catch (ArgumentException)
-		{
-			// .NET Framework throws for characters it considers invalid in a path; such a path is not a root.
-			return false;
-		}
-	}
+	internal static bool IsRoot(string path) =>
+		Path.IsPathRooted(path) && string.Equals(Path.GetPathRoot(path), path, StringComparison.Ordinal);
 }

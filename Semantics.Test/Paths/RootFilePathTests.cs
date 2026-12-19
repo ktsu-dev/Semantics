@@ -56,6 +56,15 @@ public sealed class RootFilePathTests
 	}
 
 	[TestMethod]
+	public void IsRoot_IsTrueOnlyForARoot()
+	{
+		Assert.IsTrue(FileNameSegment.IsRoot(TestPaths.Root));
+		Assert.IsFalse(FileNameSegment.IsRoot(TestPaths.Absolute("a.txt")));
+		Assert.IsFalse(FileNameSegment.IsRoot(TestPaths.Relative("a", "b.txt")));
+		Assert.IsFalse(FileNameSegment.IsRoot("a.txt"));
+	}
+
+	[TestMethod]
 	public void FilePaths_AcceptAFileDirectlyUnderTheRoot()
 	{
 		string file = TestPaths.Absolute("a.txt");
