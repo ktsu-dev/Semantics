@@ -3,15 +3,18 @@
 namespace ktsu.Semantics.Paths;
 
 using System;
+using System.IO;
 using ktsu.Semantics.Strings;
 
 /// <summary>
-/// Validates that a file path's final segment can be a file name: it is not <c>.</c> or <c>..</c>.
+/// Validates that a file path's final segment can be a file name: it is not <c>.</c> or <c>..</c>, and
+/// the path is not a filesystem root such as <c>/</c>, <c>C:\</c> or <c>\\server\share</c>.
 /// </summary>
 /// <remarks>
 /// A path ending in <c>.</c> or <c>..</c> names a directory, so typing it as a file would let
 /// <c>dir / FileName.Create("..")</c> escape <c>dir</c>, and the extension members would read the
-/// dots as an extension separator. Applied to every file path type through
+/// dots as an extension separator. A root has no final segment at all, so typing it as a file would give
+/// it an empty <see cref="FileName"/> and an empty directory. Applied to every file path type through
 /// <see cref="SemanticFilePath{TDerived}"/>, so a valid file path always has a valid <see cref="FileName"/>.
 /// Directory paths are unaffected: a directory may legitimately be named <c>..</c>.
 /// </remarks>
@@ -30,7 +33,8 @@ internal sealed class HasFileNameSegmentAttribute : NativeSemanticStringValidati
 	private sealed class FileNameSegmentValidator : ValidationAdapter
 	{
 		/// <summary>
-		/// Validates that the segment after the last directory separator is not <c>.</c> or <c>..</c>.
+		/// Validates that the segment after the last directory separator is not empty, <c>.</c> or <c>..</c>,
+		/// and that the value is not a filesystem root.
 		/// </summary>
 		/// <param name="value">The string value to validate</param>
 		/// <returns>A validation result indicating success or failure</returns>
@@ -42,8 +46,13 @@ internal sealed class HasFileNameSegmentAttribute : NativeSemanticStringValidati
 			}
 
 			string segment = value.Substring(value.LastIndexOfAny(['/', '\\']) + 1);
-			return FileNameSegment.IsDotSegment(segment)
-				? ValidationResult.Failure(FileNameSegment.DotSegmentError)
+			if (FileNameSegment.IsDotSegment(segment))
+			{
+				return ValidationResult.Failure(FileNameSegment.DotSegmentError);
+			}
+
+			return segment.Length == 0 || FileNameSegment.IsRoot(value)
+				? ValidationResult.Failure(FileNameSegment.RootError)
 				: ValidationResult.Success();
 		}
 	}
@@ -65,4 +74,18 @@ internal static class FileNameSegment
 	/// <param name="segment">The segment to check.</param>
 	/// <returns><see langword="true"/> if the segment is <c>.</c> or <c>..</c>; otherwise, <see langword="false"/>.</returns>
 	internal static bool IsDotSegment(string segment) => segment is "." or "..";
+
+	/// <summary>
+	/// The error reported for a file path that is a filesystem root.
+	/// </summary>
+	internal const string RootError = "A file path cannot be a filesystem root, which names a directory.";
+
+	/// <summary>
+	/// Checks whether a path is a filesystem root with no segment after it, such as <c>\\server\share</c>
+	/// on Windows, whose final segment is not empty.
+	/// </summary>
+	/// <param name="path">The path to check.</param>
+	/// <returns><see langword="true"/> if the path is its own root; otherwise, <see langword="false"/>.</returns>
+	internal static bool IsRoot(string path) =>
+		Path.IsPathRooted(path) && string.Equals(Path.GetPathRoot(path), path, StringComparison.Ordinal);
 }
