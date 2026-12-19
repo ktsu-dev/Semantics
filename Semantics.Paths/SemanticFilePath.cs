@@ -14,9 +14,9 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 	/// </summary>
 	/// <remarks>
 	/// Only the file-name segment is searched, so a dot in a directory name (<c>./notes.txt</c>,
-	/// <c>/opt/app.v2/README</c>) is never mistaken for an extension. A leading dot in the file name
-	/// marks a dotfile rather than an extension: <c>.bashrc</c> has no extension, and
-	/// <c>.config.json</c> has <c>.json</c>.
+	/// <c>/opt/app.v2/README</c>) is never mistaken for an extension. Leading dots in the file name
+	/// mark a dotfile rather than an extension: <c>.bashrc</c> and <c>..hidden</c> have no extension,
+	/// <c>.config.json</c> has <c>.json</c>, and a name made only of dots, such as <c>...</c>, has none.
 	/// </remarks>
 	public FileExtension FileExtension
 	{
@@ -25,9 +25,9 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 			string path = WeakString;
 			int nameStart = FileNameStart(path);
 
-			// A dot at the start of the name, or before it, is not an extension; neither is a trailing dot
+			// A leading dot of the name, or a dot before it, is not an extension; neither is a trailing dot
 			int lastDotIndex = path.LastIndexOf('.');
-			if (lastDotIndex <= nameStart || lastDotIndex == path.Length - 1)
+			if (lastDotIndex < FirstNonDotOfName(path, nameStart) || lastDotIndex == path.Length - 1)
 			{
 				return FileExtension.Create<FileExtension>("");
 			}
@@ -41,8 +41,9 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 	/// </summary>
 	/// <remarks>
 	/// Follows the same rules as <see cref="FileExtension"/>: only the file-name segment is searched,
-	/// a leading dot in the file name is not an extension, so <c>.bashrc</c> has none, and a trailing dot
-	/// is not part of one, so <c>report.</c> has none and <c>archive.tar.</c> has <c>.tar</c>.
+	/// leading dots in the file name are not an extension, so <c>.bashrc</c> and <c>...</c> have none, and
+	/// trailing dots are not part of one, so <c>report.</c> and <c>b..</c> have none and <c>archive.tar.</c>
+	/// and <c>archive.tar..</c> have <c>.tar</c>.
 	/// </remarks>
 	public FileExtension FullFileExtension
 	{
@@ -51,15 +52,15 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 			string path = WeakString;
 			int nameStart = FileNameStart(path);
 
-			// A trailing dot is not an extension, as FileExtension treats it
+			// Trailing dots are not an extension, as FileExtension treats one
 			int end = path.Length;
-			if (end - 1 > nameStart && path[end - 1] == '.')
+			while (end - 1 > nameStart && path[end - 1] == '.')
 			{
 				end--;
 			}
 
-			// Skip the name's first character, so a dotfile's leading dot is not taken as an extension
-			int searchStart = nameStart + 1;
+			// Skip the name's leading dots, so a dotfile's leading dot is not taken as an extension
+			int searchStart = FirstNonDotOfName(path, nameStart);
 			int firstDotIndex = searchStart < end ? path.IndexOf('.', searchStart, end - searchStart) : -1;
 			if (firstDotIndex == -1)
 			{
@@ -78,9 +79,27 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 	private static int FileNameStart(string path) => path.LastIndexOfAny(['/', '\\']) + 1;
 
 	/// <summary>
+	/// Returns the index of the first character of the file name that is not a dot.
+	/// </summary>
+	/// <param name="path">The path to inspect.</param>
+	/// <param name="nameStart">The index of the first character of the file-name segment.</param>
+	/// <returns>The index of that character, or the length of <paramref name="path"/> if the name is only dots.</returns>
+	private static int FirstNonDotOfName(string path, int nameStart)
+	{
+		int index = nameStart;
+		while (index < path.Length && path[index] == '.')
+		{
+			index++;
+		}
+
+		return index;
+	}
+
+	/// <summary>
 	/// Gets the path with its <see cref="FileExtension"/> removed, so a dotfile such as <c>.bashrc</c>,
 	/// which has no extension, keeps its whole name. A trailing dot after the name (<c>file.</c>) is
-	/// removed too, as <see cref="Path.ChangeExtension(string, string)"/> removes it.
+	/// removed too, as <see cref="Path.ChangeExtension(string, string)"/> removes it, unless the name is
+	/// made only of dots: <c>...</c> keeps its whole name, since <c>..</c> is not a file name.
 	/// </summary>
 	private protected string WeakStringWithoutExtension
 	{
@@ -88,7 +107,8 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 		{
 			string path = WeakString;
 			int length = path.Length - FileExtension.WeakString.Length;
-			if (length == path.Length && length - 1 > FileNameStart(path) && path[length - 1] == '.')
+			int nameStart = FileNameStart(path);
+			if (length == path.Length && length - 1 > nameStart && path[length - 1] == '.' && FirstNonDotOfName(path, nameStart) < path.Length)
 			{
 				length--;
 			}
