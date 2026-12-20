@@ -90,7 +90,10 @@ public readonly partial record struct Color
 	/// <param name="background">The background color, treated as opaque.</param>
 	/// <param name="target">The desired conformance level.</param>
 	/// <param name="largeText">True for large text (lower thresholds).</param>
-	/// <returns>An adjusted color inside the sRGB gamut, with this color's alpha.</returns>
+	/// <returns>
+	/// An adjusted color inside the sRGB gamut, with this color's alpha. An adjusted color is an exact 8-bit sRGB
+	/// color, so it still meets the level after <see cref="ToHex"/> or <see cref="ToBytes"/>.
+	/// </returns>
 	/// <remarks>
 	/// The search first moves Oklab lightness, keeping hue, and keeping chroma wherever the sRGB gamut allows it:
 	/// near black and white a saturated color has no in-gamut form at its own chroma, so chroma is reduced there
@@ -133,8 +136,11 @@ public readonly partial record struct Color
 		Color? Search(bool goLighter, Func<bool, double, Color> candidateAt)
 		{
 			// t runs from 0 (this color) to 1 (the extreme in the chosen direction), and contrast grows
-			// as t does: binary-search the smallest movement that meets the requirement.
-			Color extreme = candidateAt(goLighter, 1.0);
+			// as t does: binary-search the smallest movement that meets the requirement. Each candidate is
+			// judged, and returned, as the nearest 8-bit sRGB color, because that is how a color is stored
+			// and checked (ToHex, ToBytes): a double-precision result sitting exactly on the threshold
+			// falls back below it about half the time once rounded (#522).
+			Color extreme = Quantized(candidateAt(goLighter, 1.0));
 			if (extreme.ContrastRatio(background) < required)
 			{
 				return null;
@@ -145,7 +151,7 @@ public readonly partial record struct Color
 			for (int i = 0; i < 30; i++)
 			{
 				double mid = (lo + hi) / 2.0;
-				if (candidateAt(goLighter, mid).ContrastRatio(background) >= required)
+				if (Quantized(candidateAt(goLighter, mid)).ContrastRatio(background) >= required)
 				{
 					hi = mid;
 				}
@@ -155,7 +161,8 @@ public readonly partial record struct Color
 				}
 			}
 
-			Color result = candidateAt(goLighter, hi);
+			// hi only ever takes a value whose quantized candidate passed, or stays at the extreme.
+			Color result = Quantized(candidateAt(goLighter, hi));
 			return result.ContrastRatio(background) >= required ? result : extreme;
 		}
 
@@ -169,6 +176,12 @@ public readonly partial record struct Color
 		{
 			Color end = goLighter ? new Color(1.0, 1.0, 1.0, alpha) : new Color(0.0, 0.0, 0.0, alpha);
 			return self.Clamp().Lerp(end, t).WithAlpha(alpha);
+		}
+
+		static Color Quantized(Color c)
+		{
+			(byte r, byte g, byte b, _) = c.ToBytes();
+			return FromBytes(r, g, b).WithAlpha(c.A);
 		}
 	}
 
