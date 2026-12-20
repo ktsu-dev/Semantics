@@ -92,7 +92,7 @@ public sealed record Form
 		}
 
 		string pattern = new([.. letters]);
-		return new() { Pattern = pattern, Letters = letters, Name = Recognize(arrangement, pattern) };
+		return new() { Pattern = pattern, Letters = letters.AsReadOnly(), Name = Recognize(arrangement, pattern) };
 	}
 
 	// Recognition in order of how much of the arrangement each rule reads: a blues section by its bars, verse-chorus
@@ -207,7 +207,7 @@ public sealed record Form
 			return false;
 		}
 
-		result = new() { Pattern = letters, Letters = [.. letters], Name = name ?? RecognizePattern(letters) };
+		result = new() { Pattern = letters, Letters = Array.AsReadOnly(letters.ToCharArray()), Name = name ?? RecognizePattern(letters) };
 		return true;
 	}
 

@@ -59,7 +59,7 @@ public sealed partial record Progression
 			throw new ArgumentException("A progression must contain at least one chord.", nameof(chords));
 		}
 
-		return new() { Chords = list, TimeSignature = timeSignature };
+		return new() { Chords = list.AsReadOnly(), TimeSignature = timeSignature };
 	}
 
 	/// <summary>Creates a progression from chords that all share one rhythmic duration.</summary>
