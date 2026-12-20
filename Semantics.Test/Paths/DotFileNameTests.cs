@@ -92,4 +92,33 @@ public class DotFileNameTests
 		Assert.AreEqual(TestPaths.Relative("a", name), RelativeDirectoryPath.Create<RelativeDirectoryPath>(TestPaths.Relative("a", name)).WeakString);
 		Assert.AreEqual(TestPaths.Absolute("a", name), AbsoluteDirectoryPath.Create<AbsoluteDirectoryPath>(TestPaths.Absolute("a", name)).WeakString);
 	}
+
+	// Issue #569: the one-dot trim for a trailing dot left ".." from "...", which is not a file name, so
+	// RemoveExtension() and FileNameWithoutExtension threw on a valid path. "..hidden" took ".hidden" for
+	// an extension and left "." the same way. Every name accepted above must survive all four members.
+	[TestMethod]
+	[DataRow("...", "", "", "...")]
+	[DataRow(".bashrc", "", "", ".bashrc")]
+	[DataRow("..hidden", "", "", "..hidden")]
+	[DataRow("..hidden.txt", ".txt", ".txt", "..hidden")]
+	[DataRow("file.", "", "", "file")]
+	[DataRow("b..", "", "", "b.")]
+	[DataRow("archive.tar..", "", ".tar", "archive.tar.")]
+	public void FilePaths_ExtensionMembers_HandleNamesWithDots(string name, string extension, string fullExtension, string withoutExtension)
+	{
+		AbsoluteFilePath absolute = AbsoluteFilePath.Create<AbsoluteFilePath>(TestPaths.Absolute("tmp", name));
+		Assert.AreEqual(extension, absolute.FileExtension.WeakString, name);
+		Assert.AreEqual(fullExtension, absolute.FullFileExtension.WeakString, name);
+		Assert.AreEqual(withoutExtension, absolute.FileNameWithoutExtension.WeakString, name);
+		Assert.AreEqual(TestPaths.Absolute("tmp", withoutExtension), absolute.RemoveExtension().WeakString, name);
+
+		foreach ((string path, string expected) in new[] { (name, withoutExtension), (TestPaths.Relative("a", name), TestPaths.Relative("a", withoutExtension)) })
+		{
+			RelativeFilePath relative = RelativeFilePath.Create<RelativeFilePath>(path);
+			Assert.AreEqual(extension, relative.FileExtension.WeakString, path);
+			Assert.AreEqual(fullExtension, relative.FullFileExtension.WeakString, path);
+			Assert.AreEqual(withoutExtension, relative.FileNameWithoutExtension.WeakString, path);
+			Assert.AreEqual(expected, relative.RemoveExtension().WeakString, path);
+		}
+	}
 }
