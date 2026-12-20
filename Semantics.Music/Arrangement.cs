@@ -54,7 +54,7 @@ public sealed record Arrangement
 			throw new ArgumentException("An arrangement must contain at least one section.", nameof(sections));
 		}
 
-		return new() { Key = key, Sections = list };
+		return new() { Key = key, Sections = list.AsReadOnly() };
 	}
 
 	/// <summary>Returns the chart: a home-key line then blank-line-separated section blocks.</summary>

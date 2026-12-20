@@ -4,6 +4,8 @@ namespace ktsu.Semantics.Music;
 
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 /// <summary>
 /// Represents a scale shape (mode) by its ascending semitone offsets from the root.
@@ -57,6 +59,11 @@ public sealed record Mode
 		["blues_major"] = [0, 2, 3, 4, 7, 9],
 	};
 
+	// What Intervals hands out: the shape arrays belong to the table, shared by every Mode of that name, so
+	// callers get a read-only view that a cast to IList<int> cannot write through (#530).
+	private static readonly Dictionary<string, ReadOnlyCollection<int>> ReadOnlyShapes =
+		Shapes.ToDictionary(shape => shape.Key, shape => Array.AsReadOnly(shape.Value), StringComparer.OrdinalIgnoreCase);
+
 	// Alternative spellings that name the same mode as a shape above. Parsing maps them to the
 	// canonical name, so a parsed alias equals the static instance it aliases.
 	private static readonly Dictionary<string, string> Aliases = new(StringComparer.OrdinalIgnoreCase)
@@ -70,7 +77,7 @@ public sealed record Mode
 	public string Name { get; private init; } = "major";
 
 	/// <summary>Gets the ascending semitone offsets from the root.</summary>
-	public IReadOnlyList<int> Intervals => Shapes[Name];
+	public IReadOnlyList<int> Intervals => ReadOnlyShapes[Name];
 
 	/// <summary>Gets the number of scale degrees.</summary>
 	public int DegreeCount => Shapes[Name].Length;
