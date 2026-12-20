@@ -121,14 +121,22 @@ public abstract record SemanticFilePath<TDerived> : SemanticPath<TDerived>
 	/// Gets the path with its <see cref="FileExtension"/> replaced by <paramref name="newExtension"/>, or
 	/// with <paramref name="newExtension"/> appended when the path has none, as a dotfile does.
 	/// </summary>
-	/// <param name="newExtension">The new extension, with or without its leading period.</param>
+	/// <param name="newExtension">
+	/// The new extension, with or without its leading period. The empty extension means "no extension",
+	/// as <see cref="FileExtension"/> returns for <c>Makefile</c>, so it removes the extension.
+	/// </param>
 	/// <returns>The path with the new extension.</returns>
 	private protected string WeakStringWithExtension(FileExtension newExtension)
 	{
 		Ensure.NotNull(newExtension);
 
 		string extension = newExtension.WeakString;
-		return extension.Length > 0 && extension[0] == '.'
+		if (extension.Length == 0)
+		{
+			return WeakStringWithoutExtension;
+		}
+
+		return extension[0] == '.'
 			? WeakStringWithoutExtension + extension
 			: $"{WeakStringWithoutExtension}.{extension}";
 	}
