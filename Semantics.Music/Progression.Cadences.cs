@@ -19,12 +19,14 @@ public sealed partial record Progression
 		{
 			ScaleDegree from = scale.DegreeOf(Chords[i].Chord.Root);
 			ScaleDegree to = scale.DegreeOf(Chords[i + 1].Chord.Root);
-			if (from.Alteration != 0 || to.Alteration != 0)
+			if (to.Alteration != 0)
 			{
 				continue;
 			}
 
-			Cadence? cadence = Classify(from.Degree, to.Degree);
+			Cadence? cadence = from.Alteration == 0
+				? Classify(from.Degree, to.Degree)
+				: to.Degree == 5 ? Cadence.Half : null;
 			if (cadence is Cadence value)
 			{
 				result.Add(CadenceInstance.Create(i + 1, value));
