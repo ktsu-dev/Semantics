@@ -7,9 +7,15 @@ using System.IO;
 using ktsu.Semantics.Strings;
 
 /// <summary>
-/// Validates that a string represents a valid filename: it contains only valid filename characters and is
-/// not <c>.</c> or <c>..</c>, which name the current and parent directory on every platform.
+/// Validates that a string represents a valid filename: it contains only valid filename characters, is
+/// not <c>.</c> or <c>..</c>, which name the current and parent directory on every platform, and is no
+/// longer than a file system stores.
 /// </summary>
+/// <remarks>
+/// The length limit is 255 UTF-16 code units on Windows and 255 bytes of UTF-8 on Linux and macOS. It
+/// applies on every platform, unlike the Windows-only length limit on a whole path in
+/// <see cref="IsPathAttribute"/>, because no platform's common file systems store a longer name.
+/// </remarks>
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
 public sealed class IsFileNameAttribute : NativeSemanticStringValidationAttribute
 {
@@ -41,6 +47,11 @@ public sealed class IsFileNameAttribute : NativeSemanticStringValidationAttribut
 			if (FileNameSegment.IsDotSegment(value))
 			{
 				return ValidationResult.Failure(FileNameSegment.DotSegmentError);
+			}
+
+			if (FileNameSegment.IsTooLong(value))
+			{
+				return ValidationResult.Failure(FileNameSegment.TooLongError);
 			}
 
 			// Use span-based search for invalid characters
