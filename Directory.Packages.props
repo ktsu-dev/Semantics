@@ -26,7 +26,7 @@
     <!-- The C++ projection of the quantity vocabulary. ktsu.Coder publishes net10.0 and net9.0
          only, which is why Semantics.Cpp is a project of its own rather than part of a library
          that also ships net8.0. -->
-    <PackageVersion Include="ktsu.Coder" Version="3.19.2" />
+    <PackageVersion Include="ktsu.Coder" Version="3.20.4" />
     <!-- Source generator packages -->
     <PackageVersion Include="ktsu.CodeBlocker" Version="2.4.4" />
     <PackageVersion Include="ktsu.SourceGeneratorToolkit" Version="1.4.3" />
