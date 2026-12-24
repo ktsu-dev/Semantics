@@ -1,12 +1,14 @@
 # Complete Semantics Library Guide
 
-ktsu.Semantics is a .NET library for replacing primitive obsession with strongly-typed, self-validating domain models. It has three pillars:
+ktsu.Semantics is a .NET library for replacing primitive obsession with strongly-typed, self-validating domain models. It has five pillars:
 
-- **Semantic Strings** — type-safe string wrappers with attribute-driven validation.
+- **Semantic Strings** — type-safe string wrappers with attribute-driven validation, plus ready-made identifier types in `ktsu.Semantics.Strings.Identifiers`.
 - **Semantic Paths** — polymorphic file system path types with rich operations.
 - **Semantic Quantities** — a metadata-generated, type-safe physics system built on a unified vector model.
+- **Semantic Music** — immutable musical value types and an analysis layer for harmony and song structure.
+- **Semantic Color** — a physically-grounded color type with perceptual operations and accessibility checks.
 
-All three share a runtime philosophy: validate at construction time, fail fast with `ArgumentException`, and never let an invalid value into the type.
+All five share a runtime philosophy: validate at construction time, fail fast with `ArgumentException`, and never let an invalid value into the type.
 
 ## Document map
 
@@ -18,6 +20,9 @@ All three share a runtime philosophy: validate at construction time, fail fast w
 | Validation attribute reference | `validation-reference.md` |
 | Advanced patterns | `advanced-usage.md` |
 | Physics quick reference by dimension | `physics-domains-guide.md` |
+| Identifier types | `../Semantics.Strings.Identifiers/README.md` |
+| Music value types and analysis | `../Semantics.Music/README.md` |
+| Color | `../Semantics.Color/README.md` |
 
 ## Semantic strings
 
@@ -72,6 +77,28 @@ public class UserService(ISemanticStringFactory<EmailAddress> emails)
             : throw new ArgumentException("invalid email");
 }
 ```
+
+### Ready-made identifiers
+
+`ktsu.Semantics.Strings.Identifiers` ships common identifiers as semantic strings. Each normalizes its input, then validates structure and check digits on construction:
+
+| Type | Normalization | Validation |
+|---|---|---|
+| `Uuid` | Trim, strip wrapping `{}` / `()`, lowercase | Canonical 8-4-4-4-12 hex |
+| `Ulid` | Trim, uppercase | 26 Crockford base32 characters, first character `0`-`7` |
+| `Iban` | Strip whitespace, uppercase | Length 15-34, country and check prefix, ISO 7064 mod-97-10 checksum |
+| `Isbn` | Strip `-` and whitespace, uppercase | ISBN-10 (mod-11) or ISBN-13 (mod-10) |
+| `CreditCardNumber` | Strip whitespace and hyphens | 13-19 digits, Luhn checksum |
+| `JwtToken` | None | Three base64url segments with a JSON-delimited header and payload (structural only, the signature is not verified) |
+
+```csharp
+using ktsu.Semantics.Strings.Identifiers;
+
+Uuid id = Uuid.Create("123E4567-E89B-12D3-A456-426614174000"); // canonicalised to lowercase
+Iban iban = Iban.Create("GB82 WEST 1234 5698 7654 32");        // whitespace stripped, mod-97 validated
+```
+
+Each type has a matching attribute (`[IsUuid]`, `[IsUlid]`, `[IsIban]`, `[IsIsbn]`, `[IsCreditCardNumber]`, `[IsJwtToken]`) for use on your own semantic strings. The limits of each check are listed in the package README.
 
 ## Semantic paths
 
@@ -207,6 +234,77 @@ Each constant is parsed from its metadata literal directly into `T` and cached p
 
 Edit `dimensions.json` and rebuild — see `physics-generator.md` for the full schema and an end-to-end walk-through.
 
+## Semantic music
+
+`ktsu.Semantics.Music` provides immutable, validated musical value types: `Pitch`, `PitchClass`, `Interval`, `Scale`, `Mode`, `Chord`, `Key`, `Duration`, `TimeSignature`, `Tempo` and `Velocity`. Chords parse from and write back to chord symbols, and voice into pitches. It is pure logic with no I/O, and the pitch convention is MIDI 60 = C4.
+
+### Harmonic analysis
+
+A `Progression` is a timed sequence of chords, parsed from chart-style text. It infers its key and analyses itself against a key:
+
+```csharp
+using ktsu.Semantics.Music;
+
+Progression prog = Progression.Parse("4/4  Dm7 / / / | G7 / / / | Cmaj7 / / / | Cmaj7 / / /");
+
+Key key = prog.InferKey()!;                                   // C major
+IReadOnlyList<string> roman = prog.RomanNumerals(key);        // ii7, V7, Imaj7, Imaj7
+IReadOnlyList<HarmonicFunction> fns = prog.Functions(key);    // Predominant, Dominant, Tonic, Tonic
+IReadOnlyList<CadenceInstance> cadences = prog.Cadences(key); // Authentic at the resolution
+```
+
+| Member | Returns |
+|---|---|
+| `InferKey()` / `InferKeys()` | The best-fitting `Key`, or every candidate ranked as `KeyMatch` |
+| `RomanNumerals(key)` | Roman-numeral labels, one per chord |
+| `Functions(key)` | The `HarmonicFunction` of each chord: tonic, predominant, dominant or chromatic |
+| `Cadences(key)` | Each `CadenceInstance` found (authentic, plagal, half or deceptive) |
+| `ChromaticChords(key)` | Each `ChromaticAnalysis`: secondary dominants, borrowed chords, Neapolitan and augmented sixths |
+
+### Structure: sections, arrangements and form
+
+Harmony nests inside structure. A `Section` is a typed, optionally labelled `Progression` (`SectionType.Verse`, `Chorus`, `Bridge`, ...). An `Arrangement` is a key plus an ordered list of sections. Its `Form` letters the sections by structure and names well-known patterns:
+
+```csharp
+// verse and bridge are eight-bar Progressions, parsed as above.
+Arrangement song = Arrangement.Create(key,
+[
+    Section.Create(SectionType.Verse,  verse,  "Verse 1"),
+    Section.Create(SectionType.Verse,  verse,  "Verse 2"),
+    Section.Create(SectionType.Bridge, bridge, "Bridge"),
+    Section.Create(SectionType.Verse,  verse,  "Verse 3"),
+]);
+Form form = song.Form; // Pattern "AABA", Name NamedForm.ThirtyTwoBarAABA (four eight-bar sections)
+```
+
+`Section`, `Arrangement` and `Form` all round-trip through `Parse` / `TryParse` and `ToString`.
+
+## Semantic color
+
+`ktsu.Semantics.Color` provides a `Color` that stores linear RGBA, so mixing, interpolation and luminance are physically correct. Perceptual work happens in Oklab, and conversions cover sRGB, Oklab, Oklch, HSL and HSV.
+
+```csharp
+using ktsu.Semantics.Color;
+
+Color text = Color.FromHex("#777777");
+Color background = NamedColors.White;
+
+if (text.AccessibilityLevelAgainst(background) < AccessibilityLevel.AA)
+{
+    text = text.AdjustForContrast(background, AccessibilityLevel.AA);
+}
+
+IReadOnlyList<Color> ramp = NamedColors.Red.Gradient(NamedColors.Blue, 5); // Oklab gradient
+```
+
+| Capability | Members |
+|---|---|
+| Construction and conversion | `FromLinear`, `FromSrgb`, `FromBytes`, `FromHex`, `FromOklab` / `FromOklch` / `FromHsl` / `FromHsv`, and the matching `To...` methods |
+| Accessibility | `RelativeLuminance`, `ContrastRatio`, `AccessibilityLevelAgainst`, `AdjustForContrast` |
+| Perceptual operations | `DistanceTo`, `MixOklab`, `Gradient` |
+| Linear operations | `Lerp`, `CompositeOver` |
+| Color vision | `Simulate(deficiency, severity)` previews a color as seen with a color vision deficiency |
+
 ## Validation system
 
 Validation is attribute-driven and pipes through a strategy + rule architecture:
@@ -275,3 +373,4 @@ services.AddTransient<ISemanticStringFactory<EmailAddress>, SemanticStringFactor
 - `architecture.md` for SOLID/DRY patterns inside strings, paths, and validation.
 - `validation-reference.md` for the complete attribute catalogue.
 - `advanced-usage.md` for custom validation, contract validation, and DI patterns.
+- The [Identifiers](../Semantics.Strings.Identifiers/README.md), [Music](../Semantics.Music/README.md) and [Color](../Semantics.Color/README.md) package READMEs for their full API reference.
