@@ -164,8 +164,13 @@ public sealed partial record Progression
 			}
 		}
 
-		// Neapolitan: a major triad on the lowered second degree.
+		// Neapolitan: a major triad on the lowered second degree. Only the bare triad (in any
+		// inversion) counts: a seventh, sixth or tension makes it a different chord, and a
+		// dominant seventh on bII is the tritone substitute of V7, which has dominant function.
 		if (chord.Quality == ChordQuality.Major
+			&& chord.Seventh == SeventhType.None
+			&& chord.Sixth == SixthType.None
+			&& chord.Tensions == ChordTensions.None
 			&& chord.Root.Value == PitchClass.Create(key.Tonic.Value + 1).Value)
 		{
 			return (ChromaticKind.Neapolitan, "bII");
