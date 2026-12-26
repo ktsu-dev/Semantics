@@ -39,6 +39,33 @@ public class ChromaticAnalysisTests
 	}
 
 	[TestMethod]
+	public void ChromaticChords_DetectsNeapolitanSixth()
+	{
+		// The first-inversion Neapolitan (N6) is still a plain major triad on bII.
+		System.Collections.Generic.IReadOnlyList<ChromaticAnalysis> analyses =
+			Progression.Parse("4/4  C | Db/F | G7 | C").ChromaticChords(CMajor);
+		Assert.AreEqual(ChromaticKind.Neapolitan, analyses[0].Kind);
+		Assert.AreEqual("bII", analyses[0].Detail);
+	}
+
+	[TestMethod]
+	[DataRow("C major", "4/4  C | Db7 | C")]
+	[DataRow("C major", "4/4  Dm7 | Db7 | Cmaj7")]
+	[DataRow("C major", "4/4  C | Db9 | C")]
+	[DataRow("C major", "4/4  C | Dbmaj7 | C")]
+	[DataRow("C major", "4/4  C | Db6 | C")]
+	[DataRow("A minor", "4/4  Am | Bb7 | Am")]
+	public void ChromaticChords_ExtendedChordOnFlatTwo_IsNotNeapolitan(string key, string progression)
+	{
+		// The Neapolitan is a triad; a dominant seventh on bII is the tritone substitute of V7.
+		System.Collections.Generic.IReadOnlyList<ChromaticAnalysis> analyses =
+			Progression.Parse(progression).ChromaticChords(Key.Parse(key));
+		Assert.HasCount(1, analyses);
+		Assert.AreEqual(1, analyses[0].Index);
+		Assert.AreNotEqual(ChromaticKind.Neapolitan, analyses[0].Kind);
+	}
+
+	[TestMethod]
 	public void ChromaticChords_DetectsBorrowedMinorSubdominant()
 	{
 		// Fm in C major is iv borrowed from the parallel minor.
