@@ -19,12 +19,17 @@ public sealed partial record Progression
 		{
 			ScaleDegree from = scale.DegreeOf(Chords[i].Chord.Root);
 			ScaleDegree to = scale.DegreeOf(Chords[i + 1].Chord.Root);
-			if (from.Alteration != 0 || to.Alteration != 0)
+			// A cadence arrives on a diatonic chord. Only the half cadence accepts any chord before
+			// it: augmented sixths, the Neapolitan, vii°7/V and a borrowed bVI all arrive on V, while
+			// authentic, plagal and deceptive cadences need a diatonic V or IV to come from (#549).
+			if (to.Alteration != 0)
 			{
 				continue;
 			}
 
-			Cadence? cadence = Classify(from.Degree, to.Degree);
+			Cadence? cadence = from.Alteration == 0
+				? Classify(from.Degree, to.Degree)
+				: to.Degree == 5 ? Cadence.Half : null;
 			if (cadence is Cadence value)
 			{
 				result.Add(CadenceInstance.Create(i + 1, value));
