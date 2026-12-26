@@ -1,11 +1,26 @@
-## v6.0.5 (patch)
+## v6.1.0 (minor)
 
-Changes since v6.0.4:
+Changes since v6.0.0:
 
+- Move ktsu.Coder to 3.20.4 to drop the vulnerable YamlDotNet 16.3.0 [patch] (Claude)
+- Report a half cadence when a chromatic chord arrives on V [patch] (Claude)
+- Add Circumference as a Length overload [minor] (Claude)
+- [patch] Label only the bare bII triad as Neapolitan (Claude)
+- [patch] Cover Identifiers, Color and music analysis in the package metadata and guide (Claude)
+- Refuse a file name longer than a file system stores [patch] (Claude)
 - Hand out read-only views of Music's list properties [patch] (Claude)
 - Keep AdjustForContrast above the target once written as hex [patch] (Claude)
 - Test the root check directly and drop its unreachable catch (Claude)
 - Refuse a filesystem root as a file path [patch] (Claude)
 - Remove the extension when ChangeExtension is given an empty one [patch] (Claude)
 - Keep a file named only of dots whole when removing its extension [patch] (Claude)
+- Annotate generated CompareTo and Equals for nullable context [patch] (matt-edmondson)
+- Merge main into dependabot/nuget/ktsu-f8dfae4fbb (matt-edmondson)
+- ci: call the shared Update SDKs workflow instead of the inline script (#568) (matt-edmondson)
+- Pin System.Text.Json to 10.0.16 and enable transitive pinning (#567) (matt-edmondson)
+- Reject "." and ".." as a file name and as a file path's last segment [patch] (#555) (matt-edmondson)
+- Bisect instead of halving when RootN's estimate overflows [patch] (#558) (matt-edmondson)
+- Test Oklab and relative luminance against published reference values (#559) (matt-edmondson)
+- Merge origin/main into fix/541-alias-handwritten-quantities (Claude)
+- Alias QFactor and NormalizedParameter in every storage-type package [patch] (Claude)
 
