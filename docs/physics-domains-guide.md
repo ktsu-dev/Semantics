@@ -20,7 +20,7 @@ Forms a dimension *doesn't* declare aren't generated. For example, `Mass` is V0 
 
 Seven base dimensions:
 
-- `Length` — V0..V4 with overloads `Width`, `Height`, `Depth`, `Radius`, `Diameter`, `Distance`, `Altitude`, `Wavelength`, `Thickness`, `Perimeter`, `Offset`, `Position3D`, `Translation3D`. Diameter ↔ Radius is a generated relationship.
+- `Length` — V0..V4 with overloads `Width`, `Height`, `Depth`, `Radius`, `Diameter`, `Distance`, `Altitude`, `Wavelength`, `Thickness`, `Perimeter`, `Circumference`, `Offset`, `Position3D`, `Translation3D`. Diameter ↔ Radius and Circumference ↔ Radius/Diameter are generated relationships.
 - `Mass` — V0 with overload `AtomicMass`.
 - `Time` — V0 with overloads `Duration`, `Period`, `Lifetime`, `RiseTime`, `FallTime`, `DelayTime`.
 - `ElectricCurrent` — V0/V1/V3.

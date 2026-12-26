@@ -59,7 +59,17 @@
             { "name": "Altitude", "description": "Height above a reference level." },
             { "name": "Wavelength", "description": "Spatial period of a periodic wave.", "physicalConstraints": { "minExclusive": "0" } },
             { "name": "Thickness", "description": "Extent through the thinnest dimension." },
-            { "name": "Perimeter", "description": "Total boundary length of a 2D shape." }
+            { "name": "Perimeter", "description": "Total boundary length of a 2D shape." },
+            {
+              "name": "Circumference",
+              "description": "Perimeter of a circle.",
+              "relationships": {
+                "toRadius": "Value / PhysicalConstants.AngularMechanics.TwoPi<T>()",
+                "fromRadius": "Value * PhysicalConstants.AngularMechanics.TwoPi<T>()",
+                "toDiameter": "Value * T.CreateChecked(2) / PhysicalConstants.AngularMechanics.TwoPi<T>()",
+                "fromDiameter": "Value * PhysicalConstants.AngularMechanics.TwoPi<T>() / T.CreateChecked(2)"
+              }
+            }
           ]
         },
         "vector1": {

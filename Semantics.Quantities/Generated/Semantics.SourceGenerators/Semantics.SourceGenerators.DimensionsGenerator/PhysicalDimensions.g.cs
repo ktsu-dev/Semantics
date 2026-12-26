@@ -133,7 +133,7 @@ public static class PhysicalDimensions
 	public static readonly DimensionInfo KinematicViscosity = new("KinematicViscosity", "L² T⁻¹", new Dictionary<string, int> { ["length"] = 2, ["time"] = -1 }, new List<string> { "KinematicViscosity", "ThermalDiffusivity" });
 
 	/// <summary>Physical dimension: Length</summary>
-	public static readonly DimensionInfo Length = new("Length", "L", new Dictionary<string, int> { ["length"] = 1 }, new List<string> { "Length", "Width", "Height", "Depth", "Radius", "Diameter", "Distance", "Altitude", "Wavelength", "Thickness", "Perimeter", "Displacement1D", "Offset", "Displacement2D", "Displacement3D", "Position3D", "Translation3D", "Displacement4D" });
+	public static readonly DimensionInfo Length = new("Length", "L", new Dictionary<string, int> { ["length"] = 1 }, new List<string> { "Length", "Width", "Height", "Depth", "Radius", "Diameter", "Distance", "Altitude", "Wavelength", "Thickness", "Perimeter", "Circumference", "Displacement1D", "Offset", "Displacement2D", "Displacement3D", "Position3D", "Translation3D", "Displacement4D" });
 
 	/// <summary>Physical dimension: Loudness</summary>
 	public static readonly DimensionInfo Loudness = new("Loudness", "1", new Dictionary<string, int>(), new List<string> { "Loudness" });
