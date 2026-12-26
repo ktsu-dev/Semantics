@@ -41,6 +41,7 @@
 		<Using Include="ktsu.Semantics.Quantities.Cents&lt;float&gt;" Alias="Cents" />
 		<Using Include="ktsu.Semantics.Quantities.Charge&lt;float&gt;" Alias="Charge" />
 		<Using Include="ktsu.Semantics.Quantities.ChargeMagnitude&lt;float&gt;" Alias="ChargeMagnitude" />
+		<Using Include="ktsu.Semantics.Quantities.Circumference&lt;float&gt;" Alias="Circumference" />
 		<Using Include="ktsu.Semantics.Quantities.ClockSpeed&lt;float&gt;" Alias="ClockSpeed" />
 		<Using Include="ktsu.Semantics.Quantities.Concentration&lt;float&gt;" Alias="Concentration" />
 		<Using Include="ktsu.Semantics.Quantities.Conductance&lt;float&gt;" Alias="Conductance" />

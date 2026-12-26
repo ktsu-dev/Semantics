@@ -114,6 +114,60 @@ public sealed class SemanticOverloadTests
 		Assert.AreEqual(d.Value, back.Value, Tolerance);
 	}
 
+	// ----------------- Circumference ↔ Radius / Diameter (#547)
+
+	[TestMethod]
+	public void Circumference_ToRadius_Divides_By_TwoPi()
+	{
+		Circumference<double> c = Circumference<double>.FromMeter(2.0 * Math.PI);
+		Radius<double> r = c.ToRadius();
+		Assert.AreEqual(1.0, r.Value, Tolerance);
+	}
+
+	[TestMethod]
+	public void Circumference_ToDiameter_Divides_By_Pi()
+	{
+		Circumference<double> c = Circumference<double>.FromMeter(Math.PI);
+		Diameter<double> d = c.ToDiameter();
+		Assert.AreEqual(1.0, d.Value, Tolerance);
+	}
+
+	[TestMethod]
+	public void Circumference_FromRadius_And_FromDiameter_Agree()
+	{
+		Circumference<double> fromRadius = Circumference<double>.FromRadius(Radius<double>.FromMeter(3.0));
+		Circumference<double> fromDiameter = Circumference<double>.FromDiameter(Diameter<double>.FromMeter(6.0));
+		Assert.AreEqual(6.0 * Math.PI, fromRadius.Value, Tolerance);
+		Assert.AreEqual(fromRadius.Value, fromDiameter.Value, Tolerance);
+	}
+
+	[TestMethod]
+	public void Circumference_Radius_Round_Trip_Double()
+	{
+		Radius<double> r = Radius<double>.FromMeter(1.75);
+		Assert.AreEqual(r.Value, Circumference<double>.FromRadius(r).ToRadius().Value, Tolerance);
+	}
+
+	[TestMethod]
+	public void Circumference_Radius_Round_Trip_Decimal_Uses_Decimal_Pi()
+	{
+		Radius<decimal> r = Radius<decimal>.FromMeter(1.75m);
+		Circumference<decimal> c = Circumference<decimal>.FromRadius(r);
+		// 2π at decimal precision, not a double literal widened to decimal.
+		Assert.IsTrue(Math.Abs(c.Value - 10.995574287564276334619251841m) < 1e-25m, $"Expected 1.75 × 2π at decimal precision, got {c.Value}");
+		Assert.IsTrue(Math.Abs(r.Value - c.ToRadius().Value) < 1e-25m, $"Round trip drifted to {c.ToRadius().Value}");
+	}
+
+	[TestMethod]
+	public void Circumference_Widens_To_Length_And_Narrows_Explicitly()
+	{
+		Circumference<double> c = Circumference<double>.FromMeter(4.0);
+		Length<double> length = c;
+		Circumference<double> back = Circumference<double>.From(length);
+		Assert.AreEqual(4.0, length.Value, Tolerance);
+		Assert.AreEqual(c.Value, back.Value, Tolerance);
+	}
+
 	// ----------------- V0 overload subtraction
 	// Locked in #52: V0 - V0 returns the same V0 of T.Abs(a - b).
 
