@@ -1,6 +1,7 @@
-## v6.1.1 (patch)
+## v6.1.2-pre.1 (prerelease)
 
-Changes since v6.1.0:
+Changes since v6.1.1:
 
-- [patch] Move ktsu.Coder to 3.20.4 to drop the vulnerable YamlDotNet 16.3.0 (Claude)
+- Pin ktsu SDKs to one version (github-actions[bot])
+- Bump Polyfill from 12.1.0 to 12.2.0 (dependabot[bot])
 
