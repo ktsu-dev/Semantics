@@ -139,6 +139,14 @@ public readonly partial record struct FieldOfView<T> : IVector0<FieldOfView<T>, 
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IAngularDisplacementUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as an AngularDisplacement3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularDisplacement3D<T> operator *(FieldOfView<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as an AngularDisplacement3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularDisplacement3D<T> operator *(Direction3D<T> left, FieldOfView<T> right) => right * left;
+
 	/// <summary>Implicit conversion to Angle.</summary>
 	public static implicit operator Angle<T>(FieldOfView<T> value) => Angle<T>.Create(value.Value);
 

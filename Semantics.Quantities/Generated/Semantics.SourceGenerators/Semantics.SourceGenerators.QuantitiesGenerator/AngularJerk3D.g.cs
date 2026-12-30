@@ -48,6 +48,14 @@ public readonly partial record struct AngularJerk3D<T> : IVector3<AngularJerk3D<
 	/// <param name="other">The vector to measure the distance to.</param>
 	public global::ktsu.Semantics.Quantities.AngularJerkMagnitude<T> DistanceTo(AngularJerk3D<T> other) => global::ktsu.Semantics.Quantities.AngularJerkMagnitude<T>.Create(Distance(other));
 
+	/// <summary>Gets the way this vector points, without its magnitude.</summary>
+	/// <exception cref="System.DivideByZeroException">The vector has zero length, so it has no direction.</exception>
+	public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);
+
+	/// <summary>Gets how much of this vector goes along a direction, as a signed <see cref="AngularJerk1D{T}"/>.</summary>
+	/// <param name="direction">The direction to measure along.</param>
+	public AngularJerk1D<T> Along(Direction3D<T> direction) => AngularJerk1D<T>.Create((X * direction.X) + (Y * direction.Y) + (Z * direction.Z));
+
 	/// <summary>Creates a <see cref="AngularJerk3D{T}"/> from components in RadianPerSecondCubed.</summary>
 	/// <param name="x">The X component, in RadianPerSecondCubed.</param>
 	/// <param name="y">The Y component, in RadianPerSecondCubed.</param>

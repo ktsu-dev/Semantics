@@ -55,6 +55,7 @@
 		<Using Include="ktsu.Semantics.Quantities.Density&lt;float&gt;" Alias="Density" />
 		<Using Include="ktsu.Semantics.Quantities.Depth&lt;float&gt;" Alias="Depth" />
 		<Using Include="ktsu.Semantics.Quantities.Diameter&lt;float&gt;" Alias="Diameter" />
+		<Using Include="ktsu.Semantics.Quantities.Direction3D&lt;float&gt;" Alias="Direction3D" />
 		<Using Include="ktsu.Semantics.Quantities.DirectionalityIndex&lt;float&gt;" Alias="DirectionalityIndex" />
 		<Using Include="ktsu.Semantics.Quantities.Displacement1D&lt;float&gt;" Alias="Displacement1D" />
 		<Using Include="ktsu.Semantics.Quantities.Displacement2D&lt;float&gt;" Alias="Displacement2D" />
@@ -141,6 +142,7 @@
 		<Using Include="ktsu.Semantics.Quantities.NuclearCrossSection&lt;float&gt;" Alias="NuclearCrossSection" />
 		<Using Include="ktsu.Semantics.Quantities.Offset&lt;float&gt;" Alias="Offset" />
 		<Using Include="ktsu.Semantics.Quantities.OpticalPower&lt;float&gt;" Alias="OpticalPower" />
+		<Using Include="ktsu.Semantics.Quantities.Orientation3D&lt;float&gt;" Alias="Orientation3D" />
 		<Using Include="ktsu.Semantics.Quantities.Perimeter&lt;float&gt;" Alias="Perimeter" />
 		<Using Include="ktsu.Semantics.Quantities.Period&lt;float&gt;" Alias="Period" />
 		<Using Include="ktsu.Semantics.Quantities.Permittivity&lt;float&gt;" Alias="Permittivity" />
@@ -153,6 +155,7 @@
 		<Using Include="ktsu.Semantics.Quantities.PotentialEnergy&lt;float&gt;" Alias="PotentialEnergy" />
 		<Using Include="ktsu.Semantics.Quantities.Power&lt;float&gt;" Alias="Power" />
 		<Using Include="ktsu.Semantics.Quantities.Pressure&lt;float&gt;" Alias="Pressure" />
+		<Using Include="ktsu.Semantics.Quantities.PrincipalInertia&lt;float&gt;" Alias="PrincipalInertia" />
 		<Using Include="ktsu.Semantics.Quantities.QFactor&lt;float&gt;" Alias="QFactor" />
 		<Using Include="ktsu.Semantics.Quantities.RadioactiveActivity&lt;float&gt;" Alias="RadioactiveActivity" />
 		<Using Include="ktsu.Semantics.Quantities.Radius&lt;float&gt;" Alias="Radius" />

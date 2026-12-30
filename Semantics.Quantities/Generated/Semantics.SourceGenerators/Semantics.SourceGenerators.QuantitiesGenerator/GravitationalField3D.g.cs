@@ -48,6 +48,14 @@ public readonly partial record struct GravitationalField3D<T> : IVector3<Gravita
 	/// <param name="other">The vector to measure the distance to.</param>
 	public global::ktsu.Semantics.Quantities.AccelerationMagnitude<T> DistanceTo(GravitationalField3D<T> other) => global::ktsu.Semantics.Quantities.AccelerationMagnitude<T>.Create(Distance(other));
 
+	/// <summary>Gets the way this vector points, without its magnitude.</summary>
+	/// <exception cref="System.DivideByZeroException">The vector has zero length, so it has no direction.</exception>
+	public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);
+
+	/// <summary>Gets how much of this vector goes along a direction, as a signed <see cref="Acceleration1D{T}"/>.</summary>
+	/// <param name="direction">The direction to measure along.</param>
+	public Acceleration1D<T> Along(Direction3D<T> direction) => Acceleration1D<T>.Create((X * direction.X) + (Y * direction.Y) + (Z * direction.Z));
+
 	/// <summary>Creates a <see cref="GravitationalField3D{T}"/> from components in MeterPerSecondSquared.</summary>
 	/// <param name="x">The X component, in MeterPerSecondSquared.</param>
 	/// <param name="y">The Y component, in MeterPerSecondSquared.</param>

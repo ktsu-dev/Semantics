@@ -139,6 +139,14 @@ public readonly partial record struct ApertureAngle<T> : IVector0<ApertureAngle<
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IAngularDisplacementUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as an AngularDisplacement3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularDisplacement3D<T> operator *(ApertureAngle<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as an AngularDisplacement3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularDisplacement3D<T> operator *(Direction3D<T> left, ApertureAngle<T> right) => right * left;
+
 	/// <summary>Implicit conversion to Angle.</summary>
 	public static implicit operator Angle<T>(ApertureAngle<T> value) => Angle<T>.Create(value.Value);
 

@@ -55,6 +55,7 @@
 		<Using Include="ktsu.Semantics.Quantities.Density&lt;double&gt;" Alias="Density" />
 		<Using Include="ktsu.Semantics.Quantities.Depth&lt;double&gt;" Alias="Depth" />
 		<Using Include="ktsu.Semantics.Quantities.Diameter&lt;double&gt;" Alias="Diameter" />
+		<Using Include="ktsu.Semantics.Quantities.Direction3D&lt;double&gt;" Alias="Direction3D" />
 		<Using Include="ktsu.Semantics.Quantities.DirectionalityIndex&lt;double&gt;" Alias="DirectionalityIndex" />
 		<Using Include="ktsu.Semantics.Quantities.Displacement1D&lt;double&gt;" Alias="Displacement1D" />
 		<Using Include="ktsu.Semantics.Quantities.Displacement2D&lt;double&gt;" Alias="Displacement2D" />
@@ -141,6 +142,7 @@
 		<Using Include="ktsu.Semantics.Quantities.NuclearCrossSection&lt;double&gt;" Alias="NuclearCrossSection" />
 		<Using Include="ktsu.Semantics.Quantities.Offset&lt;double&gt;" Alias="Offset" />
 		<Using Include="ktsu.Semantics.Quantities.OpticalPower&lt;double&gt;" Alias="OpticalPower" />
+		<Using Include="ktsu.Semantics.Quantities.Orientation3D&lt;double&gt;" Alias="Orientation3D" />
 		<Using Include="ktsu.Semantics.Quantities.Perimeter&lt;double&gt;" Alias="Perimeter" />
 		<Using Include="ktsu.Semantics.Quantities.Period&lt;double&gt;" Alias="Period" />
 		<Using Include="ktsu.Semantics.Quantities.Permittivity&lt;double&gt;" Alias="Permittivity" />
@@ -153,6 +155,7 @@
 		<Using Include="ktsu.Semantics.Quantities.PotentialEnergy&lt;double&gt;" Alias="PotentialEnergy" />
 		<Using Include="ktsu.Semantics.Quantities.Power&lt;double&gt;" Alias="Power" />
 		<Using Include="ktsu.Semantics.Quantities.Pressure&lt;double&gt;" Alias="Pressure" />
+		<Using Include="ktsu.Semantics.Quantities.PrincipalInertia&lt;double&gt;" Alias="PrincipalInertia" />
 		<Using Include="ktsu.Semantics.Quantities.QFactor&lt;double&gt;" Alias="QFactor" />
 		<Using Include="ktsu.Semantics.Quantities.RadioactiveActivity&lt;double&gt;" Alias="RadioactiveActivity" />
 		<Using Include="ktsu.Semantics.Quantities.Radius&lt;double&gt;" Alias="Radius" />

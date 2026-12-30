@@ -106,6 +106,14 @@ public readonly partial record struct SnapMagnitude<T> : IVector0<SnapMagnitude<
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.ISnapUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as a Snap3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Snap3D<T> operator *(SnapMagnitude<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as a Snap3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Snap3D<T> operator *(Direction3D<T> left, SnapMagnitude<T> right) => right * left;
+
 	/// <summary>
 	/// Subtracts two SnapMagnitude values, returning the absolute difference as a non-negative SnapMagnitude.
 	/// Magnitude subtraction stays a magnitude (per the unified-vector model).

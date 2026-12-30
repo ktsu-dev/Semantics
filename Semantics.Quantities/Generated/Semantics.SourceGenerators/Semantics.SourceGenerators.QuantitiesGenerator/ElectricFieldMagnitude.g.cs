@@ -106,6 +106,14 @@ public readonly partial record struct ElectricFieldMagnitude<T> : IVector0<Elect
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IElectricFieldUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as an ElectricField3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ElectricField3D<T> operator *(ElectricFieldMagnitude<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as an ElectricField3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ElectricField3D<T> operator *(Direction3D<T> left, ElectricFieldMagnitude<T> right) => right * left;
+
 	/// <summary>
 	/// Subtracts two ElectricFieldMagnitude values, returning the absolute difference as a non-negative ElectricFieldMagnitude.
 	/// Magnitude subtraction stays a magnitude (per the unified-vector model).

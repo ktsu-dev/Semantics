@@ -974,6 +974,41 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 		});
 	}
 
+	/// <summary>
+	/// Adds the product of a magnitude or signed form and a <c>Direction3D</c>, which is the 3D form of
+	/// the same dimension, in both operand orders.
+	/// </summary>
+	/// <param name="cls">The type being written.</param>
+	/// <param name="dim">The dimension it belongs to.</param>
+	/// <param name="fullType">The type including its type argument.</param>
+	/// <remarks>
+	/// Not a relationship in <c>dimensions.json</c>, because a direction is not a dimension: it has no
+	/// unit and no exponents, and the product stays in the dimension it started in. Nothing is added
+	/// where the dimension has no 3D form. An overload gets its own, for the reason it gets its
+	/// relationship operators (#456), and answers with the base.
+	/// </remarks>
+	private static void AddDirectionProducts(ClassTemplate cls, PhysicalDimension dim, string fullType)
+	{
+		string? vector = dim.Quantities.Vector3?.Base;
+		if (string.IsNullOrEmpty(vector))
+		{
+			return;
+		}
+
+		string summary = $"Points this along a direction, as {IndefiniteArticle(vector!)} {vector}.";
+		AddBinaryOperator(
+			cls,
+			$"{vector}<T>",
+			"*",
+			fullType,
+			"Direction3D<T>",
+			"=> new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };",
+			summary);
+		AddBinaryOperator(cls, $"{vector}<T>", "*", "Direction3D<T>", fullType, "=> right * left;", summary);
+	}
+
+	private static string IndefiniteArticle(string name) => name[0] is 'A' or 'E' or 'I' or 'O' or 'U' ? "an" : "a";
+
 	private static Dictionary<string, List<T>> GroupBy<T>(List<T> items, Func<T, string> keySelector)
 	{
 		Dictionary<string, List<T>> groups = [];
@@ -1055,6 +1090,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 
 		// Dimension override + typed In() (#59).
 		AddDimensionAndInMembers(cls, dim, emission.Units, isDifference: false);
+		AddDirectionProducts(cls, dim, fullType);
 
 		// V0 - V0 returns the same V0 of T.Abs(left - right) (locked decision in #52).
 		// We emit this on every V0 base type so the derived operator wins overload resolution
@@ -1149,6 +1185,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 
 		// Dimension override + typed In() (#59).
 		AddDimensionAndInMembers(cls, dim, emission.Units, isDifference: true);
+		AddDirectionProducts(cls, dim, fullType);
 
 		// Magnitude method returning V0 base
 		cls.Members.Add(new MethodTemplate()
@@ -1214,6 +1251,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 			WriteVectorStaticProperties(cb, fullType, components);
 
 			WriteVectorMagnitudeMembers(cb, fullType, v0TypeName);
+			WriteVectorDirectionMembers(cb, dim, dims);
 			WriteVectorUnitMembers(cb, context, typeName, fullType, components, dim, emission.Units);
 
 			WriteVectorMethods(cb, fullType, components, dims);
@@ -1322,6 +1360,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 
 		// Dimension override + typed In() (#59).
 		AddDimensionAndInMembers(cls, dim, emission.Units, isDifference: vectorForm != 0);
+		AddDirectionProducts(cls, dim, fullType);
 
 		// Implicit widening to base type
 		cls.Members.Add(new MethodTemplate()
@@ -1494,6 +1533,7 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 			WriteVectorComponentProperties(cb, components);
 			WriteVectorStaticProperties(cb, fullType, components);
 			WriteVectorMagnitudeMembers(cb, fullType, type.MagnitudeType);
+			WriteVectorDirectionMembers(cb, dim, dims);
 			WriteVectorUnitMembers(cb, context, typeName, fullType, components, dim, emission.Units);
 			WriteVectorMethods(cb, fullType, components, dims);
 			WriteVectorOperators(cb, fullType, components);
@@ -1799,6 +1839,40 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 		cb.WriteLine($"/// <summary>Gets the distance to another vector as a <see cref=\"{v0}{{T}}\"/>.</summary>");
 		cb.WriteLine("/// <param name=\"other\">The vector to measure the distance to.</param>");
 		cb.WriteLine($"public {v0}<T> DistanceTo({fullType} other) => {v0}<T>.Create(Distance(other));");
+		cb.NewLine();
+	}
+
+	/// <summary>
+	/// Writes which way a 3D form points and how much of it goes a given way, which are the two halves
+	/// of taking it apart again.
+	/// </summary>
+	/// <param name="cb">The code blocker to write to.</param>
+	/// <param name="dim">The dimension the vector form belongs to.</param>
+	/// <param name="dims">How many components it has.</param>
+	/// <remarks>
+	/// <c>Along</c> answers with the signed form, so a dimension without one does not get it.
+	/// </remarks>
+	private static void WriteVectorDirectionMembers(CodeBlocker cb, PhysicalDimension dim, int dims)
+	{
+		if (dims != 3)
+		{
+			return;
+		}
+
+		cb.WriteLine("/// <summary>Gets the way this vector points, without its magnitude.</summary>");
+		cb.WriteLine("/// <exception cref=\"System.DivideByZeroException\">The vector has zero length, so it has no direction.</exception>");
+		cb.WriteLine("public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);");
+		cb.NewLine();
+
+		string? signed = dim.Quantities.Vector1?.Base;
+		if (string.IsNullOrEmpty(signed))
+		{
+			return;
+		}
+
+		cb.WriteLine($"/// <summary>Gets how much of this vector goes along a direction, as a signed <see cref=\"{signed}{{T}}\"/>.</summary>");
+		cb.WriteLine("/// <param name=\"direction\">The direction to measure along.</param>");
+		cb.WriteLine($"public {signed}<T> Along(Direction3D<T> direction) => {signed}<T>.Create((X * direction.X) + (Y * direction.Y) + (Z * direction.Z));");
 		cb.NewLine();
 	}
 

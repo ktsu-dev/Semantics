@@ -55,6 +55,7 @@
 		<Using Include="ktsu.Semantics.Quantities.Density&lt;decimal&gt;" Alias="Density" />
 		<Using Include="ktsu.Semantics.Quantities.Depth&lt;decimal&gt;" Alias="Depth" />
 		<Using Include="ktsu.Semantics.Quantities.Diameter&lt;decimal&gt;" Alias="Diameter" />
+		<Using Include="ktsu.Semantics.Quantities.Direction3D&lt;decimal&gt;" Alias="Direction3D" />
 		<Using Include="ktsu.Semantics.Quantities.DirectionalityIndex&lt;decimal&gt;" Alias="DirectionalityIndex" />
 		<Using Include="ktsu.Semantics.Quantities.Displacement1D&lt;decimal&gt;" Alias="Displacement1D" />
 		<Using Include="ktsu.Semantics.Quantities.Displacement2D&lt;decimal&gt;" Alias="Displacement2D" />
@@ -141,6 +142,7 @@
 		<Using Include="ktsu.Semantics.Quantities.NuclearCrossSection&lt;decimal&gt;" Alias="NuclearCrossSection" />
 		<Using Include="ktsu.Semantics.Quantities.Offset&lt;decimal&gt;" Alias="Offset" />
 		<Using Include="ktsu.Semantics.Quantities.OpticalPower&lt;decimal&gt;" Alias="OpticalPower" />
+		<Using Include="ktsu.Semantics.Quantities.Orientation3D&lt;decimal&gt;" Alias="Orientation3D" />
 		<Using Include="ktsu.Semantics.Quantities.Perimeter&lt;decimal&gt;" Alias="Perimeter" />
 		<Using Include="ktsu.Semantics.Quantities.Period&lt;decimal&gt;" Alias="Period" />
 		<Using Include="ktsu.Semantics.Quantities.Permittivity&lt;decimal&gt;" Alias="Permittivity" />
@@ -153,6 +155,7 @@
 		<Using Include="ktsu.Semantics.Quantities.PotentialEnergy&lt;decimal&gt;" Alias="PotentialEnergy" />
 		<Using Include="ktsu.Semantics.Quantities.Power&lt;decimal&gt;" Alias="Power" />
 		<Using Include="ktsu.Semantics.Quantities.Pressure&lt;decimal&gt;" Alias="Pressure" />
+		<Using Include="ktsu.Semantics.Quantities.PrincipalInertia&lt;decimal&gt;" Alias="PrincipalInertia" />
 		<Using Include="ktsu.Semantics.Quantities.QFactor&lt;decimal&gt;" Alias="QFactor" />
 		<Using Include="ktsu.Semantics.Quantities.RadioactiveActivity&lt;decimal&gt;" Alias="RadioactiveActivity" />
 		<Using Include="ktsu.Semantics.Quantities.Radius&lt;decimal&gt;" Alias="Radius" />

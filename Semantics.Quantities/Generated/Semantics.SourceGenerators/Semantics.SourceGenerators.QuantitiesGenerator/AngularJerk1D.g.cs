@@ -113,6 +113,14 @@ public readonly partial record struct AngularJerk1D<T> : IVector1<AngularJerk1D<
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IAngularJerkUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as an AngularJerk3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularJerk3D<T> operator *(AngularJerk1D<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as an AngularJerk3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularJerk3D<T> operator *(Direction3D<T> left, AngularJerk1D<T> right) => right * left;
+
 	/// <summary>
 	/// Gets the magnitude of this quantity as a <see cref="AngularJerkMagnitude{T}"/>.
 	/// </summary>

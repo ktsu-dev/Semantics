@@ -48,6 +48,14 @@ public readonly partial record struct Current3D<T> : IVector3<Current3D<T>, T>
 	/// <param name="other">The vector to measure the distance to.</param>
 	public global::ktsu.Semantics.Quantities.CurrentMagnitude<T> DistanceTo(Current3D<T> other) => global::ktsu.Semantics.Quantities.CurrentMagnitude<T>.Create(Distance(other));
 
+	/// <summary>Gets the way this vector points, without its magnitude.</summary>
+	/// <exception cref="System.DivideByZeroException">The vector has zero length, so it has no direction.</exception>
+	public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);
+
+	/// <summary>Gets how much of this vector goes along a direction, as a signed <see cref="Current1D{T}"/>.</summary>
+	/// <param name="direction">The direction to measure along.</param>
+	public Current1D<T> Along(Direction3D<T> direction) => Current1D<T>.Create((X * direction.X) + (Y * direction.Y) + (Z * direction.Z));
+
 	/// <summary>Creates a <see cref="Current3D{T}"/> from components in Ampere.</summary>
 	/// <param name="x">The X component, in Ampere.</param>
 	/// <param name="y">The Y component, in Ampere.</param>
