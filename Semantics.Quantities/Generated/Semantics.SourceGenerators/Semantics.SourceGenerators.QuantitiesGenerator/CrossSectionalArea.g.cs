@@ -180,6 +180,10 @@ public readonly partial record struct CrossSectionalArea<T> : IVector0<CrossSect
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(CrossSectionalArea<T> left, Length<T> right) => (Area<T>)left / right;
 
+	/// <summary>CrossSectionalArea * Mass = MomentOfInertia, through <see cref="Area{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static MomentOfInertia<T> operator *(CrossSectionalArea<T> left, Mass<T> right) => (Area<T>)left * right;
+
 	/// <summary>CrossSectionalArea * Length = Volume, through <see cref="Area{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Volume<T> operator *(CrossSectionalArea<T> left, Length<T> right) => (Area<T>)left * right;

@@ -201,5 +201,23 @@ public readonly partial record struct Displacement1D<T> : IVector1<Displacement1
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Velocity1D<T> operator /(Displacement1D<T> left, Duration<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Velocity1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Multiplies Displacement1D by Frequency to produce Velocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Displacement1D<T> left, Frequency<T> right) => Velocity1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Displacement1D by ElectricFieldMagnitude to produce Voltage.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Voltage<T> operator *(Displacement1D<T> left, ElectricFieldMagnitude<T> right) => Voltage<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Displacement1D by SurfaceTension to produce Force1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(Displacement1D<T> left, SurfaceTension<T> right) => Force1D<T>.Create(left.Quantity * right.Quantity);
 }
 

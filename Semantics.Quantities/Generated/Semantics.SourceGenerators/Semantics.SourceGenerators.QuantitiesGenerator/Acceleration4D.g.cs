@@ -137,6 +137,9 @@ public readonly partial record struct Acceleration4D<T> : IVector4<Acceleration4
 
 	/// <summary>Negates a vector.</summary>
 	public static Acceleration4D<T> operator -(Acceleration4D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z, W = -vector.W };
+	/// <summary>Acceleration4D * Mass = Force4D.</summary>
+	public static Force4D<T> operator *(Acceleration4D<T> left, Mass<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
+
 	/// <summary>Acceleration4D * Duration = Velocity4D.</summary>
 	public static Velocity4D<T> operator *(Acceleration4D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
 

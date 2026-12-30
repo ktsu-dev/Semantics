@@ -187,5 +187,9 @@ public readonly partial record struct SoundSpeed<T> : IVector0<SoundSpeed<T>, T>
 	/// <summary>SoundSpeed * ForceMagnitude = Power, through <see cref="Speed{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Power<T> operator *(SoundSpeed<T> left, ForceMagnitude<T> right) => (Speed<T>)left * right;
+
+	/// <summary>SoundSpeed * DampingCoefficient = ForceMagnitude, through <see cref="Speed{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ForceMagnitude<T> operator *(SoundSpeed<T> left, DampingCoefficient<T> right) => (Speed<T>)left * right;
 }
 

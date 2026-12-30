@@ -203,5 +203,17 @@ public readonly partial record struct Offset<T> : IVector1<Offset<T>, T>, IPhysi
 	/// <summary>Offset / Duration = Velocity1D, through <see cref="Displacement1D{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Velocity1D<T> operator /(Offset<T> left, Duration<T> right) => (Displacement1D<T>)left / right;
+
+	/// <summary>Offset * Frequency = Velocity1D, through <see cref="Displacement1D{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Offset<T> left, Frequency<T> right) => (Displacement1D<T>)left * right;
+
+	/// <summary>Offset * ElectricFieldMagnitude = Voltage, through <see cref="Displacement1D{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Voltage<T> operator *(Offset<T> left, ElectricFieldMagnitude<T> right) => (Displacement1D<T>)left * right;
+
+	/// <summary>Offset * SurfaceTension = Force1D, through <see cref="Displacement1D{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(Offset<T> left, SurfaceTension<T> right) => (Displacement1D<T>)left * right;
 }
 

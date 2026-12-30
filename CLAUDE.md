@@ -121,9 +121,9 @@ one driving it. Two layers, and both earn their place:
   rather than generated, because none of it is derived from the metadata. It is what gives a
   product nobody declared a type at all.
 - **Nominal.** One class per dimension, per vector form and per named overload — `Length`,
-  `Displacement3D`, `Weight`. This is what the exponents cannot do: **75 dimensions share 64
+  `Displacement3D`, `Weight`. This is what the exponents cannot do: **76 dimensions share 64
   exponent vectors**, so `Area` and `NuclearCrossSection`, `Torque` and `Energy`, `AbsorbedDose`
-  and `EquivalentDose` are each one vector between two names. 220 classes in all — 153 magnitudes,
+  and `EquivalentDose` are each one vector between two names. 223 classes in all — 156 magnitudes,
   29 signed scalars, and 38 vectors of two to four components.
 
   The clearest illustration of the point is the newest: `SpecificEnergy` is `L² T⁻²`, which is
@@ -234,10 +234,13 @@ the two halves of the vocabulary. `magnitude_squared()` answers with a bare `Qua
 honest reason — the square of a dimension usually has no name, and where it has one it is not
 unique, since `Area` and `NuclearCrossSection` are the same exponents.
 
-A relationship reaches the vector forms by carrying its form on the left operand and the result,
-with the right operand staying a magnitude: `Velocity3D * Duration -> Displacement3D`. There is no
-reading in which the duration has three components. That is the rule the .NET generator follows
-too, and `forms` on a relationship constrains it — a cross product is declared at `[3]` because
+A relationship reaches the vector forms by carrying its form on one operand and the result, with the
+other operand staying a magnitude: `Velocity3D * Duration -> Displacement3D`. There is no reading in
+which the duration has three components. A product can carry it on either side, because which
+dimension declares a relationship is a matter of where it was written down: `Mass * Acceleration ->
+Force` is declared on the mass, which has no direction, so it is the acceleration that carries the
+components (`QuantityRelationship.RightCarriesForm`, #505). A quotient carries it on the left only.
+That is the rule the .NET generator follows too, and `forms` on a relationship constrains it — a cross product is declared at `[3]` because
 that is where a cross product exists.
 
 **Two boundaries, both deliberate.** Arithmetic belongs to the signed forms and stops there:

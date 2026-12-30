@@ -175,5 +175,13 @@ public readonly partial record struct NormalForce<T> : IVector0<NormalForce<T>, 
 	/// <summary>NormalForce / SurfaceTension = Length, through <see cref="ForceMagnitude{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(NormalForce<T> left, SurfaceTension<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>NormalForce / Speed = DampingCoefficient, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static DampingCoefficient<T> operator /(NormalForce<T> left, Speed<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>NormalForce / DampingCoefficient = Speed, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Speed<T> operator /(NormalForce<T> left, DampingCoefficient<T> right) => (ForceMagnitude<T>)left / right;
 }
 

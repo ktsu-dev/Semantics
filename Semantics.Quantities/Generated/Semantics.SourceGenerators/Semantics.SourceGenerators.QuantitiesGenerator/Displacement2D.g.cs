@@ -180,4 +180,10 @@ public readonly partial record struct Displacement2D<T> : IVector2<Displacement2
 	/// <summary>Displacement2D / Duration = Velocity2D.</summary>
 	public static Velocity2D<T> operator /(Displacement2D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value };
 
+	/// <summary>Displacement2D * Frequency = Velocity2D.</summary>
+	public static Velocity2D<T> operator *(Displacement2D<T> left, Frequency<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
+
+	/// <summary>Displacement2D * SurfaceTension = Force2D.</summary>
+	public static Force2D<T> operator *(Displacement2D<T> left, SurfaceTension<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
+
 };

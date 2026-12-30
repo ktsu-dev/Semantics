@@ -139,5 +139,11 @@ public readonly partial record struct TemperatureDelta<T> : IVector1<Temperature
 	/// </summary>
 	/// <returns>The non-negative magnitude.</returns>
 	public Temperature<T> Magnitude() => Temperature<T>.Create(T.Abs(Value));
+
+	/// <summary>
+	/// Multiplies TemperatureDelta by ThermalExpansionCoefficient to produce SignedRatio.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static SignedRatio<T> operator *(TemperatureDelta<T> left, ThermalExpansionCoefficient<T> right) => SignedRatio<T>.Create(left.Quantity * right.Quantity);
 }
 

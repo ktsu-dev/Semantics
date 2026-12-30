@@ -206,6 +206,12 @@ public readonly partial record struct Translation3D<T> : IVector3<Translation3D<
 	/// <summary>Translation3D / Duration = Velocity3D, through <see cref="Displacement3D{T}"/>.</summary>
 	public static Velocity3D<T> operator /(Translation3D<T> left, Duration<T> right) => (Displacement3D<T>)left / right;
 
+	/// <summary>Translation3D * Frequency = Velocity3D, through <see cref="Displacement3D{T}"/>.</summary>
+	public static Velocity3D<T> operator *(Translation3D<T> left, Frequency<T> right) => (Displacement3D<T>)left * right;
+
+	/// <summary>Translation3D * SurfaceTension = Force3D, through <see cref="Displacement3D{T}"/>.</summary>
+	public static Force3D<T> operator *(Translation3D<T> left, SurfaceTension<T> right) => (Displacement3D<T>)left * right;
+
 	/// <summary>Implicit conversion to Displacement3D.</summary>
 	public static implicit operator Displacement3D<T>(Translation3D<T> value) => new() { X = value.X, Y = value.Y, Z = value.Z };
 

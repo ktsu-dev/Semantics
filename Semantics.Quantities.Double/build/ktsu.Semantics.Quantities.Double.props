@@ -49,6 +49,7 @@
 		<Using Include="ktsu.Semantics.Quantities.Current1D&lt;double&gt;" Alias="Current1D" />
 		<Using Include="ktsu.Semantics.Quantities.Current3D&lt;double&gt;" Alias="Current3D" />
 		<Using Include="ktsu.Semantics.Quantities.CurrentMagnitude&lt;double&gt;" Alias="CurrentMagnitude" />
+		<Using Include="ktsu.Semantics.Quantities.DampingCoefficient&lt;double&gt;" Alias="DampingCoefficient" />
 		<Using Include="ktsu.Semantics.Quantities.DecayTime&lt;double&gt;" Alias="DecayTime" />
 		<Using Include="ktsu.Semantics.Quantities.Decibels&lt;double&gt;" Alias="Decibels" />
 		<Using Include="ktsu.Semantics.Quantities.Density&lt;double&gt;" Alias="Density" />
@@ -196,6 +197,7 @@
 		<Using Include="ktsu.Semantics.Quantities.SpecificOrbitalEnergy&lt;double&gt;" Alias="SpecificOrbitalEnergy" />
 		<Using Include="ktsu.Semantics.Quantities.Speed&lt;double&gt;" Alias="Speed" />
 		<Using Include="ktsu.Semantics.Quantities.StandardGravitationalParameter&lt;double&gt;" Alias="StandardGravitationalParameter" />
+		<Using Include="ktsu.Semantics.Quantities.Stiffness&lt;double&gt;" Alias="Stiffness" />
 		<Using Include="ktsu.Semantics.Quantities.Stress&lt;double&gt;" Alias="Stress" />
 		<Using Include="ktsu.Semantics.Quantities.SurfaceArea&lt;double&gt;" Alias="SurfaceArea" />
 		<Using Include="ktsu.Semantics.Quantities.SurfaceTension&lt;double&gt;" Alias="SurfaceTension" />

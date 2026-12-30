@@ -113,7 +113,8 @@
       },
       "integrals": [
         { "other": "Acceleration", "result": "Force" },
-        { "other": "Velocity", "result": "Momentum" }
+        { "other": "Velocity", "result": "Momentum" },
+        { "other": "Area", "result": "MomentOfInertia" }
       ],
       "derivatives": [],
       "dotProducts": [],
@@ -1038,10 +1039,30 @@
       "dimensionalFormula": { "mass": 1, "time": -2 },
       "availableUnits": ["NewtonPerMeter", "DynePerCentimeter"],
       "quantities": {
-        "vector0": { "base": "SurfaceTension" }
+        "vector0": {
+          "base": "SurfaceTension",
+          "overloads": [
+            { "name": "Stiffness", "description": "Force a spring pushes back with for each unit of length it is moved." }
+          ]
+        }
       },
       "integrals": [
         { "other": "Length", "result": "Force" }
+      ],
+      "derivatives": [],
+      "dotProducts": [],
+      "crossProducts": []
+    },
+    {
+      "name": "Damping",
+      "symbol": "M T⁻¹",
+      "dimensionalFormula": { "mass": 1, "time": -1 },
+      "availableUnits": ["NewtonSecondPerMeter"],
+      "quantities": {
+        "vector0": { "base": "DampingCoefficient" }
+      },
+      "integrals": [
+        { "other": "Velocity", "result": "Force" }
       ],
       "derivatives": [],
       "dotProducts": [],

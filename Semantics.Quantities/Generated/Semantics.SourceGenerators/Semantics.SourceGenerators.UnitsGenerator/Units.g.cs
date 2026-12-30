@@ -5882,7 +5882,7 @@ public sealed record KilogramPerSecond : IUnit, IMassFlowRateUnit
 }
 
 /// <summary>
-/// Newton per meter - SI derived unit of surface tension.
+/// Newton per meter - SI derived unit of surface tension and of stiffness.
 /// </summary>
 public sealed record NewtonPerMeter : IUnit, ISurfaceTensionUnit
 {
@@ -5906,6 +5906,39 @@ public sealed record NewtonPerMeter : IUnit, ISurfaceTensionUnit
 
 	/// <summary>Initializes a new instance of the unit.</summary>
 	public NewtonPerMeter() { }
+
+	/// <inheritdoc/>
+	T IUnit.ToBaseFactorAs<T>() => T.One;
+
+	/// <inheritdoc/>
+	T IUnit.ToBaseOffsetAs<T>() => T.Zero;
+}
+
+/// <summary>
+/// Newton second per meter - SI derived unit of damping.
+/// </summary>
+public sealed record NewtonSecondPerMeter : IUnit, IDampingUnit
+{
+	/// <summary>Gets the full name of the unit.</summary>
+	public string Name => "NewtonSecondPerMeter";
+
+	/// <summary>Gets the symbol/abbreviation of the unit.</summary>
+	public string Symbol => "N⋅s/m";
+
+	/// <summary>Gets the unit system this unit belongs to.</summary>
+	public UnitSystem System => UnitSystem.SIDerived;
+
+	/// <summary>Gets the physical dimension this unit measures.</summary>
+	public DimensionInfo Dimension => PhysicalDimensions.Damping;
+
+	/// <summary>Gets the multiplication factor used in the to-base affine conversion.</summary>
+	public double ToBaseFactor => 1d;
+
+	/// <summary>Gets the additive offset used in the to-base affine conversion.</summary>
+	public double ToBaseOffset => 0d;
+
+	/// <summary>Initializes a new instance of the unit.</summary>
+	public NewtonSecondPerMeter() { }
 
 	/// <inheritdoc/>
 	T IUnit.ToBaseFactorAs<T>() => T.One;
@@ -6768,6 +6801,9 @@ public static class Units
 
 	/// <summary>Singleton <c>NewtonSecond</c> instance.</summary>
 	public static readonly NewtonSecond NewtonSecond = new NewtonSecond();
+
+	/// <summary>Singleton <c>NewtonSecondPerMeter</c> instance.</summary>
+	public static readonly NewtonSecondPerMeter NewtonSecondPerMeter = new NewtonSecondPerMeter();
 
 	/// <summary>Singleton <c>Nit</c> instance.</summary>
 	public static readonly Nit Nit = new Nit();

@@ -141,10 +141,19 @@ public readonly partial record struct Velocity2D<T> : IVector2<Velocity2D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Velocity2D<T> operator -(Velocity2D<T> vector) => new() { X = -vector.X, Y = -vector.Y };
+	/// <summary>Velocity2D * Mass = Momentum2D.</summary>
+	public static Momentum2D<T> operator *(Velocity2D<T> left, Mass<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
+
 	/// <summary>Velocity2D * Duration = Displacement2D.</summary>
 	public static Displacement2D<T> operator *(Velocity2D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
 
 	/// <summary>Velocity2D / Duration = Acceleration2D.</summary>
 	public static Acceleration2D<T> operator /(Velocity2D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value };
+
+	/// <summary>Velocity2D / Frequency = Displacement2D.</summary>
+	public static Displacement2D<T> operator /(Velocity2D<T> left, Frequency<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value };
+
+	/// <summary>Velocity2D * DampingCoefficient = Force2D.</summary>
+	public static Force2D<T> operator *(Velocity2D<T> left, DampingCoefficient<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
 
 };

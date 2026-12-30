@@ -129,6 +129,9 @@ public readonly partial record struct Momentum4D<T> : IVector4<Momentum4D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Momentum4D<T> operator -(Momentum4D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z, W = -vector.W };
+	/// <summary>Momentum4D / Mass = Velocity4D.</summary>
+	public static Velocity4D<T> operator /(Momentum4D<T> left, Mass<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
+
 	/// <summary>Momentum4D / Duration = Force4D.</summary>
 	public static Force4D<T> operator /(Momentum4D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
 

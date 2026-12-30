@@ -123,5 +123,9 @@ public readonly partial record struct Admittance<T> : IVector0<Admittance<T>, T>
 	/// <summary>Admittance * VoltageMagnitude = CurrentMagnitude, through <see cref="Conductance{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static CurrentMagnitude<T> operator *(Admittance<T> left, VoltageMagnitude<T> right) => (Conductance<T>)left * right;
+
+	/// <summary>Admittance * Voltage = Current1D, through <see cref="Conductance{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Current1D<T> operator *(Admittance<T> left, Voltage<T> right) => (Conductance<T>)left * right;
 }
 

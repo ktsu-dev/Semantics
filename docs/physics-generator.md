@@ -67,7 +67,7 @@ The C# itself is described with the template object model from `ktsu.CodeBlocker
 | `quantities.vectorN.base` | yes per declared form | Base type emitted for that form (e.g. `Length`, `Displacement1D`, `Force3D`). |
 | `quantities.vectorN.overloads[]` | optional | Semantic overloads of the base. Each gets its own type with implicit-widen / explicit-narrow conversions and a `From(base)` factory. |
 | `relationships` (on an overload) | optional | C# expressions emitted as `To{Other}()` / `From{Other}()` instance methods. Reference `Value` and `T.CreateChecked` for type-correct constants. |
-| `integrals` / `derivatives` | optional | Cross-dimensional `*` and `/` operator pairs. `{ "other": X, "result": Y }` produces `Self * X => Y` and the inverse `Y / X => Self`. |
+| `integrals` / `derivatives` | optional | Cross-dimensional `*` and `/` operator pairs. `{ "other": X, "result": Y }` produces `Self * X => Y` and the inverse `Y / X => Self`. A product also reaches the signed and vector forms, with either operand carrying the components: `Mass * Acceleration3D => Force3D` as well as `Velocity3D * Duration => Displacement3D`. |
 | `dotProducts` / `crossProducts` | optional | Vector-form-aware operators between this dimension's V≥1 forms and another dimension's V≥1 forms. |
 | `physicalConstraints` | optional | (Planned) per-dimension floors/ceilings such as `{ "minValue": "0", "minValueUnit": "Kelvin" }` — emitted as `ArgumentException`-throwing guards inside `Create`/`From*`. Tracked in issue #51. |
 
@@ -121,7 +121,8 @@ For example, declaring `Force × Distance = Work`:
    { "other": "Length", "result": "Energy" }
    ```
 2. The generator emits both `Force * Length => Energy` and `Energy / Length => Force`. No second declaration needed.
-3. For vector forms, declare on `dotProducts` or `crossProducts` — these are emitted on the matching vector forms only.
+3. Scaling a vector needs nothing further: the operator is emitted at every form that one operand and the result share, with the other operand at its magnitude, whichever of the two dimensions declares it (#505).
+4. For a product of two vectors, declare on `dotProducts` or `crossProducts` — these are emitted on the matching vector forms only.
 
 ## End-to-end: adding a logarithmic scale
 

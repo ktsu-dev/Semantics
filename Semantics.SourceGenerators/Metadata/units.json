@@ -1249,7 +1249,13 @@
         {
           "name": "NewtonPerMeter",
           "symbol": "N/m",
-          "description": "Newton per meter - SI derived unit of surface tension.",
+          "description": "Newton per meter - SI derived unit of surface tension and of stiffness.",
+          "system": "SIDerived"
+        },
+        {
+          "name": "NewtonSecondPerMeter",
+          "symbol": "N⋅s/m",
+          "description": "Newton second per meter - SI derived unit of damping.",
           "system": "SIDerived"
         },
         {

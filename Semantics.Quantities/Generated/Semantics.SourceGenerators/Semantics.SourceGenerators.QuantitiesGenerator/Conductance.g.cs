@@ -118,5 +118,11 @@ public readonly partial record struct Conductance<T> : IVector0<Conductance<T>, 
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static CurrentMagnitude<T> operator *(Conductance<T> left, VoltageMagnitude<T> right) => CurrentMagnitude<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Conductance by Voltage to produce Current1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Current1D<T> operator *(Conductance<T> left, Voltage<T> right) => Current1D<T>.Create(left.Quantity * right.Quantity);
 }
 

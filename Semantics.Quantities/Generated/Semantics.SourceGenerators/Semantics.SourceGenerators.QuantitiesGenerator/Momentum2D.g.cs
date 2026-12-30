@@ -111,6 +111,9 @@ public readonly partial record struct Momentum2D<T> : IVector2<Momentum2D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Momentum2D<T> operator -(Momentum2D<T> vector) => new() { X = -vector.X, Y = -vector.Y };
+	/// <summary>Momentum2D / Mass = Velocity2D.</summary>
+	public static Velocity2D<T> operator /(Momentum2D<T> left, Mass<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value };
+
 	/// <summary>Momentum2D / Duration = Force2D.</summary>
 	public static Force2D<T> operator /(Momentum2D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value };
 

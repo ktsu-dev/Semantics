@@ -194,5 +194,11 @@ public readonly partial record struct Speed<T> : IVector0<Speed<T>, T>, IPhysica
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Power<T> operator *(Speed<T> left, ForceMagnitude<T> right) => Power<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Speed by DampingCoefficient to produce ForceMagnitude.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ForceMagnitude<T> operator *(Speed<T> left, DampingCoefficient<T> right) => ForceMagnitude<T>.Create(left.Quantity * right.Quantity);
 }
 

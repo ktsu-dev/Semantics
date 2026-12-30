@@ -140,5 +140,29 @@ public readonly partial record struct Frequency<T> : IVector0<Frequency<T>, T>, 
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Speed<T> operator *(Frequency<T> left, Length<T> right) => Speed<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Frequency by Displacement1D to produce Velocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Frequency<T> left, Displacement1D<T> right) => Velocity1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Frequency by Displacement2D to produce Velocity2D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity2D<T> operator *(Frequency<T> left, Displacement2D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y };
+
+	/// <summary>
+	/// Multiplies Frequency by Displacement3D to produce Velocity3D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity3D<T> operator *(Frequency<T> left, Displacement3D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z };
+
+	/// <summary>
+	/// Multiplies Frequency by Displacement4D to produce Velocity4D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity4D<T> operator *(Frequency<T> left, Displacement4D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z, W = left.Value * right.W };
 }
 

@@ -133,6 +133,9 @@ public readonly partial record struct Acceleration3D<T> : IVector3<Acceleration3
 
 	/// <summary>Negates a vector.</summary>
 	public static Acceleration3D<T> operator -(Acceleration3D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z };
+	/// <summary>Acceleration3D * Mass = Force3D.</summary>
+	public static Force3D<T> operator *(Acceleration3D<T> left, Mass<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
+
 	/// <summary>Acceleration3D * Duration = Velocity3D.</summary>
 	public static Velocity3D<T> operator *(Acceleration3D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
 

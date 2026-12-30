@@ -127,6 +127,12 @@ public readonly partial record struct Acceleration1D<T> : IVector1<Acceleration1
 	public AccelerationMagnitude<T> Magnitude() => AccelerationMagnitude<T>.Create(T.Abs(Value));
 
 	/// <summary>
+	/// Multiplies Acceleration1D by Mass to produce Force1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(Acceleration1D<T> left, Mass<T> right) => Force1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Multiplies Acceleration1D by Duration to produce Velocity1D.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

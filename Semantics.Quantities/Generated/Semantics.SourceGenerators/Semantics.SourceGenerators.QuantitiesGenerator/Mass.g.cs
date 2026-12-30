@@ -176,10 +176,64 @@ public readonly partial record struct Mass<T> : IVector0<Mass<T>, T>, IPhysicalQ
 	public static ForceMagnitude<T> operator *(Mass<T> left, AccelerationMagnitude<T> right) => ForceMagnitude<T>.Create(left.Quantity * right.Quantity);
 
 	/// <summary>
+	/// Multiplies Mass by Acceleration1D to produce Force1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(Mass<T> left, Acceleration1D<T> right) => Force1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Mass by Acceleration2D to produce Force2D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force2D<T> operator *(Mass<T> left, Acceleration2D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y };
+
+	/// <summary>
+	/// Multiplies Mass by Acceleration3D to produce Force3D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force3D<T> operator *(Mass<T> left, Acceleration3D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z };
+
+	/// <summary>
+	/// Multiplies Mass by Acceleration4D to produce Force4D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force4D<T> operator *(Mass<T> left, Acceleration4D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z, W = left.Value * right.W };
+
+	/// <summary>
 	/// Multiplies Mass by Speed to produce MomentumMagnitude.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static MomentumMagnitude<T> operator *(Mass<T> left, Speed<T> right) => MomentumMagnitude<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Mass by Velocity1D to produce Momentum1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum1D<T> operator *(Mass<T> left, Velocity1D<T> right) => Momentum1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Mass by Velocity2D to produce Momentum2D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum2D<T> operator *(Mass<T> left, Velocity2D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y };
+
+	/// <summary>
+	/// Multiplies Mass by Velocity3D to produce Momentum3D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum3D<T> operator *(Mass<T> left, Velocity3D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z };
+
+	/// <summary>
+	/// Multiplies Mass by Velocity4D to produce Momentum4D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum4D<T> operator *(Mass<T> left, Velocity4D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z, W = left.Value * right.W };
+
+	/// <summary>
+	/// Multiplies Mass by Area to produce MomentOfInertia.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static MomentOfInertia<T> operator *(Mass<T> left, Area<T> right) => MomentOfInertia<T>.Create(left.Quantity * right.Quantity);
 
 	/// <summary>
 	/// Divides Mass by Volume to produce Density.

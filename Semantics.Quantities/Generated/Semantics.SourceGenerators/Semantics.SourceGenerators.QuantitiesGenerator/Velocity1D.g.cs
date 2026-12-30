@@ -155,6 +155,12 @@ public readonly partial record struct Velocity1D<T> : IVector1<Velocity1D<T>, T>
 	public Speed<T> Magnitude() => Speed<T>.Create(T.Abs(Value));
 
 	/// <summary>
+	/// Multiplies Velocity1D by Mass to produce Momentum1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum1D<T> operator *(Velocity1D<T> left, Mass<T> right) => Momentum1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Multiplies Velocity1D by Duration to produce Displacement1D.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
@@ -165,5 +171,17 @@ public readonly partial record struct Velocity1D<T> : IVector1<Velocity1D<T>, T>
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Acceleration1D<T> operator /(Velocity1D<T> left, Duration<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Acceleration1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides Velocity1D by Frequency to produce Displacement1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Displacement1D<T> operator /(Velocity1D<T> left, Frequency<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Displacement1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Multiplies Velocity1D by DampingCoefficient to produce Force1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(Velocity1D<T> left, DampingCoefficient<T> right) => Force1D<T>.Create(left.Quantity * right.Quantity);
 }
 

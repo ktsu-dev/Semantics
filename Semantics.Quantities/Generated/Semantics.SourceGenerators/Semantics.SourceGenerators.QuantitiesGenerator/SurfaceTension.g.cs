@@ -126,5 +126,29 @@ public readonly partial record struct SurfaceTension<T> : IVector0<SurfaceTensio
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator *(SurfaceTension<T> left, Length<T> right) => ForceMagnitude<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies SurfaceTension by Displacement1D to produce Force1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(SurfaceTension<T> left, Displacement1D<T> right) => Force1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies SurfaceTension by Displacement2D to produce Force2D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force2D<T> operator *(SurfaceTension<T> left, Displacement2D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y };
+
+	/// <summary>
+	/// Multiplies SurfaceTension by Displacement3D to produce Force3D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force3D<T> operator *(SurfaceTension<T> left, Displacement3D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z };
+
+	/// <summary>
+	/// Multiplies SurfaceTension by Displacement4D to produce Force4D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force4D<T> operator *(SurfaceTension<T> left, Displacement4D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z, W = left.Value * right.W };
 }
 

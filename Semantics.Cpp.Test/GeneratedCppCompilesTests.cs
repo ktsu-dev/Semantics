@@ -118,6 +118,13 @@ public sealed class GeneratedCppCompilesTests
 			static_assert((v * t).x().count() == 2.0f);
 			static_assert((v * t).z().count() == 6.0f);
 
+			// The components can be the right operand's too: a mass has no direction, and the force
+			// takes the acceleration's.
+			constexpr Mass m{ Mass::underlying{ 2.0f } };
+			constexpr Acceleration3D a{ Acceleration3D::component{ 1.0f }, Acceleration3D::component{ -2.0f }, Acceleration3D::component{ 3.0f } };
+			static_assert((m * a).y().count() == -4.0f);
+			static_assert((m * a).z().count() == 6.0f);
+
 			// The one-component form is signed, and its magnitude is not.
 			constexpr Displacement1D back{ Displacement1D::underlying{ -5.0f } };
 			static_assert(back.magnitude().value().count() == 5.0f);

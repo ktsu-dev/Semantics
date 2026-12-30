@@ -137,5 +137,23 @@ public readonly partial record struct Voltage<T> : IVector1<Voltage<T>, T>, IPhy
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ElectricField1D<T> operator /(Voltage<T> left, Length<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : ElectricField1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides Voltage by ElectricFieldMagnitude to produce Displacement1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Displacement1D<T> operator /(Voltage<T> left, ElectricFieldMagnitude<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Displacement1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Multiplies Voltage by Capacitance to produce Charge.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Charge<T> operator *(Voltage<T> left, Capacitance<T> right) => Charge<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Voltage by Conductance to produce Current1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Current1D<T> operator *(Voltage<T> left, Conductance<T> right) => Current1D<T>.Create(left.Quantity * right.Quantity);
 }
 

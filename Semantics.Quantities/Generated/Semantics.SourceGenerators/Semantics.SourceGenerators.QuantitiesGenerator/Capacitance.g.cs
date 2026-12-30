@@ -142,5 +142,11 @@ public readonly partial record struct Capacitance<T> : IVector0<Capacitance<T>, 
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ChargeMagnitude<T> operator *(Capacitance<T> left, VoltageMagnitude<T> right) => ChargeMagnitude<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies Capacitance by Voltage to produce Charge.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Charge<T> operator *(Capacitance<T> left, Voltage<T> right) => Charge<T>.Create(left.Quantity * right.Quantity);
 }
 

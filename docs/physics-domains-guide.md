@@ -70,6 +70,16 @@ var omega3d = AngularVelocity3D<double>.FromRadianPerSecond(0.0, 0.0, 1.5);
 - `Energy` — V0 with overloads (`KineticEnergy`, `PotentialEnergy`, `ThermalEnergy`, `ChemicalEnergy`, `WorkDone`).
 - `Power` — V0 with overload `RadiantPower`.
 - `Density` — V0.
+- `Damping` — V0, base type `DampingCoefficient`, in newton seconds per meter.
+- `Stiffness` — a V0 overload of `SurfaceTension`, in newtons per meter. `ForceMagnitude / Length` answers with `SurfaceTension`, so narrow it with `Stiffness<T>.From(...)`.
+
+Scaling a vector by a magnitude keeps its direction, so `Mass`, `Stiffness` and `DampingCoefficient` multiply any form of the other operand.
+
+```csharp
+var push  = Mass<double>.FromKilogram(180) * Acceleration3D<double>.FromMeterPerSecondSquared(0, 0, 4); // Force3D<double>
+var shock = Stiffness<double>.FromNewtonPerMeter(9000) * Displacement1D<double>.FromMeter(-0.02)
+          + DampingCoefficient<double>.FromNewtonSecondPerMeter(600) * Velocity1D<double>.FromMeterPerSecond(-0.1); // Force1D<double>
+```
 
 ```csharp
 var weight = Weight<double>.From(ForceMagnitude<double>.FromNewton(686.0));
@@ -131,7 +141,7 @@ var T = f.Period();                                      // Time<double>
 - `DynamicViscosity` — V0.
 - `VolumetricFlowRate` — V0.
 - `MassFlowRate` — V0.
-- `SurfaceTension` — V0.
+- `SurfaceTension` — V0, with overload `Stiffness`, which is the same newtons per meter (see [Dynamics](#dynamics)).
 
 `ReynoldsNumber`, `MachNumber`, `SpecificGravity`, `RefractiveIndex` are V0 overloads of `Dimensionless`.
 

@@ -117,6 +117,9 @@ public readonly partial record struct Acceleration2D<T> : IVector2<Acceleration2
 
 	/// <summary>Negates a vector.</summary>
 	public static Acceleration2D<T> operator -(Acceleration2D<T> vector) => new() { X = -vector.X, Y = -vector.Y };
+	/// <summary>Acceleration2D * Mass = Force2D.</summary>
+	public static Force2D<T> operator *(Acceleration2D<T> left, Mass<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
+
 	/// <summary>Acceleration2D * Duration = Velocity2D.</summary>
 	public static Velocity2D<T> operator *(Acceleration2D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value };
 
