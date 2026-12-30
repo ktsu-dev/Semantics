@@ -48,6 +48,14 @@ public readonly partial record struct ThrustVector<T> : IVector3<ThrustVector<T>
 	/// <param name="other">The vector to measure the distance to.</param>
 	public global::ktsu.Semantics.Quantities.ForceMagnitude<T> DistanceTo(ThrustVector<T> other) => global::ktsu.Semantics.Quantities.ForceMagnitude<T>.Create(Distance(other));
 
+	/// <summary>Gets the way this vector points, without its magnitude.</summary>
+	/// <exception cref="System.DivideByZeroException">The vector has zero length, so it has no direction.</exception>
+	public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);
+
+	/// <summary>Gets how much of this vector goes along a direction, as a signed <see cref="Force1D{T}"/>.</summary>
+	/// <param name="direction">The direction to measure along.</param>
+	public Force1D<T> Along(Direction3D<T> direction) => Force1D<T>.Create((X * direction.X) + (Y * direction.Y) + (Z * direction.Z));
+
 	/// <summary>Creates a <see cref="ThrustVector{T}"/> from components in Newton.</summary>
 	/// <param name="x">The X component, in Newton.</param>
 	/// <param name="y">The Y component, in Newton.</param>

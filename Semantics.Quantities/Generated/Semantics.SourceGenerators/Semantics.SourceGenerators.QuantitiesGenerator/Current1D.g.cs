@@ -127,6 +127,14 @@ public readonly partial record struct Current1D<T> : IVector1<Current1D<T>, T>, 
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IElectricCurrentUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as a Current3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Current3D<T> operator *(Current1D<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as a Current3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Current3D<T> operator *(Direction3D<T> left, Current1D<T> right) => right * left;
+
 	/// <summary>
 	/// Gets the magnitude of this quantity as a <see cref="CurrentMagnitude{T}"/>.
 	/// </summary>

@@ -48,6 +48,10 @@ public readonly partial record struct SpecificAngularMomentum3D<T> : IVector3<Sp
 	/// <param name="other">The vector to measure the distance to.</param>
 	public global::ktsu.Semantics.Quantities.SpecificAngularMomentumMagnitude<T> DistanceTo(SpecificAngularMomentum3D<T> other) => global::ktsu.Semantics.Quantities.SpecificAngularMomentumMagnitude<T>.Create(Distance(other));
 
+	/// <summary>Gets the way this vector points, without its magnitude.</summary>
+	/// <exception cref="System.DivideByZeroException">The vector has zero length, so it has no direction.</exception>
+	public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);
+
 	/// <summary>Creates a <see cref="SpecificAngularMomentum3D{T}"/> from components in SquareMeterPerSecond.</summary>
 	/// <param name="x">The X component, in SquareMeterPerSecond.</param>
 	/// <param name="y">The Y component, in SquareMeterPerSecond.</param>

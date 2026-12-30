@@ -114,6 +114,14 @@ public readonly partial record struct TorqueMagnitude<T> : IVector0<TorqueMagnit
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.ITorqueUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as a Torque3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Torque3D<T> operator *(TorqueMagnitude<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as a Torque3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Torque3D<T> operator *(Direction3D<T> left, TorqueMagnitude<T> right) => right * left;
+
 	/// <summary>
 	/// Subtracts two TorqueMagnitude values, returning the absolute difference as a non-negative TorqueMagnitude.
 	/// Magnitude subtraction stays a magnitude (per the unified-vector model).

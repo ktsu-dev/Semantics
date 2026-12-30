@@ -134,6 +134,14 @@ public readonly partial record struct Force1D<T> : IVector1<Force1D<T>, T>, IPhy
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IForceUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as a Force3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force3D<T> operator *(Force1D<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as a Force3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force3D<T> operator *(Direction3D<T> left, Force1D<T> right) => right * left;
+
 	/// <summary>
 	/// Gets the magnitude of this quantity as a <see cref="ForceMagnitude{T}"/>.
 	/// </summary>

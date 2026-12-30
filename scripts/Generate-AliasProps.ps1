@@ -52,7 +52,10 @@ $typeNames = foreach ($dir in $catalogDirs) {
 # their .g.cs already puts them in the catalogue. AliasPropsPackagingTests fails if a public generic
 # value type in ktsu.Semantics.Quantities has no alias, so a new hand-written type is added here.
 $handWrittenTypes = @(
+	'Direction3D',
 	'NormalizedParameter',
+	'Orientation3D',
+	'PrincipalInertia',
 	'QFactor'
 )
 

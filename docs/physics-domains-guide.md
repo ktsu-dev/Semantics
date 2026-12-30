@@ -49,6 +49,28 @@ var speed      = velocity3d.Magnitude();          // 5.0 (Speed<double>)
 var sampling   = SamplingRate<double>.FromHertz(48_000);
 ```
 
+## Directions and orientations
+
+Three hand-written types that aren't quantities of a dimension, and work with every one that has a 3D form:
+
+- `Direction3D` — where something points, with a length of one and no unit.
+- `Orientation3D` — how something is turned, as a unit quaternion.
+- `PrincipalInertia` — the moment of inertia about each of a body's own three axes.
+
+```csharp
+var normal  = Direction3D<double>.Create(0, 1, -1);                                // any length will do
+var push    = Force1D<double>.FromNewton(-40) * normal;                            // Force3D<double>
+var closing = Velocity3D<double>.FromMeterPerSecond(0, -3, 8).Along(normal);       // Velocity1D<double>, signed
+var (size, way) = (push.Magnitude(), push.Direction());                            // and size * way is push again
+
+var facing = Orientation3D<double>.FromAxisAngle(Direction3D<double>.UnitY, SignedAngle<double>.FromDegree(30));
+var thrust = facing.Rotate(Force3D<double>.FromNewton(0, 0, 900));                 // from the body's axes to the world's
+var spin   = AngularVelocity3D<double>.FromRadianPerSecond(0, 2, 0);
+var later  = facing.TurnedBy(spin * Duration<double>.FromSecond(0.1));             // Orientation3D<double>
+```
+
+`Rotate` answers with the type it was given, so a `Position3D` stays one. `facing.Inverse()` goes from the world's axes to the body's. The C++ projection doesn't have these types.
+
 ## Angular mechanics
 
 - `AngularDisplacement` — V0/V1/V3 with overloads (`Phase`, `RotationAngle`, `Heading`, `Pitch`, `Roll`, `Yaw`).

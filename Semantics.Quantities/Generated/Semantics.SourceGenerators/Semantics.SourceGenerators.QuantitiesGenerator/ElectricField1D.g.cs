@@ -113,6 +113,14 @@ public readonly partial record struct ElectricField1D<T> : IVector1<ElectricFiel
 	/// <returns>The value expressed in <paramref name="unit"/>.</returns>
 	public T In(global::ktsu.Semantics.Quantities.IElectricFieldUnit unit) => unit.FromBase(Value);
 
+	/// <summary>Points this along a direction, as an ElectricField3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ElectricField3D<T> operator *(ElectricField1D<T> left, Direction3D<T> right) => new() { X = left.Quantity * right.X, Y = left.Quantity * right.Y, Z = left.Quantity * right.Z };
+
+	/// <summary>Points this along a direction, as an ElectricField3D.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ElectricField3D<T> operator *(Direction3D<T> left, ElectricField1D<T> right) => right * left;
+
 	/// <summary>
 	/// Gets the magnitude of this quantity as a <see cref="ElectricFieldMagnitude{T}"/>.
 	/// </summary>

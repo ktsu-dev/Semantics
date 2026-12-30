@@ -48,6 +48,14 @@ public readonly partial record struct Velocity3D<T> : IVector3<Velocity3D<T>, T>
 	/// <param name="other">The vector to measure the distance to.</param>
 	public global::ktsu.Semantics.Quantities.Speed<T> DistanceTo(Velocity3D<T> other) => global::ktsu.Semantics.Quantities.Speed<T>.Create(Distance(other));
 
+	/// <summary>Gets the way this vector points, without its magnitude.</summary>
+	/// <exception cref="System.DivideByZeroException">The vector has zero length, so it has no direction.</exception>
+	public Direction3D<T> Direction() => Direction3D<T>.Create(X, Y, Z);
+
+	/// <summary>Gets how much of this vector goes along a direction, as a signed <see cref="Velocity1D{T}"/>.</summary>
+	/// <param name="direction">The direction to measure along.</param>
+	public Velocity1D<T> Along(Direction3D<T> direction) => Velocity1D<T>.Create((X * direction.X) + (Y * direction.Y) + (Z * direction.Z));
+
 	/// <summary>Creates a <see cref="Velocity3D{T}"/> from components in MeterPerSecond.</summary>
 	/// <param name="x">The X component, in MeterPerSecond.</param>
 	/// <param name="y">The Y component, in MeterPerSecond.</param>

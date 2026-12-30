@@ -130,6 +130,7 @@ ForceMagnitude<double> weight = Mass<double>.FromKilogram(70.0) * AccelerationMa
 | `Vector0Guards` | `EnsureNonNegative(value, name)` and `EnsurePositive(value, name)`, used by generated `From{Unit}` factories. |
 | `UnitSystem` | enum classifying units (`SIBase`, `SIDerived`, `Metric`, `Imperial`, ...). |
 | `StorageMath` | `Sqrt`, `Cbrt`, `RootN` and `Hypot` over any `T : struct, INumber<T>`, with no `IRootFunctions<T>` constraint, which `decimal` could not meet. Generated `Length()` and `Distance()` use them; an application computing a norm the generator does not emit can too. |
+| `Direction3D`, `Orientation3D`, `PrincipalInertia` | A direction without a unit, a rotation that keeps the type of what it turns, and an inertia about three axes. |
 
 ### Generated quantity types
 
@@ -143,7 +144,7 @@ Each generated quantity is a `partial record Name<T> where T : struct, INumber<T
 | `In(unit)` | Convert the value back to a specific unit. |
 | typed operators | e.g. `Mass * AccelerationMagnitude -> ForceMagnitude`, `Mass / Volume -> Density`. |
 
-Vector quantities (`Force3D<T>`, `Velocity2D<T>`, ...) implement the matching `IVectorN` and add `Magnitude()` (returning the corresponding `*Magnitude` Vector0 quantity), `Dot`, `Cross`, and typed cross-quantity results.
+Vector quantities (`Force3D<T>`, `Velocity2D<T>`, ...) implement the matching `IVectorN` and add `Magnitude()` (returning the corresponding `*Magnitude` Vector0 quantity), `Dot`, `Cross`, and typed cross-quantity results. The 3D ones also have `Direction()` and `Along(direction)`.
 
 Factory names use the singular lemma of each unit name verbatim (`FromMeterPerSecond`, `FromRevolutionPerMinute`). There is no pluralization step.
 

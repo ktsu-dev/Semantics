@@ -102,6 +102,17 @@ A dimension with an offset unit gets no vector unit surface at all; see SEM010.
 
 All generated types are generic over a numeric storage type: `where T : struct, INumber<T>`.
 
+**Three types are hand-written because they are not quantities.** `Direction3D` and `Orientation3D`
+(`Semantics.Quantities/Geometry/`) have no unit and no exponents, so there is no dimension to declare
+them on, and `PrincipalInertia` (`Mechanics/`) is three quantities rather than a vector of one. The
+generator knows about `Direction3D` alone: every magnitude and signed form whose dimension has a 3D
+form is emitted with a product by it, and every 3D form with `Direction()` and `Along(direction)`.
+`Orientation3D.Rotate` needs nothing generated, because `IVector3` has the unit vectors and the
+arithmetic to build the turned vector from. `Direction()` differs from `Normalize()` in what it
+answers with: a normalized velocity is still a velocity. An `Orientation3D` stores one of the two
+quaternions that mean the same rotation, and four zeros as no turn, so equality works and
+`default` is `Identity`. None of the three is in the C++ projection.
+
 ### Resolved design decisions
 
 These are now baked into the generator and enforced by tests. **Do not reopen without an architecture discussion.**
