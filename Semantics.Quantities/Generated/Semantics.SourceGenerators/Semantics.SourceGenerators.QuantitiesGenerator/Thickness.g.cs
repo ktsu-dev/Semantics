@@ -228,6 +228,10 @@ public readonly partial record struct Thickness<T> : IVector0<Thickness<T>, T>, 
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Speed<T> operator *(Thickness<T> left, Frequency<T> right) => (Length<T>)left * right;
 
+	/// <summary>Thickness * AngularVelocity1D = Velocity1D, through <see cref="Length{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Thickness<T> left, AngularVelocity1D<T> right) => (Length<T>)left * right;
+
 	/// <summary>Thickness * ForceMagnitude = Energy, through <see cref="Length{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Energy<T> operator *(Thickness<T> left, ForceMagnitude<T> right) => (Length<T>)left * right;

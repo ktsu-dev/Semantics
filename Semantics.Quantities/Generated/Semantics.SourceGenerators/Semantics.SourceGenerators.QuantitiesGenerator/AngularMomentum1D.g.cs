@@ -124,5 +124,11 @@ public readonly partial record struct AngularMomentum1D<T> : IVector1<AngularMom
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Torque1D<T> operator /(AngularMomentum1D<T> left, Duration<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Torque1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides AngularMomentum1D by MomentOfInertia to produce AngularVelocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularVelocity1D<T> operator /(AngularMomentum1D<T> left, MomentOfInertia<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : AngularVelocity1D<T>.Create(left.Quantity / right.Quantity);
 }
 

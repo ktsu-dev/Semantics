@@ -184,6 +184,14 @@ public readonly partial record struct PotentialEnergy<T> : IVector0<PotentialEne
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static PotentialEnergy<T> operator -(PotentialEnergy<T> left, PotentialEnergy<T> right) => Create(T.Abs(left.Quantity - right.Quantity));
 
+	/// <summary>PotentialEnergy / Angle = TorqueMagnitude, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(PotentialEnergy<T> left, Angle<T> right) => (Energy<T>)left / right;
+
+	/// <summary>PotentialEnergy / TorqueMagnitude = Angle, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Angle<T> operator /(PotentialEnergy<T> left, TorqueMagnitude<T> right) => (Energy<T>)left / right;
+
 	/// <summary>PotentialEnergy / Length = ForceMagnitude, through <see cref="Energy{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator /(PotentialEnergy<T> left, Length<T> right) => (Energy<T>)left / right;

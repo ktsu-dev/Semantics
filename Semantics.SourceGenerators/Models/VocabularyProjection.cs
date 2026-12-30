@@ -56,5 +56,5 @@ internal static class VocabularyProjection
 			OverloadDeclaration.IsStrictFloor(overload.PhysicalConstraints?.MinExclusive));
 
 	private static RelationshipDeclaration Relationship(RelationshipDefinition relationship) =>
-		new(relationship.Other, relationship.Result, [.. relationship.Forms]);
+		new(relationship.Other, relationship.Result, [.. relationship.Forms], relationship.DropsAngle);
 }

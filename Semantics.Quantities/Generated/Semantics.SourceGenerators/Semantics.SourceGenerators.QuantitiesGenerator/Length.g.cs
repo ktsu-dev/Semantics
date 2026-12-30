@@ -232,6 +232,12 @@ public readonly partial record struct Length<T> : IVector0<Length<T>, T>, IPhysi
 	public static Speed<T> operator *(Length<T> left, Frequency<T> right) => Speed<T>.Create(left.Quantity * right.Quantity);
 
 	/// <summary>
+	/// Multiplies Length by AngularVelocity1D to produce Velocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Length<T> left, AngularVelocity1D<T> right) => Velocity1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Multiplies Length by ForceMagnitude to produce Energy.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

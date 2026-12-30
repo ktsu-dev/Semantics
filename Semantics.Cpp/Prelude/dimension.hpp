@@ -56,6 +56,11 @@ namespace @NAMESPACE@
 	using DimensionInverse = Dimension<-A::length, -A::mass, -A::time, -A::angle, -A::current, -A::temperature,
 		-A::amount, -A::luminous>;
 
+	// The same dimension with nothing on the angle axis, which is how SI reads every one of them.
+	template <typename A>
+	using DimensionWithoutAngle =
+		Dimension<A::length, A::mass, A::time, 0, A::current, A::temperature, A::amount, A::luminous>;
+
 	// Halving exponents is only meaningful when every one of them is even. The square root of an
 	// area is a length; the square root of a length is not anything these base units can name.
 	template <typename A>

@@ -144,6 +144,13 @@ public sealed class GeneratedCppCompilesTests
 			constexpr Force3D push{ Force3D::component{ 0.0f }, Force3D::component{ 10.0f }, Force3D::component{ 0.0f } };
 			static_assert(cross(lever, push).z().count() == 5.0f);
 
+			// The rotational relationships leave the radian out, and still answer with the named type.
+			// A spin about +z carries a point on +x toward +y.
+			constexpr AngularVelocity3D spin{ AngularVelocity3D::component{ 0.0f }, AngularVelocity3D::component{ 0.0f }, AngularVelocity3D::component{ 4.0f } };
+			constexpr MomentOfInertia inertia{ MomentOfInertia::underlying{ 3.0f } };
+			static_assert((inertia * spin).z().count() == 12.0f);
+			static_assert(cross(spin, lever).y().count() == 2.0f);
+
 			int main() { return 0; }
 			""");
 

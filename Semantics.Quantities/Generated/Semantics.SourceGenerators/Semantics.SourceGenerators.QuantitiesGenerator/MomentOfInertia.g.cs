@@ -124,5 +124,41 @@ public readonly partial record struct MomentOfInertia<T> : IVector0<MomentOfIner
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Area<T> operator /(MomentOfInertia<T> left, Mass<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Area<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Multiplies MomentOfInertia by AngularSpeed to produce AngularMomentumMagnitude.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularMomentumMagnitude<T> operator *(MomentOfInertia<T> left, AngularSpeed<T> right) => AngularMomentumMagnitude<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies MomentOfInertia by AngularVelocity1D to produce AngularMomentum1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularMomentum1D<T> operator *(MomentOfInertia<T> left, AngularVelocity1D<T> right) => AngularMomentum1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies MomentOfInertia by AngularVelocity3D to produce AngularMomentum3D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularMomentum3D<T> operator *(MomentOfInertia<T> left, AngularVelocity3D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z };
+
+	/// <summary>
+	/// Multiplies MomentOfInertia by AngularAccelerationMagnitude to produce TorqueMagnitude.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator *(MomentOfInertia<T> left, AngularAccelerationMagnitude<T> right) => TorqueMagnitude<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies MomentOfInertia by AngularAcceleration1D to produce Torque1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Torque1D<T> operator *(MomentOfInertia<T> left, AngularAcceleration1D<T> right) => Torque1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies MomentOfInertia by AngularAcceleration3D to produce Torque3D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Torque3D<T> operator *(MomentOfInertia<T> left, AngularAcceleration3D<T> right) => new() { X = left.Value * right.X, Y = left.Value * right.Y, Z = left.Value * right.Z };
 }
 

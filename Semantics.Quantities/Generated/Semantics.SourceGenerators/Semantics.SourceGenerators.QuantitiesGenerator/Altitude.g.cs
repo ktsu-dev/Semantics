@@ -228,6 +228,10 @@ public readonly partial record struct Altitude<T> : IVector0<Altitude<T>, T>, IP
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Speed<T> operator *(Altitude<T> left, Frequency<T> right) => (Length<T>)left * right;
 
+	/// <summary>Altitude * AngularVelocity1D = Velocity1D, through <see cref="Length{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Altitude<T> left, AngularVelocity1D<T> right) => (Length<T>)left * right;
+
 	/// <summary>Altitude * ForceMagnitude = Energy, through <see cref="Length{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Energy<T> operator *(Altitude<T> left, ForceMagnitude<T> right) => (Length<T>)left * right;

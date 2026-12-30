@@ -184,6 +184,14 @@ public readonly partial record struct KineticEnergy<T> : IVector0<KineticEnergy<
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static KineticEnergy<T> operator -(KineticEnergy<T> left, KineticEnergy<T> right) => Create(T.Abs(left.Quantity - right.Quantity));
 
+	/// <summary>KineticEnergy / Angle = TorqueMagnitude, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(KineticEnergy<T> left, Angle<T> right) => (Energy<T>)left / right;
+
+	/// <summary>KineticEnergy / TorqueMagnitude = Angle, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Angle<T> operator /(KineticEnergy<T> left, TorqueMagnitude<T> right) => (Energy<T>)left / right;
+
 	/// <summary>KineticEnergy / Length = ForceMagnitude, through <see cref="Energy{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator /(KineticEnergy<T> left, Length<T> right) => (Energy<T>)left / right;

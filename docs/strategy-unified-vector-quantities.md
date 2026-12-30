@@ -170,6 +170,10 @@ V3 × V3 → V3       Displacement3D × Force3D = Torque3D
                     AngularVelocity3D × Displacement3D = Velocity3D
 ```
 
+> The second example needs the radian in the angular velocity to go nowhere, so it declares
+> `"dropsAngle": true`, as the other rotational relationships do. See the
+> [5.0 migration guide](migration-guide-5.0.md#why-they-came-back).
+
 ### Vector Form Propagation Rules
 
 When the source generator encounters a dimensional relationship like `Velocity * Time = Displacement`, it must generate operators for every valid combination of vector forms across both operands.

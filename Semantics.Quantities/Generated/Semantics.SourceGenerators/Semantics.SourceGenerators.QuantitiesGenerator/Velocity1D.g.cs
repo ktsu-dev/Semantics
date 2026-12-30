@@ -179,6 +179,18 @@ public readonly partial record struct Velocity1D<T> : IVector1<Velocity1D<T>, T>
 	public static Displacement1D<T> operator /(Velocity1D<T> left, Frequency<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Displacement1D<T>.Create(left.Quantity / right.Quantity);
 
 	/// <summary>
+	/// Divides Velocity1D by AngularSpeed to produce Displacement1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Displacement1D<T> operator /(Velocity1D<T> left, AngularSpeed<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Displacement1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides Velocity1D by Length to produce AngularVelocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularVelocity1D<T> operator /(Velocity1D<T> left, Length<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : AngularVelocity1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
 	/// Multiplies Velocity1D by DampingCoefficient to produce Force1D.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

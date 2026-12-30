@@ -128,6 +128,12 @@ public readonly partial record struct AngularSpeed<T> : IVector0<AngularSpeed<T>
 	public static Angle<T> operator *(AngularSpeed<T> left, Duration<T> right) => Angle<T>.Create(left.Quantity * right.Quantity);
 
 	/// <summary>
+	/// Multiplies AngularSpeed by Displacement1D to produce Velocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(AngularSpeed<T> left, Displacement1D<T> right) => Velocity1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Divides AngularSpeed by Duration to produce AngularAccelerationMagnitude.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
@@ -138,5 +144,17 @@ public readonly partial record struct AngularSpeed<T> : IVector0<AngularSpeed<T>
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Duration<T> operator /(AngularSpeed<T> left, AngularAccelerationMagnitude<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Duration<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Multiplies AngularSpeed by TorqueMagnitude to produce Power.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Power<T> operator *(AngularSpeed<T> left, TorqueMagnitude<T> right) => Power<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies AngularSpeed by MomentOfInertia to produce AngularMomentumMagnitude.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularMomentumMagnitude<T> operator *(AngularSpeed<T> left, MomentOfInertia<T> right) => AngularMomentumMagnitude<T>.Create(left.Quantity * right.Quantity);
 }
 

@@ -454,13 +454,16 @@
         "vector3": { "base": "AngularVelocity3D" }
       },
       "integrals": [
-        { "other": "Time", "result": "AngularDisplacement" }
+        { "other": "Time", "result": "AngularDisplacement" },
+        { "other": "Length", "result": "Velocity", "forms": [1], "dropsAngle": true }
       ],
       "derivatives": [
         { "other": "Time", "result": "AngularAcceleration" }
       ],
       "dotProducts": [],
-      "crossProducts": []
+      "crossProducts": [
+        { "other": "Length", "result": "Velocity", "forms": [3], "dropsAngle": true }
+      ]
     },
     {
       "name": "AngularAcceleration",
@@ -509,7 +512,8 @@
         "vector3": { "base": "Torque3D" }
       },
       "integrals": [
-        { "other": "AngularDisplacement", "result": "Energy" }
+        { "other": "AngularDisplacement", "result": "Energy", "dropsAngle": true },
+        { "other": "AngularVelocity", "result": "Power", "dropsAngle": true }
       ],
       "derivatives": [],
       "dotProducts": [],
@@ -541,8 +545,8 @@
         "vector0": { "base": "MomentOfInertia" }
       },
       "integrals": [
-        { "other": "AngularVelocity", "result": "AngularMomentum" },
-        { "other": "AngularAcceleration", "result": "Torque" }
+        { "other": "AngularVelocity", "result": "AngularMomentum", "dropsAngle": true },
+        { "other": "AngularAcceleration", "result": "Torque", "dropsAngle": true }
       ],
       "derivatives": [],
       "dotProducts": [],

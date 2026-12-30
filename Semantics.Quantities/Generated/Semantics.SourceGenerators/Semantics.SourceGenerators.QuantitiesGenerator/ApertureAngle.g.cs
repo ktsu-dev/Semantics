@@ -159,5 +159,9 @@ public readonly partial record struct ApertureAngle<T> : IVector0<ApertureAngle<
 	/// <summary>ApertureAngle / AngularSpeed = Duration, through <see cref="Angle{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Duration<T> operator /(ApertureAngle<T> left, AngularSpeed<T> right) => (Angle<T>)left / right;
+
+	/// <summary>ApertureAngle * TorqueMagnitude = Energy, through <see cref="Angle{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Energy<T> operator *(ApertureAngle<T> left, TorqueMagnitude<T> right) => (Angle<T>)left * right;
 }
 

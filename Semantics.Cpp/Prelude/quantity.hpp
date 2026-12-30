@@ -153,6 +153,16 @@ namespace @NAMESPACE@
 		return Quantity<D, Rep>{ q.count() < Rep{} ? -q.count() : q.count() };
 	}
 
+	// The same number with its radians left out, for the relationships where one goes nowhere: a
+	// moment of inertia times an angular velocity is an angular momentum, and r x F has already
+	// settled that there is no angle in one of those. Named rather than implicit, because dropping an
+	// axis anywhere else is the mistake the axis exists to catch.
+	template <typename D, typename Rep>
+	[[nodiscard]] constexpr Quantity<DimensionWithoutAngle<D>, Rep> without_angle(Quantity<D, Rep> q) noexcept
+	{
+		return Quantity<DimensionWithoutAngle<D>, Rep>{ q.count() };
+	}
+
 	// The square root of a quantity halves its dimension, which only exists when every exponent is
 	// even. `sqrt(SquareMetres)` is a length; `sqrt(Metres)` is rejected at compile time.
 	template <typename D, typename Rep>

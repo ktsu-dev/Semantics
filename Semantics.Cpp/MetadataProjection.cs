@@ -51,5 +51,5 @@ internal static class MetadataProjection
 			OverloadDeclaration.IsStrictFloor(overload.PhysicalConstraints?.MinExclusive));
 
 	private static RelationshipDeclaration Relationship(MetadataRelationship relationship) =>
-		new(relationship.Other, relationship.Result, [.. relationship.Forms]);
+		new(relationship.Other, relationship.Result, [.. relationship.Forms], relationship.DropsAngle);
 }

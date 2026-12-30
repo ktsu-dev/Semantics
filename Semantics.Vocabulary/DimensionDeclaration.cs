@@ -103,4 +103,14 @@ internal sealed record OverloadDeclaration(string Name, string Description, bool
 /// share. A constraint rather than a request: a cross product is declared at <c>[3]</c> because it
 /// is only defined in three dimensions.
 /// </param>
-internal sealed record RelationshipDeclaration(string Other, string Result, IReadOnlyList<int> Forms);
+/// <param name="DropsAngle">
+/// Whether the relationship is true only once the angle axis is left out of the check, the way SI
+/// leaves the radian out: <c>I * omega</c> is an angular momentum, and the radian in the angular
+/// velocity goes nowhere. An exception that each relationship has to ask for by name, so that
+/// everything else is still held to all eight axes.
+/// </param>
+internal sealed record RelationshipDeclaration(
+	string Other,
+	string Result,
+	IReadOnlyList<int> Forms,
+	bool DropsAngle = false);

@@ -208,6 +208,10 @@ public readonly partial record struct Offset<T> : IVector1<Offset<T>, T>, IPhysi
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Velocity1D<T> operator *(Offset<T> left, Frequency<T> right) => (Displacement1D<T>)left * right;
 
+	/// <summary>Offset * AngularSpeed = Velocity1D, through <see cref="Displacement1D{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Offset<T> left, AngularSpeed<T> right) => (Displacement1D<T>)left * right;
+
 	/// <summary>Offset * ElectricFieldMagnitude = Voltage, through <see cref="Displacement1D{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Voltage<T> operator *(Offset<T> left, ElectricFieldMagnitude<T> right) => (Displacement1D<T>)left * right;

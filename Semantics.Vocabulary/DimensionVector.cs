@@ -40,6 +40,8 @@ internal readonly record struct DimensionVector
 		"length", "mass", "time", "angle", "electricCurrent", "temperature", "amountOfSubstance", "luminousIntensity",
 	];
 
+	private const string AngleAxis = "angle";
+
 	private readonly int[] exponents;
 
 	private DimensionVector(int[] exponents) => this.exponents = exponents;
@@ -70,6 +72,26 @@ internal readonly record struct DimensionVector
 	/// <summary>Subtracts two dimensions, which is what dividing two quantities does.</summary>
 	public static DimensionVector operator -(DimensionVector left, DimensionVector right) =>
 		Combine(left, right, static (a, b) => a - b);
+
+	/// <summary>
+	/// The same dimension with nothing on the angle axis, which is how SI reads it.
+	/// </summary>
+	/// <returns>The dimension, with every other exponent as it was.</returns>
+	/// <remarks>
+	/// For the relationships that declare <c>dropsAngle</c> and for nothing else. An angle is an
+	/// axis here so that an angular speed is not a frequency, and that holds everywhere this is not
+	/// called.
+	/// </remarks>
+	internal DimensionVector WithoutAngle()
+	{
+		int[] values = new int[Axes.Length];
+		for (int axis = 0; axis < Axes.Length; axis++)
+		{
+			values[axis] = Axes[axis] == AngleAxis ? 0 : this[axis];
+		}
+
+		return new DimensionVector(values);
+	}
 
 	private static DimensionVector Combine(DimensionVector left, DimensionVector right, System.Func<int, int, int> how)
 	{

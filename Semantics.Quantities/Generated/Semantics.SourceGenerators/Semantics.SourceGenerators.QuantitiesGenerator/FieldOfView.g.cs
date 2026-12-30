@@ -159,5 +159,9 @@ public readonly partial record struct FieldOfView<T> : IVector0<FieldOfView<T>, 
 	/// <summary>FieldOfView / AngularSpeed = Duration, through <see cref="Angle{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Duration<T> operator /(FieldOfView<T> left, AngularSpeed<T> right) => (Angle<T>)left / right;
+
+	/// <summary>FieldOfView * TorqueMagnitude = Energy, through <see cref="Angle{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Energy<T> operator *(FieldOfView<T> left, TorqueMagnitude<T> right) => (Angle<T>)left * right;
 }
 

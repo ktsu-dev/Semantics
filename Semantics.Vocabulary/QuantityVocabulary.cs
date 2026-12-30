@@ -101,13 +101,18 @@ internal enum RelationshipKind
 /// dimension that declares the relationship is the magnitude. Never set at the magnitude form,
 /// where neither operand carries anything the other does not.
 /// </param>
+/// <param name="DropsAngle">
+/// Whether the operands' angle has to be left out for the result to follow. A target that checks
+/// the exponents itself, as the C++ projection does, has to say so where it writes the operator.
+/// </param>
 internal sealed record QuantityRelationship(
 	string Left,
 	string Right,
 	string Result,
 	RelationshipKind Kind,
 	int Form,
-	bool RightCarriesForm = false)
+	bool RightCarriesForm = false,
+	bool DropsAngle = false)
 {
 	/// <summary>Gets the operator's symbol, or the function's name when it has no symbol.</summary>
 	/// <remarks>
@@ -217,10 +222,14 @@ internal sealed record VocabularyIssue(
 /// the two dimensions written out, because the alternative is an operator that compiles and
 /// computes the wrong physics.
 /// <para>
-/// That check earns its keep immediately: on the metadata as it stands it refuses four
-/// relationships, one of which (<c>Sensitivity * Pressure -&gt; ElectricPotential</c>) was already
-/// wrong before angle existed and had never been noticed, because nothing had ever multiplied the
-/// exponents out.
+/// That check earned its keep immediately: it found that
+/// <c>Sensitivity * Pressure -&gt; ElectricPotential</c> had been wrong since before angle existed,
+/// which had never been noticed, because nothing had ever multiplied the exponents out.
+/// </para>
+/// <para>
+/// The rotational relationships are the ones it cannot settle. <c>r x F</c> needs torque to have no
+/// angle in it and <c>tau . theta</c> needs it to have one, so they are let past the angle axis one
+/// at a time, by <see cref="RelationshipDeclaration.DropsAngle"/>, and are held to the other seven.
 /// </para>
 /// <para>
 /// The exponents are not the only thing that can make a claim unkeepable, and the vector forms
@@ -409,6 +418,11 @@ internal sealed class QuantityVocabulary
 	/// The dimensional check does not depend on the form -- the exponents of a <c>Velocity3D</c>
 	/// are the exponents of a <c>Speed</c> -- so it happens once, before the forms are walked. A
 	/// claim that is not dimensionally true is one refusal rather than five.
+	/// <para>
+	/// A relationship that declares <c>dropsAngle</c> is checked on the other seven axes, so the
+	/// exception is for the radian and not for the check: a mistake in a mass or a length is
+	/// refused in a rotational relationship as it is anywhere else.
+	/// </para>
 	/// </remarks>
 	private static List<QuantityRelationship> Resolve(
 		DimensionDeclaration dimension,
@@ -439,7 +453,11 @@ internal sealed class QuantityVocabulary
 		DimensionVector result = byDimensionName[relationship.Result];
 
 		DimensionVector combined = kind == RelationshipKind.Quotient ? left - right : left + right;
-		if (!combined.Equals(result))
+		bool follows = relationship.DropsAngle
+			? combined.WithoutAngle().Equals(result.WithoutAngle())
+			: combined.Equals(result);
+
+		if (!follows)
 		{
 			refused.Add(new VocabularyIssue(
 				VocabularyIssueKind.NotDimensionallyTrue,
@@ -538,7 +556,7 @@ internal sealed class QuantityVocabulary
 				continue;
 			}
 
-			emitted.Add(new QuantityRelationship(leftType, rightType, resultType, kind, form));
+			emitted.Add(new QuantityRelationship(leftType, rightType, resultType, kind, form, DropsAngle: relationship.DropsAngle));
 		}
 
 		return emitted;
@@ -569,7 +587,7 @@ internal sealed class QuantityVocabulary
 
 		return magnitude is null || carrier is null || result is null
 			? null
-			: new QuantityRelationship(magnitude, carrier, result, RelationshipKind.Product, form, RightCarriesForm: true);
+			: new QuantityRelationship(magnitude, carrier, result, RelationshipKind.Product, form, RightCarriesForm: true, relationship.DropsAngle);
 	}
 
 	/// <summary>

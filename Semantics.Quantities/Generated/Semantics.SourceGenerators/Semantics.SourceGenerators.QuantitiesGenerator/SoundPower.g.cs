@@ -152,6 +152,14 @@ public readonly partial record struct SoundPower<T> : IVector0<SoundPower<T>, T>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static VoltageMagnitude<T> operator /(SoundPower<T> left, CurrentMagnitude<T> right) => (Power<T>)left / right;
 
+	/// <summary>SoundPower / AngularSpeed = TorqueMagnitude, through <see cref="Power{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(SoundPower<T> left, AngularSpeed<T> right) => (Power<T>)left / right;
+
+	/// <summary>SoundPower / TorqueMagnitude = AngularSpeed, through <see cref="Power{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularSpeed<T> operator /(SoundPower<T> left, TorqueMagnitude<T> right) => (Power<T>)left / right;
+
 	/// <summary>SoundPower / Speed = ForceMagnitude, through <see cref="Power{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator /(SoundPower<T> left, Speed<T> right) => (Power<T>)left / right;
