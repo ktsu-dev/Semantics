@@ -60,7 +60,16 @@ var sampling   = SamplingRate<double>.FromHertz(48_000);
 ```csharp
 var heading = Heading<double>.FromRadian(Math.PI / 2);     // V0 overload of AngularDisplacement
 var omega3d = AngularVelocity3D<double>.FromRadianPerSecond(0.0, 0.0, 1.5);
+
+var flywheel = MomentOfInertia<double>.FromKilogramMeterSquared(0.2);
+var engine   = Torque1D<double>.FromNewtonMeter(30.0);
+var spinUp   = engine / flywheel;                                    // AngularAcceleration1D<double>
+var momentum = flywheel * omega3d;                                   // AngularMomentum3D<double>
+var atTheRim = omega3d.Cross(Displacement3D<double>.FromMeter(0.3, 0, 0)); // Velocity3D<double>, ω × r
+var push     = engine.ForceAt(Radius<double>.FromMeter(0.15));       // Force1D<double>
 ```
+
+The library counts the radian as a dimension, so that an angular speed is not a frequency. These relationships leave it out by name, the way SI does. A force at a lever arm is a method (`TorqueAt`, `ForceAt`) because `ForceMagnitude * Length` is already an `Energy`. `AngularVelocity1D * Length` is a `Velocity1D`, in the signed form only, because `Speed / Length` is already a `Frequency`.
 
 ## Dynamics
 

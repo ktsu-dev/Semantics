@@ -184,6 +184,14 @@ public readonly partial record struct Heat<T> : IVector0<Heat<T>, T>, IPhysicalQ
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Heat<T> operator -(Heat<T> left, Heat<T> right) => Create(T.Abs(left.Quantity - right.Quantity));
 
+	/// <summary>Heat / Angle = TorqueMagnitude, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(Heat<T> left, Angle<T> right) => (Energy<T>)left / right;
+
+	/// <summary>Heat / TorqueMagnitude = Angle, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Angle<T> operator /(Heat<T> left, TorqueMagnitude<T> right) => (Energy<T>)left / right;
+
 	/// <summary>Heat / Length = ForceMagnitude, through <see cref="Energy{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator /(Heat<T> left, Length<T> right) => (Energy<T>)left / right;

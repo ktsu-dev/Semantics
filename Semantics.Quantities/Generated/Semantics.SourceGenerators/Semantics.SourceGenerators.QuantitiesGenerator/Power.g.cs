@@ -150,6 +150,18 @@ public readonly partial record struct Power<T> : IVector0<Power<T>, T>, IPhysica
 	public static VoltageMagnitude<T> operator /(Power<T> left, CurrentMagnitude<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : VoltageMagnitude<T>.Create(left.Quantity / right.Quantity);
 
 	/// <summary>
+	/// Divides Power by AngularSpeed to produce TorqueMagnitude.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(Power<T> left, AngularSpeed<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : TorqueMagnitude<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides Power by TorqueMagnitude to produce AngularSpeed.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularSpeed<T> operator /(Power<T> left, TorqueMagnitude<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : AngularSpeed<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
 	/// Divides Power by Speed to produce ForceMagnitude.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

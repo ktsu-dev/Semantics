@@ -155,7 +155,7 @@ and `SquareMeterPerSecond` is `KinematicViscosity` and `SpecificAngularMomentum`
 `Result{ lhs.value() * rhs.value() }`, so the exponents have to agree with the declared result or it
 does not compile — which makes every claim in `integrals` and `derivatives` checkable. A claim they
 contradict is refused by name, with both dimensions written out, rather than emitted as something
-broken. Four are refused as the metadata stands.
+broken. One is refused as the metadata stands.
 
 The check itself lives in `Semantics.Vocabulary`, and the vocabulary is what both generators emit
 *from* rather than merely check against — `QuantityVocabulary.Types` is the list of classes to write
@@ -172,25 +172,48 @@ claim. That expansion lives in `QuantitiesGenerator.CollectOperators`.
 
 | Refused | Why |
 |---|---|
-| `Torque * AngularDisplacement -> Energy` | rotational cluster |
-| `MomentOfInertia * AngularVelocity -> AngularMomentum` | rotational cluster |
-| `MomentOfInertia * AngularAcceleration -> Torque` | rotational cluster |
 | `dot(Force, Length) -> Energy` | signed value, magnitude result |
 
-The first three are not fixable by choosing different angle exponents, and that is provable rather
-than a matter of opinion: `Torque * AngularDisplacement -> Energy` forces torque's angle exponent to
-−1, and `Force x Length -> Torque` forces it to 0. It is the classic r×F versus τ·θ contradiction,
-and is why SI keeps the radian dimensionless. The nominal layer is what separates torque from
-energy; the exponents cannot.
+**The rotational relationships are named exceptions to the angle axis.** Choosing different angle
+exponents cannot make them all true, and that is provable rather than a matter of opinion:
+`Torque * AngularDisplacement -> Energy` forces torque's angle exponent to −1, and
+`Force x Length -> Torque` forces it to 0. It is the classic r×F versus τ·θ contradiction, and is why
+SI keeps the radian dimensionless. 5.0 refused them for it, and the result was that a program with
+an inertia and a torque had to unwrap both. So each of them now declares `"dropsAngle": true` in
+`dimensions.json`, which compares the two sides on the other seven axes:
 
-**A fifth was refused and is now fixed.** `Sensitivity * Pressure -> ElectricPotential` was the one
+| Declares `dropsAngle` | |
+|---|---|
+| `Torque * AngularDisplacement -> Energy` | removed in 5.0, back |
+| `MomentOfInertia * AngularVelocity -> AngularMomentum` | removed in 5.0, back, and in the signed and 3D forms |
+| `MomentOfInertia * AngularAcceleration -> Torque` | removed in 5.0, back, and in the signed and 3D forms |
+| `Torque * AngularVelocity -> Power` | new |
+| `AngularVelocity * Length -> Velocity` | new, signed form only |
+| `cross(AngularVelocity, Length) -> Velocity` | new, ω × r (#548) |
+
+It is an opt-in per relationship rather than a rule about angles, because the axis still does its job
+everywhere else: an angular speed is not a frequency, and an undeclared product of the two is still
+refused. A mistake in a mass or a length is refused in these too. `RotationalMotionTests` pins the
+set, and fails if one asks for the exception without needing it. In C++ the exception is written out
+where the operator is, as `without_angle(lhs.value() * rhs.value())` from the prelude, because the
+compiler checks the exponents a second time.
+
+`AngularVelocity * Length` is declared at `[1]` alone. At the magnitude form its inverse would be
+`Speed / Length -> AngularSpeed`, and `Speed / Length` already answers with a `Frequency`.
+
+**A force at a lever arm is a method, not an operator.** `ForceMagnitude * Length` is an `Energy`, and
+no operator can answer with a torque as well, so `TorqueAt(leverArm)` on the two force types and
+`ForceAt(leverArm)` on the two torque types are hand-written partials in
+`Semantics.Quantities/Mechanics/`. The C++ projection does not have them.
+
+**One more was refused and is now fixed.** `Sensitivity * Pressure -> ElectricPotential` was
 unrelated to angle, and it needed no physics judgement in the end: the dimension read `M⁻¹ L⁻¹ T² I`,
 which is amperes per *newton*, while `availableUnits` beside it said `VoltPerPascal` and the
 relationship agreed with the unit. Two witnesses against one, so the formula was simply wrong.
 `Sensitivity` is `L³ T⁻¹ I⁻¹` — volts per pascal — and the product now lands on
 `ElectricPotential` exactly.
 
-The last is a second kind of refusal, and the vector forms are what surfaced it. The exponents
+The one still in the table is a second kind of refusal, and the vector forms are what surfaced it. The exponents
 agree — `L M T⁻² · L` is `L² M T⁻²`, which is what `Energy` is — and the claim is still unkeepable,
 because a force opposing a displacement does negative work and a magnitude form cannot be negative.
 Emitting it would produce a type that fails its own assertion on an ordinary input. The fix is named
@@ -529,7 +552,7 @@ var converted = sourceString.As<SourceType, TargetType>();
   - **SEM005** — schema-level validation issue in `logarithmic.json` (missing or duplicate scale names, a conversion with no linear type).
   - **SEM006** — a metadata file a generator declared in `MetadataFileNames` was not supplied as an `AdditionalFile`. Previously this produced no output and no explanation, which is indistinguishable from a generator that simply had nothing to emit.
   - **SEM007** — a metadata file could not be parsed. Replaces the base generator's `CONV001` in category `SourceGenerator`, and covers the path that used to swallow the exception, where a malformed `units.json` silently produced factories with no scale factor.
-  - **SEM008** — a relationship's declared result does not follow from the dimensions of its operands, or its value is signed and the declared result is a magnitude. The check comes from `Semantics.Vocabulary`, shared with the C++ projection; before that this side checked the names (SEM001) and the forms (SEM003) and then emitted the operator, so `Sensitivity * Pressure -> ElectricPotential` shipped as a working C# operator computing the wrong physics — which is what found that bug, and it is now fixed. **No operator is generated** for a refused relationship, in any of the directions C# spells a product in — that followed from making the vocabulary drive emission rather than only check it, and the removal is documented in `docs/migration-guide-5.0.md`. Suppressed in `Semantics.Quantities.csproj` because ktsu.Sdk builds warnings as errors and the four below are outstanding; `UnkeepableRelationshipTests` pins the set, and asserts that none of them is in the compiled surface, so a fifth fails there rather than disappearing into the suppression.
+  - **SEM008** — a relationship's declared result does not follow from the dimensions of its operands, or its value is signed and the declared result is a magnitude. The check comes from `Semantics.Vocabulary`, shared with the C++ projection; before that this side checked the names (SEM001) and the forms (SEM003) and then emitted the operator, so `Sensitivity * Pressure -> ElectricPotential` shipped as a working C# operator computing the wrong physics — which is what found that bug, and it is now fixed. **No operator is generated** for a refused relationship, in any of the directions C# spells a product in — that followed from making the vocabulary drive emission rather than only check it, and the removal is documented in `docs/migration-guide-5.0.md`. Suppressed in `Semantics.Quantities.csproj` because ktsu.Sdk builds warnings as errors and the one in the table above is outstanding; `UnkeepableRelationshipTests` pins the set, and asserts that nothing in it is in the compiled surface, so another fails there rather than disappearing into the suppression.
   - **SEM009**: a factor's `value` in `conversions.json` is neither a decimal literal nor a fraction of two with a non-zero denominator, or a `double` cannot hold it (a literal, operand, or quotient beyond its range, or a non-zero value that rounds to zero). An error, and no constant is generated for it, because every unit using the factor would otherwise fail to compile far from the metadata line that caused it, or convert with a wrong factor.
   - **SEM010**: a dimension declares both a vector form and a unit converting with an additive offset. Adding 273.15 to each component of a displacement is not a unit change, so the whole per-unit surface — every `From{Unit}` factory and the `In(unit)` reader — is withheld from that dimension's vector types rather than emitted quietly wrong. Withheld as a whole rather than per-unit, because `In` takes the dimension's `I{Dimension}Unit` and would accept the offset unit at runtime even if only its factory were skipped. The scalar forms are unaffected: a V0 applies the offset, and a V1 (a difference, such as `TemperatureDelta`) converts with the factor alone in both `From{Unit}` and `In(unit)` (#283). Defensive — no dimension declaring a vector form has an offset unit today, and `TheRealMetadataReportsNothingUnexpected` is what keeps that true.
   - Descriptors are allocated from `SemanticsDiagnostics`, which is the one place to add a new one. `AnalyzerReleaseTrackingTests` fails if the identifier is missing from `AnalyzerReleases.Unshipped.md`, so RS2008 no longer surfaces only after a push.
@@ -547,5 +570,5 @@ This file is the entry point. For deeper material:
 - `docs/migration-guide-3.0.md` — 2.x → 3.0 upgrade guide (removed first-class .NET type attributes, chord flag enum renames).
 - `docs/migration-guide-3.1.md` — 3.0 → 3.1 upgrade guide (JSON converter is now opt-in, `PhysicalConstants` domain fields became generic accessors).
 - `docs/migration-guide-4.0.md` — 3.x → 4.0 upgrade guide (every quantity became a `readonly record struct`).
-- `docs/migration-guide-5.0.md` — 4.x → 5.0 upgrade guide (the four dimensionally unkeepable relationships no longer generate operators).
+- `docs/migration-guide-5.0.md` — 4.x → 5.0 upgrade guide (four dimensionally unkeepable relationships stopped generating operators; three of them came back later).
 - `docs/migration-guide-6.0.md` — 5.x → 6.0 upgrade guide (a directory's `Name` is a `DirectoryName` on every directory type).

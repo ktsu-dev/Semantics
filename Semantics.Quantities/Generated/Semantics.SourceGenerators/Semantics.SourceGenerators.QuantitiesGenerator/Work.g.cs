@@ -184,6 +184,14 @@ public readonly partial record struct Work<T> : IVector0<Work<T>, T>, IPhysicalQ
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Work<T> operator -(Work<T> left, Work<T> right) => Create(T.Abs(left.Quantity - right.Quantity));
 
+	/// <summary>Work / Angle = TorqueMagnitude, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(Work<T> left, Angle<T> right) => (Energy<T>)left / right;
+
+	/// <summary>Work / TorqueMagnitude = Angle, through <see cref="Energy{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Angle<T> operator /(Work<T> left, TorqueMagnitude<T> right) => (Energy<T>)left / right;
+
 	/// <summary>Work / Length = ForceMagnitude, through <see cref="Energy{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator /(Work<T> left, Length<T> right) => (Energy<T>)left / right;

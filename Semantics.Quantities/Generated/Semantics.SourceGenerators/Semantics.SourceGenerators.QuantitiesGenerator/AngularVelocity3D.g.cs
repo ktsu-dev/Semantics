@@ -139,4 +139,13 @@ public readonly partial record struct AngularVelocity3D<T> : IVector3<AngularVel
 	/// <summary>AngularVelocity3D / Duration = AngularAcceleration3D.</summary>
 	public static AngularAcceleration3D<T> operator /(AngularVelocity3D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
 
+	/// <summary>AngularVelocity3D * MomentOfInertia = AngularMomentum3D.</summary>
+	public static AngularMomentum3D<T> operator *(AngularVelocity3D<T> left, MomentOfInertia<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
+
+	/// <summary>Typed cross product: AngularVelocity3D x Displacement3D = Velocity3D.</summary>
+	public Velocity3D<T> Cross(Displacement3D<T> other)
+	{
+		return new() { X = (Y * other.Z) - (Z * other.Y), Y = (Z * other.X) - (X * other.Z), Z = (X * other.Y) - (Y * other.X) };
+	}
+
 };

@@ -152,6 +152,14 @@ public readonly partial record struct HeatFlowRate<T> : IVector0<HeatFlowRate<T>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static VoltageMagnitude<T> operator /(HeatFlowRate<T> left, CurrentMagnitude<T> right) => (Power<T>)left / right;
 
+	/// <summary>HeatFlowRate / AngularSpeed = TorqueMagnitude, through <see cref="Power{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TorqueMagnitude<T> operator /(HeatFlowRate<T> left, AngularSpeed<T> right) => (Power<T>)left / right;
+
+	/// <summary>HeatFlowRate / TorqueMagnitude = AngularSpeed, through <see cref="Power{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static AngularSpeed<T> operator /(HeatFlowRate<T> left, TorqueMagnitude<T> right) => (Power<T>)left / right;
+
 	/// <summary>HeatFlowRate / Speed = ForceMagnitude, through <see cref="Power{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator /(HeatFlowRate<T> left, Speed<T> right) => (Power<T>)left / right;

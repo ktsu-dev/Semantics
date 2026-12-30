@@ -200,4 +200,14 @@ public sealed class MetadataRelationship
 	/// only defined in three dimensions, not because three is the form someone happened to want.
 	/// </remarks>
 	public Collection<int> Forms { get; } = [];
+
+	/// <summary>
+	/// Gets or sets a value indicating whether the angle axis is left out when the declared result
+	/// is checked against the operands.
+	/// </summary>
+	/// <remarks>
+	/// For a rotational relationship whose radian goes nowhere, such as a moment of inertia times an
+	/// angular velocity. The other seven axes still have to agree.
+	/// </remarks>
+	public bool DropsAngle { get; set; }
 }

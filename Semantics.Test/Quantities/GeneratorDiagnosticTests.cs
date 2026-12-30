@@ -714,13 +714,13 @@ public class GeneratorDiagnosticTests
 	/// </summary>
 	/// <remarks>
 	/// This asserted nothing at all until the dimensional check moved into the shared vocabulary and
-	/// the C# generator started running it. Five relationships fail it, all five documented in
-	/// <c>CLAUDE.md</c> and none of them fixable by spelling, so SEM008 is excluded here rather than
-	/// the invariant being abandoned: everything else must still be silent.
+	/// the C# generator started running it. What still fails it is documented in <c>CLAUDE.md</c> and
+	/// not fixable by spelling, so SEM008 is excluded here rather than the invariant being
+	/// abandoned: everything else must still be silent.
 	/// <para>
-	/// Which five is not this test's business but
+	/// Which relationships those are is not this test's business but
 	/// <see cref="UnkeepableRelationshipTests"/>'s, which pins them exactly. Excluding the
-	/// identifier here without that would let a sixth through.
+	/// identifier here without that would let another through.
 	/// </para>
 	/// </remarks>
 	[TestMethod]

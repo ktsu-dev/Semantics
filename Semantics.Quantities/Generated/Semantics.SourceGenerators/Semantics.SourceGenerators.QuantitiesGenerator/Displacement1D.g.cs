@@ -209,6 +209,12 @@ public readonly partial record struct Displacement1D<T> : IVector1<Displacement1
 	public static Velocity1D<T> operator *(Displacement1D<T> left, Frequency<T> right) => Velocity1D<T>.Create(left.Quantity * right.Quantity);
 
 	/// <summary>
+	/// Multiplies Displacement1D by AngularSpeed to produce Velocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(Displacement1D<T> left, AngularSpeed<T> right) => Velocity1D<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Multiplies Displacement1D by ElectricFieldMagnitude to produce Voltage.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

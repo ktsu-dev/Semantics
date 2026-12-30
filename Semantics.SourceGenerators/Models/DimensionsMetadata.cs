@@ -245,4 +245,11 @@ public class RelationshipDefinition
 	/// on either side surface as <c>SEM003</c> diagnostics instead of being silently dropped.
 	/// </summary>
 	public List<int> Forms { get; set; } = [];
+
+	/// <summary>
+	/// Whether the angle axis is left out when the declared result is checked against the operands,
+	/// for a rotational relationship whose radian goes nowhere. The other seven axes still have to
+	/// agree.
+	/// </summary>
+	public bool DropsAngle { get; set; }
 }

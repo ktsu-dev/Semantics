@@ -18,23 +18,23 @@ using global::Semantics.SourceGenerators.Models;
 /// documented and accepted.
 /// </summary>
 /// <remarks>
-/// None of the four generates an operator, and <c>SEM008</c> says so on every build.
+/// It generates no operator, and <c>SEM008</c> says so on every build.
 /// <c>Semantics.Quantities.csproj</c> suppresses that warning, because ktsu.Sdk builds warnings as
-/// errors and all four are outstanding for reasons that are not spelling: three are the
-/// <c>r x F</c> versus <c>tau . theta</c> contradiction and no assignment of angle exponents
-/// satisfies both, and one needs a <c>vector1</c> form on <c>Energy</c>.
+/// errors and the one left is outstanding for a reason that is not spelling: it needs a
+/// <c>vector1</c> form on <c>Energy</c>.
 /// <para>
-/// There were five. <c>Sensitivity * Pressure -> ElectricPotential</c> was the one unrelated to
-/// angle, and it is fixed: the dimension said amperes per newton while the unit beside it said
-/// <c>VoltPerPascal</c> and the relationship agreed with the unit, so the formula was the one thing
-/// that was wrong.
+/// There were five. <c>Sensitivity * Pressure -> ElectricPotential</c> was a metadata bug and is
+/// fixed: the dimension said amperes per newton while the unit beside it said <c>VoltPerPascal</c>
+/// and the relationship agreed with the unit, so the formula was the one thing that was wrong.
+/// Three were the <c>r x F</c> versus <c>tau . theta</c> contradiction, which no assignment of angle
+/// exponents satisfies. Those declare <c>dropsAngle</c> now, and <see cref="RotationalMotionTests"/>
+/// is where what they answer is pinned.
 /// </para>
 /// <para>
-/// A suppression with no floor under it would swallow a sixth, which is what this exists to stop.
+/// A suppression with no floor under it would swallow a new one, which is what this exists to stop.
 /// The assertion is on the exact set rather than on a count, so a relationship that stops being
 /// refused fails here too — that would mean somebody fixed one, and the list and the suppression
-/// should shrink with it. A sixth now costs an operator rather than only a warning, which is what
-/// makes the floor worth having.
+/// should shrink with it.
 /// </para>
 /// <para>
 /// Driven by the real production metadata, read through the same model the generator reads it with
@@ -51,9 +51,6 @@ public sealed class UnkeepableRelationshipTests
 	/// </summary>
 	private static readonly string[] Expected =
 	[
-		"MomentOfInertia * AngularAcceleration -> Torque",
-		"MomentOfInertia * AngularVelocity -> AngularMomentum",
-		"Torque * AngularDisplacement -> Energy",
 		"dot(Force, Length) -> Energy",
 	];
 
@@ -78,7 +75,7 @@ public sealed class UnkeepableRelationshipTests
 	}
 
 	/// <summary>
-	/// The unkeepable relationships are exactly the four that are documented.
+	/// The unkeepable relationships are exactly the ones that are documented.
 	/// </summary>
 	[TestMethod]
 	public void TheMetadataDeclaresExactlyTheKnownUnkeepableRelationships()
@@ -118,7 +115,7 @@ public sealed class UnkeepableRelationshipTests
 	}
 
 	/// <summary>
-	/// None of the four reaches the generated surface.
+	/// What the metadata cannot keep does not reach the generated surface.
 	/// </summary>
 	/// <remarks>
 	/// The refusal used to be a warning against an operator that was emitted anyway, so the whole
@@ -129,24 +126,11 @@ public sealed class UnkeepableRelationshipTests
 	/// <para>
 	/// By reflection rather than by failing to compile: a call that does not compile cannot be
 	/// written down in a test at all, so the only way to state the absence is to look for it.
-	/// Each operator is looked for on both operands, because C# finds one declared on either.
 	/// </para>
 	/// </remarks>
 	[TestMethod]
 	public void NoneOfTheUnkeepableRelationshipsIsGenerated()
 	{
-		Assert.IsFalse(
-			HasOperator("op_Multiply", typeof(TorqueMagnitude<double>), typeof(Angle<double>)),
-			"Torque * AngularDisplacement -> Energy is the r x F versus tau . theta contradiction.");
-
-		Assert.IsFalse(
-			HasOperator("op_Multiply", typeof(MomentOfInertia<double>), typeof(AngularSpeed<double>)),
-			"MomentOfInertia * AngularVelocity -> AngularMomentum is the same contradiction.");
-
-		Assert.IsFalse(
-			HasOperator("op_Multiply", typeof(MomentOfInertia<double>), typeof(AngularAccelerationMagnitude<double>)),
-			"MomentOfInertia * AngularAcceleration -> Torque is the same contradiction.");
-
 		Assert.IsFalse(
 			HasTypedDot(typeof(Force3D<double>), typeof(Displacement3D<double>)),
 			"dot(Force, Length) is signed and Energy is a magnitude form.");
@@ -163,23 +147,6 @@ public sealed class UnkeepableRelationshipTests
 				modifiers: null) is not null,
 			"cross(Length, Force) -> Torque is keepable and should still be generated.");
 	}
-
-	/// <summary>
-	/// Whether either operand declares the operator.
-	/// </summary>
-	/// <param name="name">The operator's compiled method name, such as <c>op_Multiply</c>.</param>
-	/// <param name="left">The type on the left.</param>
-	/// <param name="right">The type on the right.</param>
-	/// <returns>Whether a call would bind.</returns>
-	private static bool HasOperator(string name, Type left, Type right)
-	{
-		Type[] operands = [left, right];
-
-		return Declared(left, name, operands) || Declared(right, name, operands);
-	}
-
-	private static bool Declared(Type type, string name, Type[] operands) =>
-		type.GetMethod(name, BindingFlags.Public | BindingFlags.Static, binder: null, operands, modifiers: null) is not null;
 
 	/// <summary>
 	/// Whether a vector type declares a dot product taking another quantity's vector form.

@@ -66,6 +66,7 @@ public sealed class CppQuantityGenerator(CppQuantityOptions options)
 	private const string ValueName = "value";
 	private const string DimensionTemplate = "Dimension";
 	private const string QuantityTemplate = "Quantity";
+	private const string WithoutAngle = "without_angle";
 	private const string PreludeNamespaceToken = "@NAMESPACE@";
 	private const string PreludeBannerToken = "@BANNER@";
 
@@ -624,6 +625,11 @@ public sealed class CppQuantityGenerator(CppQuantityOptions options)
 	/// declared relationship checkable -- if the exponents disagreed with the result type this
 	/// would not compile, which is why a relationship that disagrees is never generated in the
 	/// first place.
+	/// <para>
+	/// A relationship that declares <c>dropsAngle</c> disagrees on that axis by design, so the
+	/// prelude's <c>without_angle</c> is written around it. That is still <c>Quantity</c> space, and
+	/// the compiler still checks the other seven axes.
+	/// </para>
 	/// </remarks>
 	private static FunctionDeclaration Operator(QuantityRelationship relationship)
 	{
@@ -645,7 +651,8 @@ public sealed class CppQuantityGenerator(CppQuantityOptions options)
 			? Crossed()
 			: Scaling(relationship))
 		{
-			construction.Arguments.Add(new VariableReference(term));
+			construction.Arguments.Add(new VariableReference(
+				relationship.DropsAngle ? $"{WithoutAngle}({term})" : term));
 		}
 
 		declaration.Body.Add(new ReturnStatement(construction));

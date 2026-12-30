@@ -183,25 +183,27 @@ public sealed class CppQuantityGeneratorTests
 	/// that cannot compile.
 	/// </summary>
 	/// <remarks>
-	/// Four are refused on the metadata as it stands. Three are the rotational cluster, where no
-	/// assignment of angle exponents can satisfy both <c>Force x Length -&gt; Torque</c> and
-	/// <c>Torque * AngularDisplacement -&gt; Energy</c> -- the two force the same exponent to be 0
-	/// and -1. The fourth is a signed value in a magnitude form.
-	/// <para>
-	/// A fifth used to be here: <c>Sensitivity * Pressure -&gt; ElectricPotential</c>, which was a
-	/// plain metadata bug rather than anything about angle, and is fixed. This check is what found
-	/// it, so it is asserted the other way round in
-	/// <c>UnkeepableRelationshipTests.TheSensitivityRelationshipIsNoLongerRefused</c>.
-	/// </para>
+	/// Over a document of its own, because the production metadata has nothing left for the
+	/// exponents to refuse. The rotational relationships used to be here, and are let past the angle
+	/// axis by name now. This is one of them without that.
 	/// </remarks>
 	[TestMethod]
 	public void RefusesARelationshipTheExponentsContradict()
 	{
-		IReadOnlyList<string> refused = Output.Refused;
+		QuantityMetadata metadata = Metadata();
+		MetadataRelationship work = metadata.PhysicalDimensions
+			.Single(dimension => dimension.Name == "Torque").Integrals
+			.Single(relationship => relationship.Other == "AngularDisplacement");
+		work.DropsAngle = false;
+
+		CppQuantityOutput output = new CppQuantityGenerator().Generate(metadata);
+		IReadOnlyList<string> refused = output.Refused;
 
 		Assert.IsTrue(
 			refused.Any(issue => issue.Contains("Torque * AngularDisplacement", StringComparison.Ordinal)),
 			$"expected the rotational contradiction to be caught; got: {string.Join(" | ", refused)}");
+
+		Assert.DoesNotContain("Energy operator*(TorqueMagnitude", output.Files["relationships.hpp"], StringComparison.Ordinal);
 
 		Assert.IsTrue(
 			refused.All(issue => issue.Contains("is not dimensionally true", StringComparison.Ordinal)
@@ -419,7 +421,27 @@ public sealed class CppQuantityGeneratorTests
 		string relationships = Output.Files["relationships.hpp"];
 
 		Assert.DoesNotContain("ElectricPotential operator*(Sensitivity", relationships, StringComparison.Ordinal);
-		Assert.DoesNotContain("Torque operator*(MomentOfInertia", relationships, StringComparison.Ordinal);
+		Assert.DoesNotContain("dot(Force3D", relationships, StringComparison.Ordinal);
+	}
+
+	/// <summary>
+	/// A relationship that leaves the radian out says so where the operator is written, and nothing
+	/// else does.
+	/// </summary>
+	/// <remarks>
+	/// The exponents are checked again by the C++ compiler, so the exception has to be in the text.
+	/// It is around the whole product and it is the only way past the axis, which is why it is
+	/// worth pinning that an ordinary relationship does not have it.
+	/// </remarks>
+	[TestMethod]
+	public void DropsTheAngleOnlyWhereTheMetadataSaysTo()
+	{
+		string relationships = Output.Files["relationships.hpp"];
+
+		Assert.Contains("Energy operator*(TorqueMagnitude lhs, Angle rhs)", relationships, StringComparison.Ordinal);
+		Assert.Contains("return Energy{ without_angle(lhs.value() * rhs.value()) };", relationships, StringComparison.Ordinal);
+		Assert.Contains("return Length{ lhs.value() * rhs.value() };", relationships, StringComparison.Ordinal);
+		Assert.Contains("return Angle{ lhs.value() * rhs.value() };", relationships, StringComparison.Ordinal);
 	}
 
 	/// <summary>

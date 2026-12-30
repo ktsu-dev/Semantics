@@ -8,6 +8,12 @@ always run.
 Strings, Paths, Music and Color are unaffected. No quantity, unit, factory, constant or
 conversion changed, and nothing was renamed.
 
+> **Three of the four came back in a later release.** The rotational products are generated again, as
+> named exceptions to the angle axis: `TorqueMagnitude * Angle`, `MomentOfInertia * AngularSpeed` and
+> `MomentOfInertia * AngularAccelerationMagnitude`, with their inverses. The reason given here for
+> removing them still holds, and [the end of section 1](#why-they-came-back) says how the two fit
+> together. `Force.Dot(Displacement)` is still gone.
+
 ## Why
 
 A relationship in `dimensions.json` is a claim — `Force × Length → Torque` — and the
@@ -87,6 +93,25 @@ AngularMomentumMagnitude<double> l =
 
 The inverse directions (`energy / angle`, `angularMomentum / inertia`, and so on) went
 with them and come back the same way.
+
+### Why they came back
+
+The contradiction above is real, and it is about the angle axis alone: in each of the three
+the other seven exponents agree, and the only thing left over is a radian. Unwrapping both
+quantities to get past it, as this guide suggests, gives up the check on those seven as well.
+
+So a relationship can now declare `"dropsAngle": true` in `dimensions.json`. Its operands and
+result are compared without the angle axis, the way SI compares them, and everything else about
+the check stays. It has to be asked for by name, one relationship at a time. An angular speed is
+still not a frequency, and a product nobody declared is still held to all eight axes.
+
+The code above that unwraps keeps working, and can go back to the operators:
+
+```csharp
+Energy<double> work = torque * angle;
+AngularMomentumMagnitude<double> l = inertia * spin;
+AngularAcceleration1D<double> a = signedTorque / inertia;   // the signed and 3D forms are new
+```
 
 ## 2. Force dotted with displacement
 

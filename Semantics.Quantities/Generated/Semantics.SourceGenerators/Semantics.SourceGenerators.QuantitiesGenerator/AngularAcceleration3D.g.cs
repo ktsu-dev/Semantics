@@ -132,4 +132,7 @@ public readonly partial record struct AngularAcceleration3D<T> : IVector3<Angula
 	/// <summary>AngularAcceleration3D / Duration = AngularJerk3D.</summary>
 	public static AngularJerk3D<T> operator /(AngularAcceleration3D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
 
+	/// <summary>AngularAcceleration3D * MomentOfInertia = Torque3D.</summary>
+	public static Torque3D<T> operator *(AngularAcceleration3D<T> left, MomentOfInertia<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
+
 };
