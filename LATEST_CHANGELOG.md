@@ -1,7 +1,8 @@
-## v6.1.2-pre.1 (prerelease)
+## v6.2.0 (minor)
 
-Changes since v6.1.1:
+Changes since v6.1.0:
 
-- Pin ktsu SDKs to one version (github-actions[bot])
-- Bump Polyfill from 12.1.0 to 12.2.0 (dependabot[bot])
+- [minor] Bring back torque and spin, leaving the radian out by name (Claude)
+- [minor] Multiply a mass by an acceleration, velocity or area, and add stiffness and damping (Claude)
+- [patch] Move ktsu.Coder to 3.20.4 to drop the vulnerable YamlDotNet 16.3.0 (Claude)
 
