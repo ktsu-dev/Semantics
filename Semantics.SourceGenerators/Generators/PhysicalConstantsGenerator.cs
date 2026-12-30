@@ -59,6 +59,7 @@ public class PhysicalConstantsGenerator : SemanticsGenerator<DomainsMetadata>
 			Usings =
 			{
 				"System.Numerics",
+				"System.Runtime.CompilerServices",
 			},
 		};
 
@@ -123,18 +124,20 @@ public class PhysicalConstantsGenerator : SemanticsGenerator<DomainsMetadata>
 				});
 
 				// One lazily filled field per constant, so a constant T cannot hold throws from its own accessor
-				// rather than failing the shared static initializer for every constant of the domain.
+				// rather than failing the shared static initializer for every constant of the domain. The field is a
+				// box because a reference is stored in one piece: a T? is not, and a second thread could read its
+				// flag before its value and be handed zero.
 				holderClass.Members.Add(new FieldTemplate()
 				{
 					Comments = {$"/// <summary>{constant.Description}</summary>"},
 					Keywords = {Emit.Internal, Emit.Static, "T"},
-					Name = $"{constant.Name} => {CachePrefix}{constant.Name} ??= StorageLiteral.Constant<T>(\"{constant.Value}\", \"{constant.Name}\")",
+					Name = $"{constant.Name} => ({CachePrefix}{constant.Name} ??= new(StorageLiteral.Constant<T>(\"{constant.Value}\", \"{constant.Name}\"))).Value",
 				});
 
 				holderClass.Members.Add(new FieldTemplate()
 				{
 					Comments = {$"/// <summary>{constant.Name} once materialised into <typeparamref name=\"T\"/>.</summary>"},
-					Keywords = {"private", Emit.Static, "T?"},
+					Keywords = {"private", Emit.Static, "StrongBox<T>?"},
 					Name = $"{CachePrefix}{constant.Name}",
 				});
 			}

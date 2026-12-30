@@ -5,6 +5,7 @@
 namespace ktsu.Semantics.Quantities;
 
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// Provides fundamental physical constants used throughout the Semantics library.
@@ -36,28 +37,28 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Reference sound intensity: 1 × 10⁻¹² W/m² (threshold of hearing)</summary>
-			internal static T ReferenceSoundIntensity => cachedReferenceSoundIntensity ??= StorageLiteral.Constant<T>("1e-12", "ReferenceSoundIntensity");
+			internal static T ReferenceSoundIntensity => (cachedReferenceSoundIntensity ??= new(StorageLiteral.Constant<T>("1e-12", "ReferenceSoundIntensity"))).Value;
 
 			/// <summary>ReferenceSoundIntensity once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedReferenceSoundIntensity;
+			private static StrongBox<T>? cachedReferenceSoundIntensity;
 
 			/// <summary>Reference sound power: 1 × 10⁻¹² W</summary>
-			internal static T ReferenceSoundPower => cachedReferenceSoundPower ??= StorageLiteral.Constant<T>("1e-12", "ReferenceSoundPower");
+			internal static T ReferenceSoundPower => (cachedReferenceSoundPower ??= new(StorageLiteral.Constant<T>("1e-12", "ReferenceSoundPower"))).Value;
 
 			/// <summary>ReferenceSoundPower once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedReferenceSoundPower;
+			private static StrongBox<T>? cachedReferenceSoundPower;
 
 			/// <summary>Reference sound pressure: 20 × 10⁻⁶ Pa (threshold of hearing)</summary>
-			internal static T ReferenceSoundPressure => cachedReferenceSoundPressure ??= StorageLiteral.Constant<T>("20e-6", "ReferenceSoundPressure");
+			internal static T ReferenceSoundPressure => (cachedReferenceSoundPressure ??= new(StorageLiteral.Constant<T>("20e-6", "ReferenceSoundPressure"))).Value;
 
 			/// <summary>ReferenceSoundPressure once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedReferenceSoundPressure;
+			private static StrongBox<T>? cachedReferenceSoundPressure;
 
 			/// <summary>Sabine reverberation constant: 0.161 s/m</summary>
-			internal static T SabineConstant => cachedSabineConstant ??= StorageLiteral.Constant<T>("0.161", "SabineConstant");
+			internal static T SabineConstant => (cachedSabineConstant ??= new(StorageLiteral.Constant<T>("0.161", "SabineConstant"))).Value;
 
 			/// <summary>SabineConstant once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedSabineConstant;
+			private static StrongBox<T>? cachedSabineConstant;
 		}
 	}
 
@@ -82,22 +83,22 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Degrees per radian: 180/π ≈ 57.29577951308232 (correctly rounded to 150 significant digits)</summary>
-			internal static T DegreesPerRadian => cachedDegreesPerRadian ??= StorageLiteral.Constant<T>("57.2957795130823208767981548141051703324054724665643215491602438612028471483215526324409689958511109441862233816328648932814482646012483150360682678634", "DegreesPerRadian");
+			internal static T DegreesPerRadian => (cachedDegreesPerRadian ??= new(StorageLiteral.Constant<T>("57.2957795130823208767981548141051703324054724665643215491602438612028471483215526324409689958511109441862233816328648932814482646012483150360682678634", "DegreesPerRadian"))).Value;
 
 			/// <summary>DegreesPerRadian once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedDegreesPerRadian;
+			private static StrongBox<T>? cachedDegreesPerRadian;
 
 			/// <summary>Radians per degree: π/180 ≈ 0.017453292519943295 (correctly rounded to 150 significant digits)</summary>
-			internal static T RadiansPerDegree => cachedRadiansPerDegree ??= StorageLiteral.Constant<T>("0.0174532925199432957692369076848861271344287188854172545609719144017100911460344944368224156963450948221230449250737905924838546922752810123984742189340", "RadiansPerDegree");
+			internal static T RadiansPerDegree => (cachedRadiansPerDegree ??= new(StorageLiteral.Constant<T>("0.0174532925199432957692369076848861271344287188854172545609719144017100911460344944368224156963450948221230449250737905924838546922752810123984742189340", "RadiansPerDegree"))).Value;
 
 			/// <summary>RadiansPerDegree once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedRadiansPerDegree;
+			private static StrongBox<T>? cachedRadiansPerDegree;
 
 			/// <summary>2π, a full rotation in radians: 6.283185307179586 (correctly rounded to 150 significant digits)</summary>
-			internal static T TwoPi => cachedTwoPi ??= StorageLiteral.Constant<T>("6.28318530717958647692528676655900576839433879875021164194988918461563281257241799725606965068423413596429617302656461329418768921910116446345071881626", "TwoPi");
+			internal static T TwoPi => (cachedTwoPi ??= new(StorageLiteral.Constant<T>("6.28318530717958647692528676655900576839433879875021164194988918461563281257241799725606965068423413596429617302656461329418768921910116446345071881626", "TwoPi"))).Value;
 
 			/// <summary>TwoPi once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedTwoPi;
+			private static StrongBox<T>? cachedTwoPi;
 		}
 	}
 
@@ -128,34 +129,34 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Gas constant: 8.31446261815324 J/(mol·K) (exact, derived from Avogadro and Boltzmann constants)</summary>
-			internal static T GasConstant => cachedGasConstant ??= StorageLiteral.Constant<T>("8.31446261815324", "GasConstant");
+			internal static T GasConstant => (cachedGasConstant ??= new(StorageLiteral.Constant<T>("8.31446261815324", "GasConstant"))).Value;
 
 			/// <summary>GasConstant once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedGasConstant;
+			private static StrongBox<T>? cachedGasConstant;
 
 			/// <summary>Natural logarithm of 2: 0.6931471805599453</summary>
-			internal static T Ln2 => cachedLn2 ??= StorageLiteral.Constant<T>("0.6931471805599453094172321214581765680755001343602552541206800094933936219696947156058633269964186875420014810205706857336855202357581305570326707", "Ln2");
+			internal static T Ln2 => (cachedLn2 ??= new(StorageLiteral.Constant<T>("0.6931471805599453094172321214581765680755001343602552541206800094933936219696947156058633269964186875420014810205706857336855202357581305570326707", "Ln2"))).Value;
 
 			/// <summary>Ln2 once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedLn2;
+			private static StrongBox<T>? cachedLn2;
 
 			/// <summary>Molar volume of ideal gas at STP: 0.022413969545014137 m³/mol, or 22.413969545014137 L/mol (calculated from R*T/P at 273.15K, 101325Pa)</summary>
-			internal static T MolarVolumeSTP => cachedMolarVolumeSTP ??= StorageLiteral.Constant<T>("0.022413969545014137", "MolarVolumeSTP");
+			internal static T MolarVolumeSTP => (cachedMolarVolumeSTP ??= new(StorageLiteral.Constant<T>("0.022413969545014137", "MolarVolumeSTP"))).Value;
 
 			/// <summary>MolarVolumeSTP once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedMolarVolumeSTP;
+			private static StrongBox<T>? cachedMolarVolumeSTP;
 
 			/// <summary>Neutral pH value at 25°C: 7.0</summary>
-			internal static T NeutralPH => cachedNeutralPH ??= StorageLiteral.Constant<T>("7.0", "NeutralPH");
+			internal static T NeutralPH => (cachedNeutralPH ??= new(StorageLiteral.Constant<T>("7.0", "NeutralPH"))).Value;
 
 			/// <summary>NeutralPH once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedNeutralPH;
+			private static StrongBox<T>? cachedNeutralPH;
 
 			/// <summary>Water ion product (Kw) at 25°C: 1.0 × 10⁻¹⁴ (pKw = 14.0)</summary>
-			internal static T WaterIonProduct => cachedWaterIonProduct ??= StorageLiteral.Constant<T>("1.0e-14", "WaterIonProduct");
+			internal static T WaterIonProduct => (cachedWaterIonProduct ??= new(StorageLiteral.Constant<T>("1.0e-14", "WaterIonProduct"))).Value;
 
 			/// <summary>WaterIonProduct once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedWaterIonProduct;
+			private static StrongBox<T>? cachedWaterIonProduct;
 		}
 	}
 
@@ -177,16 +178,16 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Standard atmospheric pressure: 101,325 Pa (exact by definition)</summary>
-			internal static T StandardAtmosphericPressure => cachedStandardAtmosphericPressure ??= StorageLiteral.Constant<T>("101325", "StandardAtmosphericPressure");
+			internal static T StandardAtmosphericPressure => (cachedStandardAtmosphericPressure ??= new(StorageLiteral.Constant<T>("101325", "StandardAtmosphericPressure"))).Value;
 
 			/// <summary>StandardAtmosphericPressure once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedStandardAtmosphericPressure;
+			private static StrongBox<T>? cachedStandardAtmosphericPressure;
 
 			/// <summary>Standard gravitational acceleration: 9.80665 m/s² (exact by definition)</summary>
-			internal static T StandardGravity => cachedStandardGravity ??= StorageLiteral.Constant<T>("9.80665", "StandardGravity");
+			internal static T StandardGravity => (cachedStandardGravity ??= new(StorageLiteral.Constant<T>("9.80665", "StandardGravity"))).Value;
 
 			/// <summary>StandardGravity once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedStandardGravity;
+			private static StrongBox<T>? cachedStandardGravity;
 		}
 	}
 
@@ -208,16 +209,16 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Standard air density at 15°C and 1 atm: 1.225 kg/m³ (ISO 2533)</summary>
-			internal static T StandardAirDensity => cachedStandardAirDensity ??= StorageLiteral.Constant<T>("1.225", "StandardAirDensity");
+			internal static T StandardAirDensity => (cachedStandardAirDensity ??= new(StorageLiteral.Constant<T>("1.225", "StandardAirDensity"))).Value;
 
 			/// <summary>StandardAirDensity once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedStandardAirDensity;
+			private static StrongBox<T>? cachedStandardAirDensity;
 
 			/// <summary>Water surface tension at 20°C: 0.0728 N/m (NIST)</summary>
-			internal static T WaterSurfaceTension => cachedWaterSurfaceTension ??= StorageLiteral.Constant<T>("0.0728", "WaterSurfaceTension");
+			internal static T WaterSurfaceTension => (cachedWaterSurfaceTension ??= new(StorageLiteral.Constant<T>("0.0728", "WaterSurfaceTension"))).Value;
 
 			/// <summary>WaterSurfaceTension once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedWaterSurfaceTension;
+			private static StrongBox<T>? cachedWaterSurfaceTension;
 		}
 	}
 
@@ -260,58 +261,58 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Avogadro's number: 6.02214076 × 10²³ entities/mol (exact, SI defining constant)</summary>
-			internal static T AvogadroNumber => cachedAvogadroNumber ??= StorageLiteral.Constant<T>("6.02214076e23", "AvogadroNumber");
+			internal static T AvogadroNumber => (cachedAvogadroNumber ??= new(StorageLiteral.Constant<T>("6.02214076e23", "AvogadroNumber"))).Value;
 
 			/// <summary>AvogadroNumber once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedAvogadroNumber;
+			private static StrongBox<T>? cachedAvogadroNumber;
 
 			/// <summary>Boltzmann constant: 1.380649 × 10⁻²³ J/K (exact, SI defining constant)</summary>
-			internal static T BoltzmannConstant => cachedBoltzmannConstant ??= StorageLiteral.Constant<T>("1.380649e-23", "BoltzmannConstant");
+			internal static T BoltzmannConstant => (cachedBoltzmannConstant ??= new(StorageLiteral.Constant<T>("1.380649e-23", "BoltzmannConstant"))).Value;
 
 			/// <summary>BoltzmannConstant once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedBoltzmannConstant;
+			private static StrongBox<T>? cachedBoltzmannConstant;
 
 			/// <summary>Elementary charge: 1.602176634 × 10⁻¹⁹ C (exact, SI defining constant)</summary>
-			internal static T ElementaryCharge => cachedElementaryCharge ??= StorageLiteral.Constant<T>("1.602176634e-19", "ElementaryCharge");
+			internal static T ElementaryCharge => (cachedElementaryCharge ??= new(StorageLiteral.Constant<T>("1.602176634e-19", "ElementaryCharge"))).Value;
 
 			/// <summary>ElementaryCharge once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedElementaryCharge;
+			private static StrongBox<T>? cachedElementaryCharge;
 
 			/// <summary>Fine structure constant: 7.2973525693 × 10⁻³ (dimensionless, 2018 CODATA)</summary>
-			internal static T FineStructureConstant => cachedFineStructureConstant ??= StorageLiteral.Constant<T>("7.2973525693e-3", "FineStructureConstant");
+			internal static T FineStructureConstant => (cachedFineStructureConstant ??= new(StorageLiteral.Constant<T>("7.2973525693e-3", "FineStructureConstant"))).Value;
 
 			/// <summary>FineStructureConstant once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedFineStructureConstant;
+			private static StrongBox<T>? cachedFineStructureConstant;
 
 			/// <summary>Gravitational constant: 6.67430 × 10⁻¹¹ m³/(kg⋅s²) (2018 CODATA)</summary>
-			internal static T GravitationalConstant => cachedGravitationalConstant ??= StorageLiteral.Constant<T>("6.67430e-11", "GravitationalConstant");
+			internal static T GravitationalConstant => (cachedGravitationalConstant ??= new(StorageLiteral.Constant<T>("6.67430e-11", "GravitationalConstant"))).Value;
 
 			/// <summary>GravitationalConstant once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedGravitationalConstant;
+			private static StrongBox<T>? cachedGravitationalConstant;
 
 			/// <summary>Magnetic permeability of free space: 1.25663706212 × 10⁻⁶ H/m (CODATA 2018; close to but no longer exactly 4π × 10⁻⁷ since the 2019 SI redefinition)</summary>
-			internal static T PermeabilityOfFreeSpace => cachedPermeabilityOfFreeSpace ??= StorageLiteral.Constant<T>("1.25663706212e-6", "PermeabilityOfFreeSpace");
+			internal static T PermeabilityOfFreeSpace => (cachedPermeabilityOfFreeSpace ??= new(StorageLiteral.Constant<T>("1.25663706212e-6", "PermeabilityOfFreeSpace"))).Value;
 
 			/// <summary>PermeabilityOfFreeSpace once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedPermeabilityOfFreeSpace;
+			private static StrongBox<T>? cachedPermeabilityOfFreeSpace;
 
 			/// <summary>Electric permittivity of free space: 8.8541878128 × 10⁻¹² F/m (CODATA 2018; measured, not exact, since the 2019 SI redefinition)</summary>
-			internal static T PermittivityOfFreeSpace => cachedPermittivityOfFreeSpace ??= StorageLiteral.Constant<T>("8.8541878128e-12", "PermittivityOfFreeSpace");
+			internal static T PermittivityOfFreeSpace => (cachedPermittivityOfFreeSpace ??= new(StorageLiteral.Constant<T>("8.8541878128e-12", "PermittivityOfFreeSpace"))).Value;
 
 			/// <summary>PermittivityOfFreeSpace once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedPermittivityOfFreeSpace;
+			private static StrongBox<T>? cachedPermittivityOfFreeSpace;
 
 			/// <summary>Planck constant: 6.62607015 × 10⁻³⁴ J·s (exact, SI defining constant)</summary>
-			internal static T PlanckConstant => cachedPlanckConstant ??= StorageLiteral.Constant<T>("6.62607015e-34", "PlanckConstant");
+			internal static T PlanckConstant => (cachedPlanckConstant ??= new(StorageLiteral.Constant<T>("6.62607015e-34", "PlanckConstant"))).Value;
 
 			/// <summary>PlanckConstant once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedPlanckConstant;
+			private static StrongBox<T>? cachedPlanckConstant;
 
 			/// <summary>Speed of light in vacuum: 299,792,458 m/s (exact, SI defining constant)</summary>
-			internal static T SpeedOfLight => cachedSpeedOfLight ??= StorageLiteral.Constant<T>("299792458", "SpeedOfLight");
+			internal static T SpeedOfLight => (cachedSpeedOfLight ??= new(StorageLiteral.Constant<T>("299792458", "SpeedOfLight"))).Value;
 
 			/// <summary>SpeedOfLight once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedSpeedOfLight;
+			private static StrongBox<T>? cachedSpeedOfLight;
 		}
 	}
 
@@ -333,16 +334,16 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Atomic mass unit: 1.66053906660 × 10⁻²⁷ kg (2018 CODATA)</summary>
-			internal static T AtomicMassUnit => cachedAtomicMassUnit ??= StorageLiteral.Constant<T>("1.66053906660e-27", "AtomicMassUnit");
+			internal static T AtomicMassUnit => (cachedAtomicMassUnit ??= new(StorageLiteral.Constant<T>("1.66053906660e-27", "AtomicMassUnit"))).Value;
 
 			/// <summary>AtomicMassUnit once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedAtomicMassUnit;
+			private static StrongBox<T>? cachedAtomicMassUnit;
 
 			/// <summary>Nuclear magneton: 5.0507837461 × 10⁻²⁷ J/T (2018 CODATA)</summary>
-			internal static T NuclearMagneton => cachedNuclearMagneton ??= StorageLiteral.Constant<T>("5.0507837461e-27", "NuclearMagneton");
+			internal static T NuclearMagneton => (cachedNuclearMagneton ??= new(StorageLiteral.Constant<T>("5.0507837461e-27", "NuclearMagneton"))).Value;
 
 			/// <summary>NuclearMagneton once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedNuclearMagneton;
+			private static StrongBox<T>? cachedNuclearMagneton;
 		}
 	}
 
@@ -361,10 +362,10 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Luminous efficacy of monochromatic radiation at 540 THz: 683 lm/W (exact, SI defining constant)</summary>
-			internal static T LuminousEfficacy => cachedLuminousEfficacy ??= StorageLiteral.Constant<T>("683.0", "LuminousEfficacy");
+			internal static T LuminousEfficacy => (cachedLuminousEfficacy ??= new(StorageLiteral.Constant<T>("683.0", "LuminousEfficacy"))).Value;
 
 			/// <summary>LuminousEfficacy once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedLuminousEfficacy;
+			private static StrongBox<T>? cachedLuminousEfficacy;
 		}
 	}
 
@@ -392,28 +393,28 @@ public static class PhysicalConstants
 			where T : struct, INumber<T>
 		{
 			/// <summary>Absolute zero in Celsius: −273.15 °C (exact by definition)</summary>
-			internal static T AbsoluteZeroInCelsius => cachedAbsoluteZeroInCelsius ??= StorageLiteral.Constant<T>("-273.15", "AbsoluteZeroInCelsius");
+			internal static T AbsoluteZeroInCelsius => (cachedAbsoluteZeroInCelsius ??= new(StorageLiteral.Constant<T>("-273.15", "AbsoluteZeroInCelsius"))).Value;
 
 			/// <summary>AbsoluteZeroInCelsius once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedAbsoluteZeroInCelsius;
+			private static StrongBox<T>? cachedAbsoluteZeroInCelsius;
 
 			/// <summary>Standard temperature (STP): 273.15 K (0°C)</summary>
-			internal static T StandardTemperature => cachedStandardTemperature ??= StorageLiteral.Constant<T>("273.15", "StandardTemperature");
+			internal static T StandardTemperature => (cachedStandardTemperature ??= new(StorageLiteral.Constant<T>("273.15", "StandardTemperature"))).Value;
 
 			/// <summary>StandardTemperature once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedStandardTemperature;
+			private static StrongBox<T>? cachedStandardTemperature;
 
 			/// <summary>Water boiling point at 1 atm: 373.15 K (100°C)</summary>
-			internal static T WaterBoilingPoint => cachedWaterBoilingPoint ??= StorageLiteral.Constant<T>("373.15", "WaterBoilingPoint");
+			internal static T WaterBoilingPoint => (cachedWaterBoilingPoint ??= new(StorageLiteral.Constant<T>("373.15", "WaterBoilingPoint"))).Value;
 
 			/// <summary>WaterBoilingPoint once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedWaterBoilingPoint;
+			private static StrongBox<T>? cachedWaterBoilingPoint;
 
 			/// <summary>Water triple point: 273.16 K (exact by definition)</summary>
-			internal static T WaterTriplePoint => cachedWaterTriplePoint ??= StorageLiteral.Constant<T>("273.16", "WaterTriplePoint");
+			internal static T WaterTriplePoint => (cachedWaterTriplePoint ??= new(StorageLiteral.Constant<T>("273.16", "WaterTriplePoint"))).Value;
 
 			/// <summary>WaterTriplePoint once materialised into <typeparamref name="T"/>.</summary>
-			private static T? cachedWaterTriplePoint;
+			private static StrongBox<T>? cachedWaterTriplePoint;
 		}
 	}
 

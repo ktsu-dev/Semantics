@@ -79,8 +79,9 @@ public sealed record AbsoluteDirectoryPath : SemanticDirectoryPath<AbsoluteDirec
 	/// </remarks>
 	public DirectoryName Name => _cachedName ??= DirectoryName.Create<DirectoryName>(Path.GetFileName(WeakString) ?? "");
 
-	// Cache for depth calculation
-	private int? _cachedDepth;
+	// Cache for depth calculation, as the depth plus one so that zero means it has not been counted yet. An int is
+	// stored in one piece. An int? is not, and a second thread could read its flag before its value.
+	private int _cachedDepthPlusOne;
 
 	/// <summary>
 	/// Gets the depth of this directory below its root: the number of directories between the root and this one,
@@ -95,7 +96,18 @@ public sealed record AbsoluteDirectoryPath : SemanticDirectoryPath<AbsoluteDirec
 	/// The depth always agrees with <see cref="Parent"/>: a path that is not a root is exactly one level deeper
 	/// than its parent.
 	/// </remarks>
-	public int Depth => _cachedDepth ??= CalculateDepth(WeakString);
+	public int Depth
+	{
+		get
+		{
+			if (_cachedDepthPlusOne == 0)
+			{
+				_cachedDepthPlusOne = CalculateDepth(WeakString) + 1;
+			}
+
+			return _cachedDepthPlusOne - 1;
+		}
+	}
 
 	/// <summary>
 	/// Counts the segments after the root of the resolved path.
@@ -114,9 +126,6 @@ public sealed record AbsoluteDirectoryPath : SemanticDirectoryPath<AbsoluteDirec
 		return SpanPathUtilities.CountSegments(full.AsSpan(root.Length));
 	}
 
-	// Cache for root check
-	private bool? _cachedIsRoot;
-
 	/// <summary>
 	/// Determines whether this directory is a root directory.
 	/// </summary>
@@ -125,7 +134,7 @@ public sealed record AbsoluteDirectoryPath : SemanticDirectoryPath<AbsoluteDirec
 	/// this same path; otherwise, <see langword="false"/>. <c>.</c> and <c>..</c> segments are resolved first, so
 	/// <c>/home/..</c> is a root.
 	/// </value>
-	public bool IsRoot => _cachedIsRoot ??= ReferenceEquals(Parent, this);
+	public bool IsRoot => ReferenceEquals(Parent, this);
 
 	/// <summary>
 	/// Creates an absolute file path for files in this directory.

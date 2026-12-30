@@ -343,6 +343,11 @@ mandatory, not incidental: several literals are in exponent form (`6.62607015e-3
 `Parse(string, IFormatProvider)` overload resolves to `NumberStyles.Number` for some numeric types,
 which rejects an exponent.
 
+**The field is a `StrongBox<T>?`, not a `T?`.** A nullable value is stored in two pieces, its flag and
+then its value, so a thread racing the first read could see the flag, miss the value and be handed zero
+with no error. A reference is stored in one. `CachedValueTests` fails on any declared field in the shipping
+libraries that is filled later and typed as a nullable value.
+
 **Keep constants out of a shared initializer**, for the same reason as conversion factors below
 (#392): with every constant of a domain in one static initializer, one literal `int` could not hold
 made every constant of that domain throw `TypeInitializationException`, so `PH<int>.Neutral` failed
