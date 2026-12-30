@@ -143,5 +143,21 @@ public readonly partial record struct SamplingRate<T> : IVector0<SamplingRate<T>
 	/// <summary>SamplingRate * Length = Speed, through <see cref="Frequency{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Speed<T> operator *(SamplingRate<T> left, Length<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>SamplingRate * Displacement1D = Velocity1D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(SamplingRate<T> left, Displacement1D<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>SamplingRate * Displacement2D = Velocity2D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity2D<T> operator *(SamplingRate<T> left, Displacement2D<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>SamplingRate * Displacement3D = Velocity3D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity3D<T> operator *(SamplingRate<T> left, Displacement3D<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>SamplingRate * Displacement4D = Velocity4D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity4D<T> operator *(SamplingRate<T> left, Displacement4D<T> right) => (Frequency<T>)left * right;
 }
 

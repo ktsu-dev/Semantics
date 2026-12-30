@@ -193,5 +193,9 @@ public readonly partial record struct ReflectionCoefficient<T> : IVector1<Reflec
 	/// <summary>ReflectionCoefficient / Ratio = SignedRatio, through <see cref="SignedRatio{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static SignedRatio<T> operator /(ReflectionCoefficient<T> left, Ratio<T> right) => (SignedRatio<T>)left / right;
+
+	/// <summary>ReflectionCoefficient / ThermalExpansionCoefficient = TemperatureDelta, through <see cref="SignedRatio{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static TemperatureDelta<T> operator /(ReflectionCoefficient<T> left, ThermalExpansionCoefficient<T> right) => (SignedRatio<T>)left / right;
 }
 

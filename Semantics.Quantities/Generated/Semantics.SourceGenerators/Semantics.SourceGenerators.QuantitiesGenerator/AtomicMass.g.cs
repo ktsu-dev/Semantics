@@ -180,9 +180,45 @@ public readonly partial record struct AtomicMass<T> : IVector0<AtomicMass<T>, T>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static ForceMagnitude<T> operator *(AtomicMass<T> left, AccelerationMagnitude<T> right) => (Mass<T>)left * right;
 
+	/// <summary>AtomicMass * Acceleration1D = Force1D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force1D<T> operator *(AtomicMass<T> left, Acceleration1D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Acceleration2D = Force2D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force2D<T> operator *(AtomicMass<T> left, Acceleration2D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Acceleration3D = Force3D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force3D<T> operator *(AtomicMass<T> left, Acceleration3D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Acceleration4D = Force4D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Force4D<T> operator *(AtomicMass<T> left, Acceleration4D<T> right) => (Mass<T>)left * right;
+
 	/// <summary>AtomicMass * Speed = MomentumMagnitude, through <see cref="Mass{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static MomentumMagnitude<T> operator *(AtomicMass<T> left, Speed<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Velocity1D = Momentum1D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum1D<T> operator *(AtomicMass<T> left, Velocity1D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Velocity2D = Momentum2D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum2D<T> operator *(AtomicMass<T> left, Velocity2D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Velocity3D = Momentum3D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum3D<T> operator *(AtomicMass<T> left, Velocity3D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Velocity4D = Momentum4D, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Momentum4D<T> operator *(AtomicMass<T> left, Velocity4D<T> right) => (Mass<T>)left * right;
+
+	/// <summary>AtomicMass * Area = MomentOfInertia, through <see cref="Mass{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static MomentOfInertia<T> operator *(AtomicMass<T> left, Area<T> right) => (Mass<T>)left * right;
 
 	/// <summary>AtomicMass / Volume = Density, through <see cref="Mass{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

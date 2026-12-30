@@ -187,5 +187,9 @@ public readonly partial record struct GroupVelocity<T> : IVector0<GroupVelocity<
 	/// <summary>GroupVelocity * ForceMagnitude = Power, through <see cref="Speed{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Power<T> operator *(GroupVelocity<T> left, ForceMagnitude<T> right) => (Speed<T>)left * right;
+
+	/// <summary>GroupVelocity * DampingCoefficient = ForceMagnitude, through <see cref="Speed{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ForceMagnitude<T> operator *(GroupVelocity<T> left, DampingCoefficient<T> right) => (Speed<T>)left * right;
 }
 

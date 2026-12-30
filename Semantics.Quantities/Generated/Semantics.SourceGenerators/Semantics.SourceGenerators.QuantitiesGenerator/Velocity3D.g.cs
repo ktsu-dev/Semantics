@@ -161,10 +161,19 @@ public readonly partial record struct Velocity3D<T> : IVector3<Velocity3D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Velocity3D<T> operator -(Velocity3D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z };
+	/// <summary>Velocity3D * Mass = Momentum3D.</summary>
+	public static Momentum3D<T> operator *(Velocity3D<T> left, Mass<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
+
 	/// <summary>Velocity3D * Duration = Displacement3D.</summary>
 	public static Displacement3D<T> operator *(Velocity3D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
 
 	/// <summary>Velocity3D / Duration = Acceleration3D.</summary>
 	public static Acceleration3D<T> operator /(Velocity3D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
+
+	/// <summary>Velocity3D / Frequency = Displacement3D.</summary>
+	public static Displacement3D<T> operator /(Velocity3D<T> left, Frequency<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
+
+	/// <summary>Velocity3D * DampingCoefficient = Force3D.</summary>
+	public static Force3D<T> operator *(Velocity3D<T> left, DampingCoefficient<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
 
 };

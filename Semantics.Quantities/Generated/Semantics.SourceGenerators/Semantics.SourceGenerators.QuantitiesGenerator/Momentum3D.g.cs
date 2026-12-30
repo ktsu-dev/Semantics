@@ -126,6 +126,9 @@ public readonly partial record struct Momentum3D<T> : IVector3<Momentum3D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Momentum3D<T> operator -(Momentum3D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z };
+	/// <summary>Momentum3D / Mass = Velocity3D.</summary>
+	public static Velocity3D<T> operator /(Momentum3D<T> left, Mass<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
+
 	/// <summary>Momentum3D / Duration = Force3D.</summary>
 	public static Force3D<T> operator /(Momentum3D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
 

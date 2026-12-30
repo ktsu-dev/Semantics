@@ -175,5 +175,13 @@ public readonly partial record struct Drag<T> : IVector0<Drag<T>, T>, IPhysicalQ
 	/// <summary>Drag / SurfaceTension = Length, through <see cref="ForceMagnitude{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(Drag<T> left, SurfaceTension<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>Drag / Speed = DampingCoefficient, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static DampingCoefficient<T> operator /(Drag<T> left, Speed<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>Drag / DampingCoefficient = Speed, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Speed<T> operator /(Drag<T> left, DampingCoefficient<T> right) => (ForceMagnitude<T>)left / right;
 }
 

@@ -144,5 +144,11 @@ public readonly partial record struct Current1D<T> : IVector1<Current1D<T>, T>, 
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Voltage<T> operator *(Current1D<T> left, Resistance<T> right) => Voltage<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Divides Current1D by Conductance to produce Voltage.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Voltage<T> operator /(Current1D<T> left, Conductance<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Voltage<T>.Create(left.Quantity / right.Quantity);
 }
 

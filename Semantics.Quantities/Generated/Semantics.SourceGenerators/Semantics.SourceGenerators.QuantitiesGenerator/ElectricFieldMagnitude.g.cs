@@ -120,6 +120,12 @@ public readonly partial record struct ElectricFieldMagnitude<T> : IVector0<Elect
 	public static VoltageMagnitude<T> operator *(ElectricFieldMagnitude<T> left, Length<T> right) => VoltageMagnitude<T>.Create(left.Quantity * right.Quantity);
 
 	/// <summary>
+	/// Multiplies ElectricFieldMagnitude by Displacement1D to produce Voltage.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Voltage<T> operator *(ElectricFieldMagnitude<T> left, Displacement1D<T> right) => Voltage<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Multiplies ElectricFieldMagnitude by Area to produce ElectricFlux.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

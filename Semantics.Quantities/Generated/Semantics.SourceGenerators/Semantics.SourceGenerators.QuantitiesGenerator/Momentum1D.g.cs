@@ -120,6 +120,12 @@ public readonly partial record struct Momentum1D<T> : IVector1<Momentum1D<T>, T>
 	public MomentumMagnitude<T> Magnitude() => MomentumMagnitude<T>.Create(T.Abs(Value));
 
 	/// <summary>
+	/// Divides Momentum1D by Mass to produce Velocity1D.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator /(Momentum1D<T> left, Mass<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Velocity1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
 	/// Divides Momentum1D by Duration to produce Force1D.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]

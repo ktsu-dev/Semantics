@@ -184,5 +184,17 @@ public readonly partial record struct ForceMagnitude<T> : IVector0<ForceMagnitud
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(ForceMagnitude<T> left, SurfaceTension<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Length<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides ForceMagnitude by Speed to produce DampingCoefficient.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static DampingCoefficient<T> operator /(ForceMagnitude<T> left, Speed<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : DampingCoefficient<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides ForceMagnitude by DampingCoefficient to produce Speed.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Speed<T> operator /(ForceMagnitude<T> left, DampingCoefficient<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Speed<T>.Create(left.Quantity / right.Quantity);
 }
 

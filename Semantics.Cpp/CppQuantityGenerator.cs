@@ -653,12 +653,13 @@ public sealed class CppQuantityGenerator(CppQuantityOptions options)
 	}
 
 	/// <summary>
-	/// Every component of the left operand against the whole of the right, which is what scaling a
-	/// vector by a magnitude is.
+	/// Every component of the operand that has them against the whole of the other, which is what
+	/// scaling a vector by a magnitude is.
 	/// </summary>
 	private static IEnumerable<string> Scaling(QuantityRelationship relationship) =>
-		Reached(relationship.Form).Select(component =>
-			$"lhs.{component}() {relationship.Symbol} rhs.{ValueName}()");
+		Reached(relationship.Form).Select(component => relationship.RightCarriesForm
+			? $"lhs.{ValueName}() {relationship.Symbol} rhs.{component}()"
+			: $"lhs.{component}() {relationship.Symbol} rhs.{ValueName}()");
 
 	/// <summary>
 	/// The three components of a cross product, written out.

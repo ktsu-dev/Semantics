@@ -153,7 +153,16 @@ public readonly partial record struct Force4D<T> : IVector4<Force4D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Force4D<T> operator -(Force4D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z, W = -vector.W };
+	/// <summary>Force4D / Mass = Acceleration4D.</summary>
+	public static Acceleration4D<T> operator /(Force4D<T> left, Mass<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
+
 	/// <summary>Force4D * Duration = Momentum4D.</summary>
 	public static Momentum4D<T> operator *(Force4D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
+
+	/// <summary>Force4D / SurfaceTension = Displacement4D.</summary>
+	public static Displacement4D<T> operator /(Force4D<T> left, SurfaceTension<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
+
+	/// <summary>Force4D / DampingCoefficient = Velocity4D.</summary>
+	public static Velocity4D<T> operator /(Force4D<T> left, DampingCoefficient<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
 
 };

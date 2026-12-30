@@ -131,5 +131,11 @@ public readonly partial record struct Charge<T> : IVector1<Charge<T>, T>, IPhysi
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Current1D<T> operator /(Charge<T> left, Duration<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Current1D<T>.Create(left.Quantity / right.Quantity);
+
+	/// <summary>
+	/// Divides Charge by Capacitance to produce Voltage.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Voltage<T> operator /(Charge<T> left, Capacitance<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Voltage<T>.Create(left.Quantity / right.Quantity);
 }
 

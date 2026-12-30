@@ -54,6 +54,9 @@ public static class PhysicalDimensions
 	/// <summary>Physical dimension: Concentration</summary>
 	public static readonly DimensionInfo Concentration = new("Concentration", "N L⁻³", new Dictionary<string, int> { ["amountOfSubstance"] = 1, ["length"] = -3 }, new List<string> { "Concentration" });
 
+	/// <summary>Physical dimension: Damping</summary>
+	public static readonly DimensionInfo Damping = new("Damping", "M T⁻¹", new Dictionary<string, int> { ["mass"] = 1, ["time"] = -1 }, new List<string> { "DampingCoefficient" });
+
 	/// <summary>Physical dimension: Density</summary>
 	public static readonly DimensionInfo Density = new("Density", "M L⁻³", new Dictionary<string, int> { ["mass"] = 1, ["length"] = -3 }, new List<string> { "Density" });
 
@@ -214,7 +217,7 @@ public static class PhysicalDimensions
 	public static readonly DimensionInfo SpecificHeat = new("SpecificHeat", "L² T⁻² Θ⁻¹", new Dictionary<string, int> { ["length"] = 2, ["time"] = -2, ["temperature"] = -1 }, new List<string> { "SpecificHeat", "SpecificEntropy" });
 
 	/// <summary>Physical dimension: SurfaceTension</summary>
-	public static readonly DimensionInfo SurfaceTension = new("SurfaceTension", "M T⁻²", new Dictionary<string, int> { ["mass"] = 1, ["time"] = -2 }, new List<string> { "SurfaceTension" });
+	public static readonly DimensionInfo SurfaceTension = new("SurfaceTension", "M T⁻²", new Dictionary<string, int> { ["mass"] = 1, ["time"] = -2 }, new List<string> { "SurfaceTension", "Stiffness" });
 
 	/// <summary>Physical dimension: Temperature</summary>
 	public static readonly DimensionInfo Temperature = new("Temperature", "Θ", new Dictionary<string, int> { ["temperature"] = 1 }, new List<string> { "Temperature", "TemperatureDelta", "TemperatureRise", "TemperatureDrop" });
@@ -244,7 +247,7 @@ public static class PhysicalDimensions
 	public static readonly DimensionInfo VolumetricFlowRate = new("VolumetricFlowRate", "L³ T⁻¹", new Dictionary<string, int> { ["length"] = 3, ["time"] = -1 }, new List<string> { "VolumetricFlowRate" });
 
 	/// <summary>Gets a frozen collection of all standard physical dimensions.</summary>
-	public static IReadOnlySet<DimensionInfo> All = new HashSet<DimensionInfo>([ AbsorbedDose, Acceleration, AcousticImpedance, AmountOfSubstance, AngularAcceleration, AngularDisplacement, AngularJerk, AngularMomentum, AngularVelocity, Area, CatalyticActivity, Concentration, Density, Dimensionless, DynamicViscosity, ElectricCapacitance, ElectricCharge, ElectricConductance, ElectricConductivity, ElectricCurrent, ElectricField, ElectricFlux, ElectricPotential, ElectricPowerDensity, ElectricResistance, Energy, Entropy, EquivalentDose, Exposure, Force, Frequency, GravitationalParameter, HeatTransferCoefficient, Illuminance, Inductance, Irradiance, Jerk, KinematicViscosity, Length, Loudness, Luminance, LuminousFlux, LuminousIntensity, MagneticFlux, MagneticFluxDensity, Mass, MassFlowRate, MolarEnergy, MolarMass, MomentOfInertia, Momentum, NuclearCrossSection, OpticalPower, Permittivity, Power, Pressure, RadioactiveActivity, RateConstant, ReactionRate, Sensitivity, Sharpness, Snap, SpecificAngularMomentum, SpecificEnergy, SpecificHeat, SurfaceTension, Temperature, ThermalConductivity, ThermalExpansion, ThermalResistance, Time, Torque, Velocity, Volume, VolumetricFlowRate ]);
+	public static IReadOnlySet<DimensionInfo> All = new HashSet<DimensionInfo>([ AbsorbedDose, Acceleration, AcousticImpedance, AmountOfSubstance, AngularAcceleration, AngularDisplacement, AngularJerk, AngularMomentum, AngularVelocity, Area, CatalyticActivity, Concentration, Damping, Density, Dimensionless, DynamicViscosity, ElectricCapacitance, ElectricCharge, ElectricConductance, ElectricConductivity, ElectricCurrent, ElectricField, ElectricFlux, ElectricPotential, ElectricPowerDensity, ElectricResistance, Energy, Entropy, EquivalentDose, Exposure, Force, Frequency, GravitationalParameter, HeatTransferCoefficient, Illuminance, Inductance, Irradiance, Jerk, KinematicViscosity, Length, Loudness, Luminance, LuminousFlux, LuminousIntensity, MagneticFlux, MagneticFluxDensity, Mass, MassFlowRate, MolarEnergy, MolarMass, MomentOfInertia, Momentum, NuclearCrossSection, OpticalPower, Permittivity, Power, Pressure, RadioactiveActivity, RateConstant, ReactionRate, Sensitivity, Sharpness, Snap, SpecificAngularMomentum, SpecificEnergy, SpecificHeat, SurfaceTension, Temperature, ThermalConductivity, ThermalExpansion, ThermalResistance, Time, Torque, Velocity, Volume, VolumetricFlowRate ]);
 }
 
 /// <summary>
@@ -340,6 +343,14 @@ public interface ICatalyticActivityUnit : IUnit
 /// Generated quantities use this to make <c>In(...)</c> dimensionally type-safe at compile time.
 /// </summary>
 public interface IConcentrationUnit : IUnit
+{
+}
+
+/// <summary>
+/// Marker interface implemented by every unit of the <c>Damping</c> dimension.
+/// Generated quantities use this to make <c>In(...)</c> dimensionally type-safe at compile time.
+/// </summary>
+public interface IDampingUnit : IUnit
 {
 }
 

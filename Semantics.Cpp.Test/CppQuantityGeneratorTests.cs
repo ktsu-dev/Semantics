@@ -336,7 +336,8 @@ public sealed class CppQuantityGeneratorTests
 	/// <remarks>
 	/// There is no reading in which the duration in <c>Velocity3D * Duration</c> has three
 	/// components, which is why the form propagates along one side rather than all three. It is
-	/// the same rule the .NET generator follows.
+	/// the same rule the .NET generator follows. Which side is a matter of which operand has a
+	/// direction, so <c>Mass * Acceleration3D</c> carries it on the right.
 	/// </remarks>
 	[TestMethod]
 	public void CarriesARelationshipToEveryFormItsParticipantsShare()
@@ -349,6 +350,12 @@ public sealed class CppQuantityGeneratorTests
 
 		Assert.Contains(
 			"return Displacement3D{ lhs.x() * rhs.value(), lhs.y() * rhs.value(), lhs.z() * rhs.value() };",
+			relationships,
+			StringComparison.Ordinal);
+
+		Assert.Contains("Force3D operator*(Mass lhs, Acceleration3D rhs)", relationships, StringComparison.Ordinal);
+		Assert.Contains(
+			"return Force3D{ lhs.value() * rhs.x(), lhs.value() * rhs.y(), lhs.value() * rhs.z() };",
 			relationships,
 			StringComparison.Ordinal);
 	}

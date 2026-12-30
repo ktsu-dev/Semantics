@@ -169,10 +169,19 @@ public readonly partial record struct Velocity4D<T> : IVector4<Velocity4D<T>, T>
 
 	/// <summary>Negates a vector.</summary>
 	public static Velocity4D<T> operator -(Velocity4D<T> vector) => new() { X = -vector.X, Y = -vector.Y, Z = -vector.Z, W = -vector.W };
+	/// <summary>Velocity4D * Mass = Momentum4D.</summary>
+	public static Momentum4D<T> operator *(Velocity4D<T> left, Mass<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
+
 	/// <summary>Velocity4D * Duration = Displacement4D.</summary>
 	public static Displacement4D<T> operator *(Velocity4D<T> left, Duration<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
 
 	/// <summary>Velocity4D / Duration = Acceleration4D.</summary>
 	public static Acceleration4D<T> operator /(Velocity4D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
+
+	/// <summary>Velocity4D / Frequency = Displacement4D.</summary>
+	public static Displacement4D<T> operator /(Velocity4D<T> left, Frequency<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
+
+	/// <summary>Velocity4D * DampingCoefficient = Force4D.</summary>
+	public static Force4D<T> operator *(Velocity4D<T> left, DampingCoefficient<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
 
 };

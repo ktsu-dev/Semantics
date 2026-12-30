@@ -293,9 +293,11 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 	/// The four spellings of <c>Left * Right -&gt; Result</c>.
 	/// </summary>
 	/// <remarks>
-	/// The last of them only exists at the magnitude form: <c>Displacement3D / Velocity3D</c>
-	/// would have to be a componentwise division to produce a <c>Duration</c>, and that is not
-	/// what dividing one vector by another means.
+	/// Both divisions only exist at the magnitude form, because above it one of them divides by the
+	/// operand that carries the components: <c>Displacement3D / Velocity3D</c> would have to be a
+	/// componentwise division to produce a <c>Duration</c>, and that is not what dividing one vector
+	/// by another means. The one that is left divides by whichever operand is the magnitude, which
+	/// is the right of <c>Velocity3D * Duration</c> and the left of <c>Mass * Acceleration3D</c>.
 	/// </remarks>
 	private static void AddProductOperators(List<OperatorInfo> operators, HashSet<string> seen, QuantityRelationship relationship)
 	{
@@ -303,9 +305,13 @@ public class QuantitiesGenerator : SemanticsMultiFileGenerator
 		// says which of the three each operand is. As declared, commuted, and undone:
 		AddOp(operators, seen, "*", relationship.Left, relationship.Right, relationship.Result, relationship.Left);
 		AddOp(operators, seen, "*", relationship.Right, relationship.Left, relationship.Result, relationship.Right);
-		AddOp(operators, seen, "/", relationship.Result, relationship.Right, relationship.Left, relationship.Result);
 
-		if (relationship.Form == 0)
+		if (!relationship.RightCarriesForm)
+		{
+			AddOp(operators, seen, "/", relationship.Result, relationship.Right, relationship.Left, relationship.Result);
+		}
+
+		if (relationship.Form == 0 || relationship.RightCarriesForm)
 		{
 			AddOp(operators, seen, "/", relationship.Result, relationship.Left, relationship.Right, relationship.Result);
 		}

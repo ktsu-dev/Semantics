@@ -175,5 +175,13 @@ public readonly partial record struct Thrust<T> : IVector0<Thrust<T>, T>, IPhysi
 	/// <summary>Thrust / SurfaceTension = Length, through <see cref="ForceMagnitude{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(Thrust<T> left, SurfaceTension<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>Thrust / Speed = DampingCoefficient, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static DampingCoefficient<T> operator /(Thrust<T> left, Speed<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>Thrust / DampingCoefficient = Speed, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Speed<T> operator /(Thrust<T> left, DampingCoefficient<T> right) => (ForceMagnitude<T>)left / right;
 }
 

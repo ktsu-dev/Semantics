@@ -118,5 +118,11 @@ public readonly partial record struct ThermalExpansionCoefficient<T> : IVector0<
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Ratio<T> operator *(ThermalExpansionCoefficient<T> left, Temperature<T> right) => Ratio<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
+	/// Multiplies ThermalExpansionCoefficient by TemperatureDelta to produce SignedRatio.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static SignedRatio<T> operator *(ThermalExpansionCoefficient<T> left, TemperatureDelta<T> right) => SignedRatio<T>.Create(left.Quantity * right.Quantity);
 }
 

@@ -175,5 +175,13 @@ public readonly partial record struct Weight<T> : IVector0<Weight<T>, T>, IPhysi
 	/// <summary>Weight / SurfaceTension = Length, through <see cref="ForceMagnitude{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(Weight<T> left, SurfaceTension<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>Weight / Speed = DampingCoefficient, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static DampingCoefficient<T> operator /(Weight<T> left, Speed<T> right) => (ForceMagnitude<T>)left / right;
+
+	/// <summary>Weight / DampingCoefficient = Speed, through <see cref="ForceMagnitude{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Speed<T> operator /(Weight<T> left, DampingCoefficient<T> right) => (ForceMagnitude<T>)left / right;
 }
 

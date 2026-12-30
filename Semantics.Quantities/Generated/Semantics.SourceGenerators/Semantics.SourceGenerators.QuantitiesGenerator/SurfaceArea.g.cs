@@ -180,6 +180,10 @@ public readonly partial record struct SurfaceArea<T> : IVector0<SurfaceArea<T>, 
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Length<T> operator /(SurfaceArea<T> left, Length<T> right) => (Area<T>)left / right;
 
+	/// <summary>SurfaceArea * Mass = MomentOfInertia, through <see cref="Area{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static MomentOfInertia<T> operator *(SurfaceArea<T> left, Mass<T> right) => (Area<T>)left * right;
+
 	/// <summary>SurfaceArea * Length = Volume, through <see cref="Area{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Volume<T> operator *(SurfaceArea<T> left, Length<T> right) => (Area<T>)left * right;

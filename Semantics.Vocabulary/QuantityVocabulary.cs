@@ -84,16 +84,30 @@ internal enum RelationshipKind
 /// <summary>
 /// One generated operator: two quantities in, a named quantity out.
 /// </summary>
-/// <param name="Left">The type on the left, with <paramref name="Form"/> components.</param>
+/// <param name="Left">
+/// The type on the left, with <paramref name="Form"/> components unless
+/// <paramref name="RightCarriesForm"/> says the right has them.
+/// </param>
 /// <param name="Right">
-/// The type on the right. For a product or a quotient this is always a magnitude, because scaling
-/// a vector is the only way those reach the vector forms; for a cross product it has as many
-/// components as the left.
+/// The type on the right. For a product or a quotient one operand is always a magnitude, because
+/// scaling a vector is the only way those reach the vector forms, and for a quotient it is always
+/// this one; for a cross product it has as many components as the left.
 /// </param>
 /// <param name="Result">The type produced.</param>
 /// <param name="Kind">How the two are combined.</param>
-/// <param name="Form">How many components the left operand and the result have.</param>
-internal sealed record QuantityRelationship(string Left, string Right, string Result, RelationshipKind Kind, int Form)
+/// <param name="Form">How many components the result has, and the operand that carries them.</param>
+/// <param name="RightCarriesForm">
+/// Whether a product's components are the right operand's: <c>Mass * Acceleration3D</c>, where the
+/// dimension that declares the relationship is the magnitude. Never set at the magnitude form,
+/// where neither operand carries anything the other does not.
+/// </param>
+internal sealed record QuantityRelationship(
+	string Left,
+	string Right,
+	string Result,
+	RelationshipKind Kind,
+	int Form,
+	bool RightCarriesForm = false)
 {
 	/// <summary>Gets the operator's symbol, or the function's name when it has no symbol.</summary>
 	/// <remarks>
@@ -455,9 +469,13 @@ internal sealed class QuantityVocabulary
 	/// The forms one relationship is emitted at.
 	/// </summary>
 	/// <remarks>
-	/// A product or a quotient carries its form on the left operand and the result, with the right
+	/// A product or a quotient carries its form on one operand and the result, with the other
 	/// operand always a magnitude: a <c>Velocity3D</c> times a <c>Duration</c> is a
 	/// <c>Displacement3D</c>, and there is no reading in which the duration has three components.
+	/// For a product that operand can be either one, because which dimension declares a
+	/// relationship is a matter of where it was written down: <c>Mass * Acceleration -&gt; Force</c>
+	/// is declared on the mass, which has no direction, and it is the acceleration that carries the
+	/// components (#505). A quotient has only the left, because dividing by a vector means nothing.
 	/// A cross product is the other shape -- three components on all three sides -- and is defined
 	/// in three dimensions and nowhere else, which is why it defaults to that one form rather than
 	/// to all of them.
@@ -489,9 +507,18 @@ internal sealed class QuantityVocabulary
 			string? rightType = Base(declarations, relationship.Other, crossed ? form : 0);
 			string? resultType = Base(declarations, relationship.Result, form);
 
+			QuantityRelationship? scaled = kind == RelationshipKind.Product && form > 0
+				? CarriedByTheRight(self, relationship, form, declarations)
+				: null;
+
+			if (scaled is not null)
+			{
+				emitted.Add(scaled);
+			}
+
 			if (leftType is null || rightType is null || resultType is null)
 			{
-				if (relationship.Forms.Count > 0)
+				if (relationship.Forms.Count > 0 && scaled is null)
 				{
 					// The same gap SEM003 reports: a form asked for by name that one of the
 					// participants does not have. One refusal per participant rather than one
@@ -515,6 +542,34 @@ internal sealed class QuantityVocabulary
 		}
 
 		return emitted;
+	}
+
+	/// <summary>
+	/// A product whose components are the right operand's, when the participants have the forms.
+	/// </summary>
+	/// <param name="self">The dimension that declares the relationship, taken at its magnitude.</param>
+	/// <param name="relationship">The declared relationship.</param>
+	/// <param name="form">How many components the right operand and the result need.</param>
+	/// <param name="declarations">Every dimension, by name.</param>
+	/// <returns>The relationship, or null when a participant does not declare the form it needs.</returns>
+	/// <remarks>
+	/// Null rather than a refusal, because the same relationship is tried with the left operand
+	/// carrying the form too and one of the two reaching it is enough. A refusal is for a form that
+	/// was asked for by name and that neither reaches.
+	/// </remarks>
+	private static QuantityRelationship? CarriedByTheRight(
+		string self,
+		RelationshipDeclaration relationship,
+		int form,
+		IReadOnlyDictionary<string, DimensionDeclaration> declarations)
+	{
+		string? magnitude = Base(declarations, self, 0);
+		string? carrier = Base(declarations, relationship.Other, form);
+		string? result = Base(declarations, relationship.Result, form);
+
+		return magnitude is null || carrier is null || result is null
+			? null
+			: new QuantityRelationship(magnitude, carrier, result, RelationshipKind.Product, form, RightCarriesForm: true);
 	}
 
 	/// <summary>

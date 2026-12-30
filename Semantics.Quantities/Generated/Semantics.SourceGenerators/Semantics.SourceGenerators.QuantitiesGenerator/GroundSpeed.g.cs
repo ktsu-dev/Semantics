@@ -187,5 +187,9 @@ public readonly partial record struct GroundSpeed<T> : IVector0<GroundSpeed<T>, 
 	/// <summary>GroundSpeed * ForceMagnitude = Power, through <see cref="Speed{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Power<T> operator *(GroundSpeed<T> left, ForceMagnitude<T> right) => (Speed<T>)left * right;
+
+	/// <summary>GroundSpeed * DampingCoefficient = ForceMagnitude, through <see cref="Speed{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ForceMagnitude<T> operator *(GroundSpeed<T> left, DampingCoefficient<T> right) => (Speed<T>)left * right;
 }
 

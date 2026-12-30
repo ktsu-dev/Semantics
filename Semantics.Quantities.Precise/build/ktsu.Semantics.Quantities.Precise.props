@@ -49,6 +49,7 @@
 		<Using Include="ktsu.Semantics.Quantities.Current1D&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Current1D" />
 		<Using Include="ktsu.Semantics.Quantities.Current3D&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Current3D" />
 		<Using Include="ktsu.Semantics.Quantities.CurrentMagnitude&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="CurrentMagnitude" />
+		<Using Include="ktsu.Semantics.Quantities.DampingCoefficient&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="DampingCoefficient" />
 		<Using Include="ktsu.Semantics.Quantities.DecayTime&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="DecayTime" />
 		<Using Include="ktsu.Semantics.Quantities.Decibels&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Decibels" />
 		<Using Include="ktsu.Semantics.Quantities.Density&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Density" />
@@ -196,6 +197,7 @@
 		<Using Include="ktsu.Semantics.Quantities.SpecificOrbitalEnergy&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="SpecificOrbitalEnergy" />
 		<Using Include="ktsu.Semantics.Quantities.Speed&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Speed" />
 		<Using Include="ktsu.Semantics.Quantities.StandardGravitationalParameter&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="StandardGravitationalParameter" />
+		<Using Include="ktsu.Semantics.Quantities.Stiffness&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Stiffness" />
 		<Using Include="ktsu.Semantics.Quantities.Stress&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="Stress" />
 		<Using Include="ktsu.Semantics.Quantities.SurfaceArea&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="SurfaceArea" />
 		<Using Include="ktsu.Semantics.Quantities.SurfaceTension&lt;ktsu.PreciseNumber.PreciseNumber&gt;" Alias="SurfaceTension" />

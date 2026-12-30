@@ -143,5 +143,21 @@ public readonly partial record struct ClockSpeed<T> : IVector0<ClockSpeed<T>, T>
 	/// <summary>ClockSpeed * Length = Speed, through <see cref="Frequency{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Speed<T> operator *(ClockSpeed<T> left, Length<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>ClockSpeed * Displacement1D = Velocity1D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity1D<T> operator *(ClockSpeed<T> left, Displacement1D<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>ClockSpeed * Displacement2D = Velocity2D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity2D<T> operator *(ClockSpeed<T> left, Displacement2D<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>ClockSpeed * Displacement3D = Velocity3D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity3D<T> operator *(ClockSpeed<T> left, Displacement3D<T> right) => (Frequency<T>)left * right;
+
+	/// <summary>ClockSpeed * Displacement4D = Velocity4D, through <see cref="Frequency{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static Velocity4D<T> operator *(ClockSpeed<T> left, Displacement4D<T> right) => (Frequency<T>)left * right;
 }
 

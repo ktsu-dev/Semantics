@@ -143,5 +143,9 @@ public readonly partial record struct TemperatureDrop<T> : IVector1<TemperatureD
 
 	/// <summary>Creates a TemperatureDrop from a TemperatureDelta value.</summary>
 	public static TemperatureDrop<T> From(TemperatureDelta<T> value) => Create(value.Value);
+
+	/// <summary>TemperatureDrop * ThermalExpansionCoefficient = SignedRatio, through <see cref="TemperatureDelta{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static SignedRatio<T> operator *(TemperatureDrop<T> left, ThermalExpansionCoefficient<T> right) => (TemperatureDelta<T>)left * right;
 }
 

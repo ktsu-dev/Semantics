@@ -206,6 +206,12 @@ public readonly partial record struct Displacement3D<T> : IVector3<Displacement3
 	/// <summary>Displacement3D / Duration = Velocity3D.</summary>
 	public static Velocity3D<T> operator /(Displacement3D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value };
 
+	/// <summary>Displacement3D * Frequency = Velocity3D.</summary>
+	public static Velocity3D<T> operator *(Displacement3D<T> left, Frequency<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
+
+	/// <summary>Displacement3D * SurfaceTension = Force3D.</summary>
+	public static Force3D<T> operator *(Displacement3D<T> left, SurfaceTension<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value };
+
 	/// <summary>Typed cross product: Displacement3D x Force3D = Torque3D.</summary>
 	public Torque3D<T> Cross(Force3D<T> other)
 	{

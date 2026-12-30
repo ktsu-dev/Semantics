@@ -220,4 +220,10 @@ public readonly partial record struct Displacement4D<T> : IVector4<Displacement4
 	/// <summary>Displacement4D / Duration = Velocity4D.</summary>
 	public static Velocity4D<T> operator /(Displacement4D<T> left, Duration<T> right) => T.IsZero(right.Value) ? throw new System.DivideByZeroException("Cannot divide by zero.") : new() { X = left.X / right.Value, Y = left.Y / right.Value, Z = left.Z / right.Value, W = left.W / right.Value };
 
+	/// <summary>Displacement4D * Frequency = Velocity4D.</summary>
+	public static Velocity4D<T> operator *(Displacement4D<T> left, Frequency<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
+
+	/// <summary>Displacement4D * SurfaceTension = Force4D.</summary>
+	public static Force4D<T> operator *(Displacement4D<T> left, SurfaceTension<T> right) => new() { X = left.X * right.Value, Y = left.Y * right.Value, Z = left.Z * right.Value, W = left.W * right.Value };
+
 };

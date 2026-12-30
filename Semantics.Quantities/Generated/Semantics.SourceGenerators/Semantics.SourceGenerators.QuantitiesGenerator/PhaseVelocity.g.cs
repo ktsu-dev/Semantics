@@ -187,5 +187,9 @@ public readonly partial record struct PhaseVelocity<T> : IVector0<PhaseVelocity<
 	/// <summary>PhaseVelocity * ForceMagnitude = Power, through <see cref="Speed{T}"/>.</summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
 	public static Power<T> operator *(PhaseVelocity<T> left, ForceMagnitude<T> right) => (Speed<T>)left * right;
+
+	/// <summary>PhaseVelocity * DampingCoefficient = ForceMagnitude, through <see cref="Speed{T}"/>.</summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static ForceMagnitude<T> operator *(PhaseVelocity<T> left, DampingCoefficient<T> right) => (Speed<T>)left * right;
 }
 

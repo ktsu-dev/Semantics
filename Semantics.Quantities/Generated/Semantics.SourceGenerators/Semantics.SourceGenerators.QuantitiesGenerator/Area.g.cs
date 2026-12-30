@@ -176,6 +176,12 @@ public readonly partial record struct Area<T> : IVector0<Area<T>, T>, IPhysicalQ
 	public static Length<T> operator /(Area<T> left, Length<T> right) => T.IsZero(right.Quantity) ? throw new System.DivideByZeroException("Cannot divide by zero.") : Length<T>.Create(left.Quantity / right.Quantity);
 
 	/// <summary>
+	/// Multiplies Area by Mass to produce MomentOfInertia.
+	/// </summary>
+	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
+	public static MomentOfInertia<T> operator *(Area<T> left, Mass<T> right) => MomentOfInertia<T>.Create(left.Quantity * right.Quantity);
+
+	/// <summary>
 	/// Multiplies Area by Length to produce Volume.
 	/// </summary>
 	[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA2225:Operator overloads have named alternates", Justification = "Physics quantity operator")]
