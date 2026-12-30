@@ -79,8 +79,9 @@ public sealed record RelativeDirectoryPath : SemanticDirectoryPath<RelativeDirec
 	/// <value>A <see cref="DirectoryName"/> representing just the directory name.</value>
 	public DirectoryName Name => _cachedName ??= DirectoryName.Create<DirectoryName>(Path.GetFileName(WeakString) ?? "");
 
-	// Cache for depth calculation
-	private int? _cachedDepth;
+	// Cache for depth calculation, as the depth plus one so that zero means it has not been counted yet. An int is
+	// stored in one piece. An int? is not, and a second thread could read its flag before its value.
+	private int _cachedDepthPlusOne;
 
 	/// <summary>
 	/// Gets the depth of this relative directory path: the number of levels below its first segment.
@@ -90,7 +91,18 @@ public sealed record RelativeDirectoryPath : SemanticDirectoryPath<RelativeDirec
 	/// <see cref="Normalize"/>, so <c>./a</c> has the same depth as <c>a</c>, a trailing separator does not add a
 	/// level, and <c>a/..</c>, <c>.</c> and the empty path, which all name the starting directory, have depth 0.
 	/// </value>
-	public int Depth => _cachedDepth ??= CalculateDepth();
+	public int Depth
+	{
+		get
+		{
+			if (_cachedDepthPlusOne == 0)
+			{
+				_cachedDepthPlusOne = CalculateDepth() + 1;
+			}
+
+			return _cachedDepthPlusOne - 1;
+		}
+	}
 
 	/// <summary>
 	/// Counts the segments of the normalized path, less the first.
